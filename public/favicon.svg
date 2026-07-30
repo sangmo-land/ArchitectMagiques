@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Matches the studio mark in Components/site/Logo.tsx: plot, gable, aperture. -->
+  <rect width="64" height="64" fill="#121214"/>
+  <path d="M8 44 L32 20 L56 44" fill="none" stroke="#fcfcfa" stroke-width="3.5" stroke-linejoin="miter"/>
+  <rect x="27" y="45" width="10" height="13" fill="#a86a44"/>
+</svg>

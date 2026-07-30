@@ -1,0 +1,347 @@
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/forms';
+
+@source '../js';
+@source '../views';
+
+/* ==========================================================================
+   Architect Magiques — design system
+
+   Direction follows how established practices actually present work: a light,
+   near-monochrome page where photography is the only source of colour, ruled
+   by hairlines and carried by generous white space. Type pairs an editorial
+   serif (Newsreader) with a precise grotesque (Archivo) for everything
+   functional.
+   ========================================================================== */
+
+@theme {
+    --font-sans: 'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: 'Newsreader', ui-serif, Charter, Georgia, serif;
+
+    /* --- Surfaces: warm off-whites, never clinical #fff ------------------ */
+    --color-paper: #fcfcfa; /* page */
+    --color-bone: #f3f2ef; /* alternating sections, image wells */
+    --color-sand: #e8e6e1; /* pressed / inset */
+
+    /* --- Rules ---------------------------------------------------------- */
+    --color-line: #e3e1dc;
+    --color-line-strong: #c9c6bf;
+
+    /* --- Text ----------------------------------------------------------- */
+    --color-ink: #121214; /* primary */
+    --color-graphite: #3c3e42; /* strong secondary */
+    --color-ash: #676a6f; /* body / secondary */
+    --color-mist: #9b9ea3; /* metadata, tertiary */
+
+    /* --- Dark anchor: footer and the occasional inverted block ---------- */
+    --color-pitch: #0f0f10;
+    --color-slate: #1b1c1e;
+
+    /* --- Accent: one muted clay, used at very small scale ---------------- */
+    --color-clay: #8a5230;
+    --color-clay-soft: #a86a44;
+
+    /* --- Motion --------------------------------------------------------- */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+
+    --radius-none: 0px;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+@layer base {
+    html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+        scroll-behavior: smooth;
+        background-color: var(--color-paper);
+    }
+
+    html.lenis {
+        scroll-behavior: auto;
+    }
+
+    body {
+        background-color: var(--color-paper);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        font-synthesis-weight: none;
+        font-optical-sizing: auto;
+    }
+
+    ::selection {
+        background-color: var(--color-ink);
+        color: var(--color-paper);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-ink);
+        outline-offset: 3px;
+    }
+
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-line-strong) transparent;
+    }
+
+    img {
+        object-fit: cover;
+    }
+}
+
+/* ==========================================================================
+   Typography
+
+   Newsreader carries an optical-size axis (6–72) like a Didone, but its
+   stroke contrast is moderate, so headings stay legible at reading distance
+   instead of thinning out. The axis is driven explicitly per tier rather
+   than left to `auto`: at display sizes we want the low-contrast, tighter-set
+   end of the range, not the chunky text cut.
+   ========================================================================== */
+
+@utility type-hero {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 10.5vw, 12rem);
+    line-height: 0.88;
+    letter-spacing: -0.022em;
+    font-variation-settings: 'opsz' 72;
+    font-weight: 400;
+}
+
+@utility type-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 7.5vw, 7.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    font-variation-settings: 'opsz' 72;
+    font-weight: 400;
+}
+
+@utility type-heading {
+    font-family: var(--font-display);
+    font-size: clamp(1.875rem, 4.2vw, 3.75rem);
+    line-height: 1.06;
+    letter-spacing: -0.016em;
+    font-variation-settings: 'opsz' 60;
+    font-weight: 400;
+}
+
+/* The Services register: the most generous heading below a page title. Used
+   wherever something is named — project plates, journal leads, service blocks
+   — so the things that matter carry the same weight across the site. */
+@utility type-feature {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3.4vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.014em;
+    font-variation-settings: 'opsz' 44;
+    font-weight: 450;
+}
+
+@utility type-subheading {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.9vw, 1.875rem);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    font-variation-settings: 'opsz' 28;
+    font-weight: 500;
+}
+
+@utility type-statement {
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 3vw, 2.75rem);
+    line-height: 1.3;
+    letter-spacing: -0.012em;
+    font-variation-settings: 'opsz' 40;
+    font-weight: 400;
+}
+
+@utility type-lead {
+    font-size: clamp(1.0625rem, 1.25vw, 1.3125rem);
+    line-height: 1.6;
+    letter-spacing: -0.011em;
+    font-weight: 300;
+}
+
+@utility type-body {
+    font-size: 1rem;
+    line-height: 1.75;
+    letter-spacing: -0.006em;
+    font-weight: 300;
+}
+
+@utility type-label {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.185em;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+/* Metadata only — dates, counts, captions, fine print. Anything anyone is
+   expected to *read* belongs in type-body. */
+@utility type-micro {
+    font-size: 0.8125rem;
+    font-weight: 300;
+    letter-spacing: 0.005em;
+    line-height: 1.55;
+}
+
+@utility numeric {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+}
+
+/* ==========================================================================
+   Texture & photographic treatment
+   ========================================================================== */
+
+/* Fine grain over photography — stops large flat images looking like stock
+   and gives printed-monograph texture. */
+@utility grain {
+    position: relative;
+    isolation: isolate;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 50;
+        pointer-events: none;
+        opacity: 0.055;
+        mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Lens — the glass the header and the sticky filter bar are made of.
+
+   The trick is that content must pass *through* it, not hide behind it: the
+   panel is mostly transparent, and a heavy blur does the concealing. Text
+   scrolling underneath dissolves into a soft wash of its own colour instead
+   of staying legible, which is what separates real glass from a panel set to
+   80% opacity. Saturation and brightness are lifted so colour survives the
+   blur, and a hairline highlight along the top edge gives the pane thickness.
+   -------------------------------------------------------------------------- */
+@utility lens {
+    /* Denser along the top edge and thinner toward the base, so the pane
+       reads as a piece of glass with an edge rather than a flat wash. */
+    background-image: linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--color-paper) 64%, transparent) 0%,
+        color-mix(in oklab, var(--color-paper) 50%, transparent) 100%
+    );
+    -webkit-backdrop-filter: blur(30px) saturate(185%) brightness(1.04);
+    backdrop-filter: blur(30px) saturate(185%) brightness(1.04);
+    box-shadow:
+        inset 0 1px 0 color-mix(in oklab, white 75%, transparent),
+        0 10px 30px -22px color-mix(in oklab, var(--color-ink) 50%, transparent);
+}
+
+/* Browsers without backdrop-filter get an opaque panel rather than
+   unreadable text sitting on unreadable text. */
+@supports not (backdrop-filter: blur(1px)) {
+    .lens {
+        background-image: none;
+        background-color: var(--color-paper);
+    }
+}
+
+/* Scrim under text sitting on photography. */
+@utility scrim {
+    background-image: linear-gradient(
+        to top,
+        color-mix(in oklab, var(--color-pitch) 88%, transparent) 0%,
+        color-mix(in oklab, var(--color-pitch) 66%, transparent) 22%,
+        color-mix(in oklab, var(--color-pitch) 34%, transparent) 48%,
+        color-mix(in oklab, var(--color-pitch) 10%, transparent) 72%,
+        transparent 92%
+    );
+}
+
+@utility scrim-top {
+    background-image: linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--color-pitch) 55%, transparent) 0%,
+        color-mix(in oklab, var(--color-pitch) 22%, transparent) 50%,
+        transparent 100%
+    );
+}
+
+@utility text-balance {
+    text-wrap: balance;
+}
+
+@utility text-pretty {
+    text-wrap: pretty;
+}
+
+@utility measure {
+    max-width: 62ch;
+}
+
+@utility measure-tight {
+    max-width: 48ch;
+}
+
+/* Hides the scrollbar on the horizontal work gallery without disabling it */
+@utility no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes ken-burns {
+    from {
+        transform: scale(1.02);
+    }
+    to {
+        transform: scale(1.12);
+    }
+}
+
+@utility animate-marquee {
+    animation: marquee 52s linear infinite;
+}
+
+@utility animate-ken-burns {
+    animation: ken-burns 22s var(--ease-out-expo) forwards;
+}
+
+/* ==========================================================================
+   Accessibility
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
