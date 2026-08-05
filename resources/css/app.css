@@ -383,12 +383,36 @@
     }
 }
 
+/* The phone's cut of the same drift.
+
+   It opens at scale(1) — with object-fit: cover that is the widest the frame
+   can legally be, the point where the photograph exactly fills it and the most
+   of the composition is showing. Below that the image stops covering and the
+   frame's edges appear, so 1 is the floor, not a choice.
+
+   From there it settles inward by 7% rather than the desktop's 12%: a portrait
+   viewport is already cropping a landscape photograph hard, and every percent
+   of zoom is taken straight out of what is left. Slower, too — the same travel
+   over a longer run reads as drift rather than as movement. */
+@keyframes ken-burns-fit {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.07);
+    }
+}
+
 @utility animate-marquee {
     animation: marquee 52s linear infinite;
 }
 
 @utility animate-ken-burns {
     animation: ken-burns 22s var(--ease-out-expo) forwards;
+}
+
+@utility animate-ken-burns-fit {
+    animation: ken-burns-fit 28s var(--ease-out-expo) forwards;
 }
 
 /* ==========================================================================

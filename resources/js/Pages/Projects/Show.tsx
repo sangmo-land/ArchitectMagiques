@@ -104,7 +104,7 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
                         priority
                         sizes="100vw"
                         className="h-full w-full"
-                        imgClassName="md:animate-ken-burns"
+                        imgClassName="animate-ken-burns-fit md:animate-ken-burns"
                     />
                 </motion.div>
 

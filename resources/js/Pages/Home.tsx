@@ -102,9 +102,10 @@ export default function Home({
                         priority
                         sizes="100vw"
                         className="h-full w-full"
-                        // The slow zoom is another 12% of crop it cannot
-                        // afford on a phone.
-                        imgClassName="md:animate-ken-burns"
+                        // The phone gets its own cut of the drift: it opens at
+                        // the widest the frame allows and settles in by 7%,
+                        // where the desktop's takes 12% it cannot afford.
+                        imgClassName="animate-ken-burns-fit md:animate-ken-burns"
                     />
                 </motion.div>
 
