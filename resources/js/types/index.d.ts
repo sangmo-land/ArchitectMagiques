@@ -3,6 +3,8 @@ export interface User {
     name: string;
     email: string;
     email_verified_at?: string;
+    /** Gates the Filament panel, and the header's link to it. */
+    is_admin?: boolean;
 }
 
 export type PageProps<

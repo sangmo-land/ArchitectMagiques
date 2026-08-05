@@ -32,7 +32,7 @@ interface HeaderProps {
 
 export default function Header({ overImage = false }: HeaderProps) {
     const { url } = usePage();
-    const { settings } = usePage<SharedProps>().props;
+    const { settings, auth } = usePage<SharedProps>().props;
     const { t, path, intl } = useTranslation();
     const { scrollY } = useScroll();
     const [condensed, setCondensed] = useState(false);
@@ -184,6 +184,25 @@ export default function Header({ overImage = false }: HeaderProps) {
                             )}
                         </span>
 
+                        {/* Only for the studio's own account — a public navbar
+                            should not advertise where the admin panel is. The
+                            panel is Filament, not Inertia, and it is not
+                            locale-prefixed: a plain <a> and a bare href are
+                            correct here, where elsewhere they would not be. */}
+                        {auth.user?.is_admin && (
+                            <a
+                                href="/admin"
+                                className={cn(
+                                    'type-label transition-colors duration-500',
+                                    inverted
+                                        ? 'text-paper/60 hover:text-paper'
+                                        : 'text-royal hover:text-ink',
+                                )}
+                            >
+                                {t('nav.admin')}
+                            </a>
+                        )}
+
                         <LocaleSwitcher inverted={inverted} />
 
                         <Link
@@ -303,6 +322,18 @@ export default function Header({ overImage = false }: HeaderProps) {
                                 </motion.div>
                             ))}
                         </nav>
+
+                        {auth.user?.is_admin && (
+                            <motion.a
+                                href="/admin"
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{ duration: 0.6, delay: 0.28 }}
+                                className="type-label text-royal mt-8 block"
+                            >
+                                {t('nav.admin')}
+                            </motion.a>
+                        )}
 
                         <LocaleSwitcherWide className="border-line mt-10 border-t pt-8" />
 

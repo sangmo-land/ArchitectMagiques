@@ -24,6 +24,7 @@ const fr: Messages = {
         services: 'Services',
         news: 'Actualités',
         contact: 'Contact',
+        admin: 'Admin',
     },
 
     header: {

@@ -31,6 +31,7 @@ const en = {
         services: 'Services',
         news: 'News',
         contact: 'Contact',
+        admin: 'Admin',
     },
 
     header: {
