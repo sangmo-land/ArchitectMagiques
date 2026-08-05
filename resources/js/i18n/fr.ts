@@ -110,8 +110,7 @@ const fr: Messages = {
         hero_accent: 'sous la pluie',
         tagline_fallback:
             'Bureau d’études en bâtiment, travaux publics et génie civil, de la première étude à la réception des travaux.',
-        view_work: 'Voir les réalisations',
-        start_project: 'Démarrer un projet',
+        projects: 'Réalisations',
         since: 'Depuis {year}',
         the_studio: 'Le bureau',
         manifesto_fallback:

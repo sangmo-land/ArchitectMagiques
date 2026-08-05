@@ -122,8 +122,7 @@ const en = {
         hero_accent: 'the rain',
         tagline_fallback:
             'A design office for building, public works and civil engineering, from the first study to reception of works.',
-        view_work: 'View the work',
-        start_project: 'Start a project',
+        projects: 'Projects',
         since: 'Since {year}',
         the_studio: 'The firm',
         manifesto_fallback:

@@ -139,23 +139,43 @@ export default function Home({
                             {settings.tagline ?? t('home.tagline_fallback')}
                         </p>
 
-                        <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-                            <Link
-                                href={path('/projects')}
-                                className="group type-label text-paper flex shrink-0 items-center gap-3 whitespace-nowrap"
+                        {/* The hero's single call to action. It carries the
+                            whole invitation on its own, so it is sized and
+                            weighted to be the one thing the eye lands on after
+                            the headline. */}
+                        <Link
+                            href={path('/projects')}
+                            className="group type-label text-paper border-paper/40 hover:border-paper relative inline-flex shrink-0 items-center gap-4 overflow-hidden border px-9 py-5 whitespace-nowrap transition-colors duration-500"
+                        >
+                            {/* Fill wipes up from the base rather than
+                                cross-fading — the same mechanism the header's
+                                enquire button uses, so the site has one
+                                vocabulary for a button that fills. */}
+                            <span
+                                className="bg-paper absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100"
+                                aria-hidden="true"
+                            />
+
+                            {/* Gold as ornament: a filled lozenge carries no
+                                meaning and needs no contrast ratio. It is the
+                                catch — the one warm note against the
+                                photograph — and it holds through the wipe. */}
+                            <span
+                                className="bg-gold relative h-1.5 w-1.5 shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-150"
+                                aria-hidden="true"
+                            />
+
+                            <span className="group-hover:text-ink relative transition-colors duration-500">
+                                {t('home.projects')}
+                            </span>
+
+                            <span
+                                className="group-hover:text-ink relative inline-block transition-[transform,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5"
+                                aria-hidden="true"
                             >
-                                {t('home.view_work')}
-                                <span className="inline-block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5">
-                                    →
-                                </span>
-                            </Link>
-                            <Link
-                                href={path('/contact')}
-                                className="type-label border-paper/35 text-paper hover:bg-paper hover:text-ink shrink-0 border px-7 py-4 whitespace-nowrap transition-all duration-500"
-                            >
-                                {t('home.start_project')}
-                            </Link>
-                        </div>
+                                →
+                            </span>
+                        </Link>
                     </motion.div>
                 </motion.div>
 
