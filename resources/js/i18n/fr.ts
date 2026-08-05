@@ -44,6 +44,17 @@ const fr: Messages = {
         descriptor: 'Bâtiment & Génie Civil',
     },
 
+    lightbox: {
+        label: '{title} — visionneuse',
+        close: 'Fermer',
+        previous: 'Image précédente',
+        next: 'Image suivante',
+        zoom_in: 'Agrandir',
+        zoom_out: 'Ajuster',
+        thumbnails: 'Choisir une image',
+        go_to: "Aller à l'image {number}",
+    },
+
     footer: {
         start_conversation: 'Engagez la conversation',
         build_lead: 'Construisons',
@@ -156,6 +167,7 @@ const fr: Messages = {
             brief: 'Le programme',
             approach: 'Notre approche',
             gallery_alt: '{title} — vue {number}',
+            open_image: "Ouvrir l'image {number} sur {total}",
             nav_label: 'Navigation entre projets',
             next_project: 'Projet suivant',
             previous_project: 'Projet précédent',

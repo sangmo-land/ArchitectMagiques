@@ -1,3 +1,4 @@
+import Lightbox from '@/Components/site/Lightbox';
 import Media from '@/Components/site/Media';
 import Plate from '@/Components/site/Plate';
 import Reveal, { RevealLines } from '@/Components/site/Reveal';
@@ -8,7 +9,7 @@ import { cn } from '@/lib/utils';
 import type { Project, ProjectImage } from '@/types/site';
 import { Head, Link } from '@inertiajs/react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { useRef, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 
 interface ProjectShowProps {
     project: Project;
@@ -37,6 +38,9 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
         target: heroRef,
         offset: ['start start', 'end start'],
     });
+    // Which gallery image the viewer is showing, or null when it is closed.
+    const [viewing, setViewing] = useState<number | null>(null);
+
     // See Home: the parallax overscan is pure crop, and a portrait phone has
     // none to spare on a landscape photograph.
     const parallax = useMediaQuery('(min-width: 768px)');
@@ -272,27 +276,44 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
                                 }
                             >
                                 <figure className="group">
-                                    <Plate
-                                        src={image.path}
-                                        alt={
-                                            image.alt ??
-                                            t('projects.show.gallery_alt', {
-                                                title: project.title,
+                                    {/* A button, not a click handler on the
+                                        plate: opening the viewer is an action,
+                                        and it has to be reachable by keyboard
+                                        like any other. */}
+                                    <button
+                                        type="button"
+                                        onClick={() => setViewing(i)}
+                                        aria-label={t(
+                                            'projects.show.open_image',
+                                            {
                                                 number: i + 1,
-                                            })
-                                        }
-                                        seed={`${project.slug}-${image.id}`}
-                                        sizes="(min-width: 768px) 60vw, 100vw"
-                                        parallax={
-                                            image.layout === 'full'
-                                                ? 0.14
-                                                : 0.09
-                                        }
-                                        className={cn(
-                                            LAYOUT_ASPECT[image.layout] ??
-                                                LAYOUT_ASPECT.full,
+                                                total: project.images.length,
+                                            },
                                         )}
-                                    />
+                                        className="focus-visible:outline-royal block w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4"
+                                    >
+                                        <Plate
+                                            src={image.path}
+                                            alt={
+                                                image.alt ??
+                                                t('projects.show.gallery_alt', {
+                                                    title: project.title,
+                                                    number: i + 1,
+                                                })
+                                            }
+                                            seed={`${project.slug}-${image.id}`}
+                                            sizes="(min-width: 768px) 60vw, 100vw"
+                                            parallax={
+                                                image.layout === 'full'
+                                                    ? 0.14
+                                                    : 0.09
+                                            }
+                                            className={cn(
+                                                LAYOUT_ASPECT[image.layout] ??
+                                                    LAYOUT_ASPECT.full,
+                                            )}
+                                        />
+                                    </button>
                                     {image.caption && (
                                         <figcaption className="type-micro text-mist mt-3">
                                             {image.caption}
@@ -349,6 +370,14 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
                     </Link>
                 </div>
             </nav>
+
+            <Lightbox
+                images={project.images}
+                index={viewing}
+                onIndexChange={setViewing}
+                onClose={() => setViewing(null)}
+                title={project.title}
+            />
         </>
     );
 }

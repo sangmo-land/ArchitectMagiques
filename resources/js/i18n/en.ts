@@ -51,6 +51,17 @@ const en = {
         descriptor: 'Building & Civil Engineering',
     },
 
+    lightbox: {
+        label: '{title} — image viewer',
+        close: 'Close',
+        previous: 'Previous image',
+        next: 'Next image',
+        zoom_in: 'Zoom',
+        zoom_out: 'Fit',
+        thumbnails: 'Choose an image',
+        go_to: 'Go to image {number}',
+    },
+
     footer: {
         start_conversation: 'Start a conversation',
         build_lead: "Let's build",
@@ -168,6 +179,7 @@ const en = {
             brief: 'The brief',
             approach: 'Our approach',
             gallery_alt: '{title} — view {number}',
+            open_image: 'Open image {number} of {total}',
             nav_label: 'Project navigation',
             next_project: 'Next project',
             previous_project: 'Previous project',
