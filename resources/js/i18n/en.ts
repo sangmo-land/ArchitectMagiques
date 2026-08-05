@@ -58,6 +58,8 @@ const en = {
         next: 'Next image',
         zoom_in: 'Zoom',
         zoom_out: 'Fit',
+        pause: 'Pause',
+        play: 'Play',
         thumbnails: 'Choose an image',
         go_to: 'Go to image {number}',
     },

@@ -51,6 +51,8 @@ const fr: Messages = {
         next: 'Image suivante',
         zoom_in: 'Agrandir',
         zoom_out: 'Ajuster',
+        pause: 'Pause',
+        play: 'Lecture',
         thumbnails: 'Choisir une image',
         go_to: "Aller à l'image {number}",
     },

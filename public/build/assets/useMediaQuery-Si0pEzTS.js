@@ -1,0 +1,1 @@
+import{c as e,p as t}from"./app-Ccsfpt9h.js";var n=t(e(),1);function r(e){let[t,r]=(0,n.useState)(!1);return(0,n.useEffect)(()=>{let t=window.matchMedia(e),n=()=>r(t.matches);return n(),t.addEventListener(`change`,n),()=>t.removeEventListener(`change`,n)},[e]),t}export{r as t};

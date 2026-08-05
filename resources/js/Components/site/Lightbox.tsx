@@ -19,6 +19,30 @@ interface LightboxProps {
 const SWIPE_THRESHOLD = 70;
 
 /**
+ * A press longer than this is someone holding the photograph still, not tapping
+ * it. Without the distinction a touch-hold would pause the slideshow and zoom
+ * in at the same time.
+ */
+const HOLD_MS = 250;
+
+/**
+ * The outgoing and incoming photographs travel together: the new one is already
+ * on its way in as the old one leaves, so the frame is never empty. `mode="wait"`
+ * would hold the dark stage for the whole of the exit before starting the enter.
+ */
+const SLIDE = {
+    enter: (direction: number) => ({
+        x: direction > 0 ? '100%' : '-100%',
+        opacity: 0,
+    }),
+    center: { x: '0%', opacity: 1 },
+    exit: (direction: number) => ({
+        x: direction > 0 ? '-100%' : '100%',
+        opacity: 0,
+    }),
+};
+
+/**
  * Full-screen viewer for a project's photography.
  *
  * The grid crops every plate to a layout slot; this shows the photographs
@@ -48,14 +72,45 @@ export default function Lightbox({
     const [zoomed, setZoomed] = useState(false);
     const [origin, setOrigin] = useState('50% 50%');
 
+    // Which way the next photograph travels. Held in state rather than derived
+    // from the index, because wrapping from the last image to the first has to
+    // read as forward and index arithmetic alone would send it backwards.
+    const [direction, setDirection] = useState(1);
+
+    const [playing, setPlaying] = useState(true);
+    // Hover and press are tracked separately: a mouse pauses by resting on the
+    // photograph, a finger by staying down on it, and the two end on different
+    // events.
+    const [hovering, setHovering] = useState(false);
+    const [pressing, setPressing] = useState(false);
+    const pressStartedAt = useRef(0);
+
+    const select = useCallback(
+        (next: number, towards: number) => {
+            setDirection(towards);
+            onIndexChange(next);
+        },
+        [onIndexChange],
+    );
+
     const go = useCallback(
         (delta: number) => {
             if (index === null || images.length === 0) return;
             // Wraps, so the gallery has no dead ends at either edge.
-            onIndexChange((index + delta + images.length) % images.length);
+            select(
+                (index + delta + images.length) % images.length,
+                Math.sign(delta) || 1,
+            );
         },
-        [index, images.length, onIndexChange],
+        [index, images.length, select],
     );
+
+    // Autoplay is off for anyone who asked for less motion, and pointless for a
+    // single photograph.
+    const autoplay = playing && images.length > 1 && !reduced;
+    // Holding the picture still stops the clock. So does zooming: nobody wants
+    // the frame to turn while they are reading a detail.
+    const paused = hovering || pressing || zoomed;
 
     // A new photograph always opens un-zoomed; carrying a zoom across would
     // drop the next one mid-crop with no indication of where you are in it.
@@ -84,11 +139,11 @@ export default function Lightbox({
                     break;
                 case 'Home':
                     event.preventDefault();
-                    onIndexChange(0);
+                    select(0, -1);
                     break;
                 case 'End':
                     event.preventDefault();
-                    onIndexChange(images.length - 1);
+                    select(images.length - 1, 1);
                     break;
                 case 'Tab': {
                     // Focus stays inside the dialog while it is open.
@@ -118,7 +173,23 @@ export default function Lightbox({
 
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
-    }, [open, go, onClose, onIndexChange, images.length]);
+    }, [open, go, onClose, select, images.length]);
+
+    // A finger can lift anywhere — off the photograph, off the window — and if
+    // that release is missed the slideshow stays paused for good.
+    useEffect(() => {
+        if (!pressing) return;
+
+        const release = () => setPressing(false);
+
+        window.addEventListener('pointerup', release);
+        window.addEventListener('pointercancel', release);
+
+        return () => {
+            window.removeEventListener('pointerup', release);
+            window.removeEventListener('pointercancel', release);
+        };
+    }, [pressing]);
 
     // Lock the page behind the viewer. Lenis runs its own scroll loop, so
     // `overflow: hidden` alone would not stop it — it has to be told.
@@ -126,6 +197,11 @@ export default function Lightbox({
         if (!open) return;
 
         returnFocusRef.current = document.activeElement as HTMLElement | null;
+
+        // A pause left over from the last visit would be invisible on this one.
+        setPlaying(true);
+        setHovering(false);
+        setPressing(false);
 
         const previous = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
@@ -216,6 +292,22 @@ export default function Lightbox({
                         </p>
 
                         <div className="flex items-center gap-1">
+                            {/* An explicit stop, not only the hover pause: a
+                                keyboard visitor has nothing to hover with, and
+                                moving content needs a way to be halted. */}
+                            {images.length > 1 && !reduced && (
+                                <button
+                                    type="button"
+                                    onClick={() => setPlaying((v) => !v)}
+                                    aria-pressed={!playing}
+                                    className="type-label text-paper/60 hover:text-paper px-4 py-3 transition-colors duration-300"
+                                >
+                                    {playing
+                                        ? t('lightbox.pause')
+                                        : t('lightbox.play')}
+                                </button>
+                            )}
+
                             <button
                                 type="button"
                                 onClick={() => setZoomed((v) => !v)}
@@ -257,24 +349,29 @@ export default function Lightbox({
                             className="absolute inset-0 cursor-default"
                         />
 
-                        <AnimatePresence mode="wait" initial={false}>
+                        {/* No `mode="wait"`: both photographs are mounted for
+                            the length of the slide so one is arriving while the
+                            other leaves. `custom` hands the travel direction to
+                            the exit variant, which has already been unmounted
+                            from the tree by the time it animates. */}
+                        <AnimatePresence initial={false} custom={direction}>
                             <motion.div
                                 key={current.id}
-                                className="relative flex h-full w-full items-center justify-center px-4 md:px-20"
-                                initial={
-                                    reduced
-                                        ? false
-                                        : { opacity: 0, scale: 0.98 }
-                                }
-                                animate={{ opacity: 1, scale: 1 }}
-                                exit={
-                                    reduced
-                                        ? undefined
-                                        : { opacity: 0, scale: 0.99 }
-                                }
+                                custom={direction}
+                                variants={reduced ? undefined : SLIDE}
+                                initial={reduced ? false : 'enter'}
+                                animate="center"
+                                exit={reduced ? undefined : 'exit'}
+                                className="absolute inset-0 flex items-center justify-center px-4 md:px-20"
                                 transition={{
-                                    duration: reduced ? 0 : 0.42,
-                                    ease: [0.16, 1, 0.3, 1],
+                                    x: {
+                                        duration: reduced ? 0 : 0.66,
+                                        ease: [0.16, 1, 0.3, 1],
+                                    },
+                                    // Shorter than the travel, so the pair
+                                    // crosses over without either going faint
+                                    // in the middle.
+                                    opacity: { duration: reduced ? 0 : 0.24 },
                                 }}
                                 // Swipe to turn the page, but not while zoomed
                                 // — there the drag belongs to the pan.
@@ -286,6 +383,12 @@ export default function Lightbox({
                                     else if (info.offset.x > SWIPE_THRESHOLD)
                                         go(-1);
                                 }}
+                                // Clicking the surround still closes; the
+                                // photograph itself handles its own clicks.
+                                onClick={(event) => {
+                                    if (event.target === event.currentTarget)
+                                        onClose();
+                                }}
                             >
                                 {url ? (
                                     <img
@@ -293,7 +396,32 @@ export default function Lightbox({
                                         alt={alt}
                                         draggable={false}
                                         decoding="async"
-                                        onClick={() => setZoomed((v) => !v)}
+                                        onPointerEnter={(event) => {
+                                            // Touch fires enter on tap and
+                                            // never leaves; only a real pointer
+                                            // can hover.
+                                            if (event.pointerType === 'mouse')
+                                                setHovering(true);
+                                        }}
+                                        onPointerLeave={() =>
+                                            setHovering(false)
+                                        }
+                                        onPointerDown={() => {
+                                            pressStartedAt.current = Date.now();
+                                            setPressing(true);
+                                        }}
+                                        onClick={() => {
+                                            // A hold was a pause, not a zoom.
+                                            const heldFor =
+                                                pressStartedAt.current === 0
+                                                    ? 0
+                                                    : Date.now() -
+                                                      pressStartedAt.current;
+                                            pressStartedAt.current = 0;
+                                            if (heldFor > HOLD_MS) return;
+
+                                            setZoomed((v) => !v);
+                                        }}
                                         onMouseMove={(event) => {
                                             if (!zoomed) return;
                                             // Pan by pointing: the part of the
@@ -346,6 +474,33 @@ export default function Lightbox({
                                 />
                             </>
                         )}
+
+                        {/* The autoplay clock, and its own read-out.
+
+                            There is no timer beside this: the advance fires on
+                            the bar's `animationend`, so pausing the animation
+                            pauses the slideshow by construction. A `setTimeout`
+                            running alongside a CSS animation would be two
+                            clocks that drift apart the first time you hold the
+                            picture still. Re-keyed on the index so each
+                            photograph restarts the run. */}
+                        {autoplay && (
+                            <span
+                                className="bg-paper/12 pointer-events-none absolute inset-x-0 top-0 z-10 h-px"
+                                aria-hidden="true"
+                            >
+                                <span
+                                    key={index}
+                                    onAnimationEnd={() => go(1)}
+                                    style={{
+                                        animationPlayState: paused
+                                            ? 'paused'
+                                            : 'running',
+                                    }}
+                                    className="animate-autoplay bg-royal-soft block h-full origin-left"
+                                />
+                            </span>
+                        )}
                     </div>
 
                     {/* --- Caption and filmstrip ----------------------- */}
@@ -371,7 +526,12 @@ export default function Lightbox({
                                         aria-label={t('lightbox.go_to', {
                                             number: i + 1,
                                         })}
-                                        onClick={() => onIndexChange(i)}
+                                        onClick={() =>
+                                            select(
+                                                i,
+                                                i >= (index ?? 0) ? 1 : -1,
+                                            )
+                                        }
                                         className={cn(
                                             'relative h-12 w-16 shrink-0 overflow-hidden transition-opacity duration-300 md:h-14 md:w-20',
                                             i === index

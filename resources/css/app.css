@@ -415,6 +415,24 @@
     animation: ken-burns-fit 28s var(--ease-out-expo) forwards;
 }
 
+/* The lightbox's autoplay clock. It is both the progress read-out and the timer
+   itself — the viewer advances on this animation's `animationend` — so it has to
+   be linear, and it is paused by `animation-play-state` rather than by anything
+   in JavaScript. A separate setTimeout would be a second clock that drifts away
+   from the bar the first time someone holds the picture still. */
+@keyframes autoplay-progress {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@utility animate-autoplay {
+    animation: autoplay-progress 5.5s linear forwards;
+}
+
 /* ==========================================================================
    Accessibility
    ========================================================================== */
