@@ -6,6 +6,7 @@ import Reveal, { RevealLines } from '@/Components/site/Reveal';
 import SectionHeading, { ArrowLink } from '@/Components/site/SectionHeading';
 import SiteLayout from '@/Layouts/SiteLayout';
 import { useTranslation } from '@/i18n';
+import { useMediaQuery } from '@/lib/useMediaQuery';
 import { pad } from '@/lib/utils';
 import type {
     AwardEntry,
@@ -52,7 +53,17 @@ export default function Home({
         offset: ['start start', 'end start'],
     });
 
-    const heroY = useTransform(scrollYProgress, [0, 1], ['0%', '22%']);
+    // Parallax needs the image to overscan its frame, and that overscan is
+    // pure crop: on a portrait phone a landscape photograph is already cut to
+    // a narrow slice, and 20% more zoom on top of it costs both the
+    // composition and the sharpness. Wide screens keep the drift.
+    const parallax = useMediaQuery('(min-width: 768px)');
+
+    const heroY = useTransform(
+        scrollYProgress,
+        [0, 1],
+        ['0%', parallax ? '22%' : '0%'],
+    );
     const heroFade = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
 
     const lead = featured[0] ?? recent[0] ?? null;
@@ -74,11 +85,11 @@ export default function Home({
             =============================================================== */}
             <section
                 ref={heroRef}
-                className="grain relative h-[100svh] min-h-[620px] overflow-hidden"
+                className="grain relative h-[82svh] min-h-[560px] overflow-hidden md:h-[100svh] md:min-h-[620px]"
             >
                 <motion.div
                     style={{ y: heroY }}
-                    className="absolute inset-0 -top-[10%] h-[120%]"
+                    className="absolute inset-0 md:-top-[10%] md:h-[120%]"
                 >
                     <Media
                         src={lead?.hero_image ?? lead?.cover_image}
@@ -91,7 +102,9 @@ export default function Home({
                         priority
                         sizes="100vw"
                         className="h-full w-full"
-                        imgClassName="animate-ken-burns"
+                        // The slow zoom is another 12% of crop it cannot
+                        // afford on a phone.
+                        imgClassName="md:animate-ken-burns"
                     />
                 </motion.div>
 

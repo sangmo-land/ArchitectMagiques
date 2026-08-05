@@ -106,7 +106,10 @@ export default function JournalShow({ post, related }: JournalShowProps) {
                         /* The article's own hero — left flat, like every other
                            page's opening image. */
                         lift={false}
-                        className="aspect-[16/9]"
+                        /* 16:9 across a phone is a 219px letterbox that crops
+                           the photograph to a band. A 4:3 frame matches the
+                           source and shows the whole picture. */
+                        className="aspect-[4/3] md:aspect-[16/9]"
                     />
                 </div>
 

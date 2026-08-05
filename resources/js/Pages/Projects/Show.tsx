@@ -3,6 +3,7 @@ import Plate from '@/Components/site/Plate';
 import Reveal, { RevealLines } from '@/Components/site/Reveal';
 import SiteLayout from '@/Layouts/SiteLayout';
 import { useTranslation } from '@/i18n';
+import { useMediaQuery } from '@/lib/useMediaQuery';
 import { cn } from '@/lib/utils';
 import type { Project, ProjectImage } from '@/types/site';
 import { Head, Link } from '@inertiajs/react';
@@ -36,7 +37,15 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
         target: heroRef,
         offset: ['start start', 'end start'],
     });
-    const heroY = useTransform(scrollYProgress, [0, 1], ['0%', '25%']);
+    // See Home: the parallax overscan is pure crop, and a portrait phone has
+    // none to spare on a landscape photograph.
+    const parallax = useMediaQuery('(min-width: 768px)');
+
+    const heroY = useTransform(
+        scrollYProgress,
+        [0, 1],
+        ['0%', parallax ? '25%' : '0%'],
+    );
 
     // Fact-sheet labels are ours to translate; the values are the studio's
     // content and appear as entered. `facts` rows are author-supplied
@@ -82,11 +91,11 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
             {/* Hero */}
             <div
                 ref={heroRef}
-                className="grain relative h-[88svh] min-h-[560px] overflow-hidden"
+                className="grain relative h-[74svh] min-h-[500px] overflow-hidden md:h-[88svh] md:min-h-[560px]"
             >
                 <motion.div
                     style={{ y: heroY }}
-                    className="absolute inset-0 -top-[10%] h-[120%]"
+                    className="absolute inset-0 md:-top-[10%] md:h-[120%]"
                 >
                     <Media
                         src={project.hero_image}
@@ -95,7 +104,7 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
                         priority
                         sizes="100vw"
                         className="h-full w-full"
-                        imgClassName="animate-ken-burns"
+                        imgClassName="md:animate-ken-burns"
                     />
                 </motion.div>
 
