@@ -135,18 +135,18 @@ class SiteEdgesTest extends TestCase
     public function test_every_page_describes_the_studio(): void
     {
         SiteSetting::current()->update([
-            'studio_name' => 'Architect Magiques',
+            'studio_name' => 'Rock Entreprise and Partners',
             'city' => 'Yaoundé',
             'country' => 'Cameroon',
-            'email' => 'studio@architectmagiques.cm',
+            'email' => 'studio@rockentreprisepartners.cm',
         ]);
 
-        $graph = $this->graphFrom('/studio');
+        $graph = $this->graphFrom('/about');
         $studio = $this->node($graph, 'ArchitecturalService');
 
-        $this->assertSame('Architect Magiques', $studio['name']);
+        $this->assertSame('Rock Entreprise and Partners', $studio['name']);
         $this->assertSame('Yaoundé', $studio['address']['addressLocality']);
-        $this->assertSame('studio@architectmagiques.cm', $studio['email']);
+        $this->assertSame('studio@rockentreprisepartners.cm', $studio['email']);
         $this->assertContains('English', $studio['availableLanguage']);
         $this->assertContains('French', $studio['availableLanguage']);
     }
@@ -155,7 +155,7 @@ class SiteEdgesTest extends TestCase
     {
         $post = $this->journalPost();
 
-        $article = $this->node($this->graphFrom("/journal/{$post->slug}"), 'Article');
+        $article = $this->node($this->graphFrom("/news/{$post->slug}"), 'Article');
 
         $this->assertSame('The section is where buildings are won', $article['headline']);
         $this->assertSame('en', $article['inLanguage']);
@@ -166,7 +166,7 @@ class SiteEdgesTest extends TestCase
     {
         $post = $this->journalPost();
 
-        $article = $this->node($this->graphFrom("/fr/journal/{$post->slug}"), 'Article');
+        $article = $this->node($this->graphFrom("/fr/news/{$post->slug}"), 'Article');
 
         $this->assertSame('C’est en coupe que les bâtiments se gagnent', $article['headline']);
         $this->assertSame('fr', $article['inLanguage']);
@@ -190,7 +190,7 @@ class SiteEdgesTest extends TestCase
         $crumbs = $this->node($this->graphFrom("/projects/{$project->slug}"), 'BreadcrumbList');
         $names = array_column($crumbs['itemListElement'], 'name');
 
-        $this->assertSame(['Architecture Studio', 'Projects', 'Halle de Mokolo'], $names);
+        $this->assertSame(['Building & Civil Engineering', 'Projects', 'Halle de Mokolo'], $names);
         $this->assertSame(url("/projects/{$project->slug}"), $crumbs['itemListElement'][2]['item']);
     }
 
@@ -200,7 +200,7 @@ class SiteEdgesTest extends TestCase
 
         $crumbs = $this->node($this->graphFrom("/fr/projects/{$project->slug}"), 'BreadcrumbList');
 
-        $this->assertSame('Projets', $crumbs['itemListElement'][1]['name']);
+        $this->assertSame('Réalisations', $crumbs['itemListElement'][1]['name']);
         $this->assertSame(url('/fr/projects'), $crumbs['itemListElement'][1]['item']);
     }
 
@@ -222,7 +222,7 @@ class SiteEdgesTest extends TestCase
     {
         $this->journalPost();
 
-        foreach (['/journal/feed.xml', '/fr/journal/feed.xml'] as $path) {
+        foreach (['/news/feed.xml', '/fr/news/feed.xml'] as $path) {
             $this->get($path)
                 ->assertOk()
                 ->assertHeader('Content-Type', 'application/rss+xml; charset=UTF-8');
@@ -233,15 +233,15 @@ class SiteEdgesTest extends TestCase
     {
         $this->journalPost();
 
-        $this->get('/journal/feed.xml')
+        $this->get('/news/feed.xml')
             ->assertSee('The section is where buildings are won')
             ->assertSee('<language>en</language>', false);
 
-        $this->get('/fr/journal/feed.xml')
+        $this->get('/fr/news/feed.xml')
             ->assertSee('C’est en coupe que les bâtiments se gagnent', false)
             ->assertSee('<language>fr</language>', false)
             // Items must point at the French article, not the English one.
-            ->assertSee(url('/fr/journal/the-section'), false);
+            ->assertSee(url('/fr/news/the-section'), false);
     }
 
     public function test_the_feed_declares_itself(): void
@@ -250,9 +250,9 @@ class SiteEdgesTest extends TestCase
 
         // Required by the spec, and with one feed per language it is how a
         // reader knows which of the two it subscribed to.
-        $this->get('/fr/journal/feed.xml')
+        $this->get('/fr/news/feed.xml')
             ->assertSee('rel="self"', false)
-            ->assertSee(url('/fr/journal/feed.xml'), false);
+            ->assertSee(url('/fr/news/feed.xml'), false);
     }
 
     public function test_the_feed_excludes_unpublished_posts(): void
@@ -260,23 +260,23 @@ class SiteEdgesTest extends TestCase
         $this->journalPost();
         $this->journalPost(['title' => 'Draft', 'slug' => 'draft', 'is_published' => false]);
 
-        $this->get('/journal/feed.xml')->assertDontSee('Draft');
+        $this->get('/news/feed.xml')->assertDontSee('Draft');
     }
 
     public function test_feed_xml_is_not_mistaken_for_a_post_slug(): void
     {
         // The route has to be declared before /journal/{journalPost}.
-        $this->get('/journal/feed.xml')
+        $this->get('/news/feed.xml')
             ->assertOk()
             ->assertHeader('Content-Type', 'application/rss+xml; charset=UTF-8');
     }
 
     public function test_pages_advertise_the_feed_for_both_languages(): void
     {
-        $this->get('/journal')
+        $this->get('/news')
             ->assertSee('application/rss+xml', false)
-            ->assertSee(url('/journal/feed.xml'), false)
-            ->assertSee(url('/fr/journal/feed.xml'), false);
+            ->assertSee(url('/news/feed.xml'), false)
+            ->assertSee(url('/fr/news/feed.xml'), false);
     }
 
     /*

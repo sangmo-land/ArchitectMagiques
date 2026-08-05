@@ -40,7 +40,7 @@ class PublicSiteTest extends TestCase
 
     public function test_static_pages_render(): void
     {
-        foreach (['/projects', '/studio', '/services', '/journal', '/contact'] as $path) {
+        foreach (['/projects', '/about', '/services', '/news', '/contact'] as $path) {
             $this->get($path)->assertOk();
         }
     }
@@ -77,7 +77,7 @@ class PublicSiteTest extends TestCase
             'is_published' => false,
         ]);
 
-        $this->get("/journal/{$post->slug}")->assertNotFound();
+        $this->get("/news/{$post->slug}")->assertNotFound();
     }
 
     public function test_sitemap_lists_published_content_only(): void

@@ -13,7 +13,7 @@ return new class extends Migration
         Schema::create('site_settings', function (Blueprint $table) {
             $table->id();
 
-            $table->string('studio_name')->default('Architect Magiques');
+            $table->string('studio_name')->default('Rock Entreprise and Partners');
             $table->string('tagline')->nullable();
             $table->text('manifesto')->nullable();
             $table->longText('about')->nullable();

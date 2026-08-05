@@ -1,4 +1,4 @@
-# Architect Magiques — working notes
+# Rock Entreprise and Partners — working notes
 
 Marketing site for an architecture studio. Laravel 13 + Inertia 2 + React 19, with a
 Filament v5 admin panel. See `README.md` for setup and the full content model.
@@ -81,7 +81,7 @@ the account area. The public site lives in `Components/site/` and `SiteLayout`.
   for zero — "0 projet", not "0 projets". Write counted messages as `singular|plural`
   and pass `{ count }`; the engine picks the form.
 - **Headline halves are separate keys** (`title_lead` / `title_accent`) because the
-  second half is set in italic clay on its own animated line. Word order differs between
+  second half is set in italic royal on its own animated line. Word order differs between
   languages, so never concatenate them — each locale writes both halves to suit its own
   grammar ("Selected / works" is "Œuvres / choisies", not "Choisies / œuvres").
 - **`i18n` must stay a closure in `HandleInertiaRequests`.** That middleware is in the
@@ -153,8 +153,16 @@ the account area. The public site lives in `Components/site/` and `SiteLayout`.
   English one are the same record. They used to be spelled out in both
   `ContactController` and `StoreInquiryRequest`; don't reintroduce that split.
 - **The site is light.** Surfaces are `paper`/`bone`/`sand`, rules are `line` and
-  `line-strong`, text is `ink`/`graphite`/`ash`/`mist`, and `clay` is the only accent.
-  The footer is the single inverted block (`pitch`).
+  `line-strong`, text is `ink`/`graphite`/`ash`/`mist`. The footer is the single
+  inverted block (`pitch`).
+- **The accents are the two colours of the studio mark, and they divide by job.**
+  `royal` is the accent that *carries meaning* — labels, categories, roles, links,
+  hover and active states, the italic half of a headline. `gold` is ornament and
+  never carries meaning: the mark, the lit aperture in generated artwork, the
+  marquee lozenge, display quote marks. That split is not taste — gold on paper
+  tops out near 3:1, enough for a filled shape and disqualifying for text.
+  `gold-deep` is the one gold that passes as text; `-soft` cuts are for the footer
+  and for the mark over photography. There is no `clay` any more.
 - **Translucent bars use the `lens` utility**, never an ad-hoc
   `bg-paper/80 backdrop-blur`. The panel is deliberately *under* 60% opaque so page
   content passes through — a 30px blur does the concealing, so text dissolves into a
@@ -165,10 +173,19 @@ the account area. The public site lives in `Components/site/` and `SiteLayout`.
   `Header` measures and publishes. `top-0` puts it behind the fixed header — with a
   lens you can see straight through and it looks broken. The value differs by
   breakpoint (66px desktop, 57px mobile), so don't hardcode it.
-- **The studio mark lives in `Components/site/Logo.tsx`** as inline SVG — a plot
-  square, a gable, and a lit aperture, drawn from the same three elements as the
-  generated placeholder artwork. Strokes use `currentColor` so it inverts with the
-  header; `public/favicon.svg` mirrors the same geometry. Keep the two in step.
+- **The studio mark lives in `Components/site/Logo.tsx`** as inline SVG: a gold
+  gable with a four-pane window (the A, read as a roof) locked to two royal peaks
+  (the M), traced from the painted sign. It does **not** take `currentColor` — a
+  monochrome cut of a two-colour logo is a different logo — so it inverts by
+  swapping to the `-soft` cuts instead, via `inverted`. Size it by height
+  (`h-8 w-auto`) and let the viewBox set the width.
+- **The tab icon is the navbar mark, not a variant of it.** `public/favicon.svg`
+  carries the same path data, the same gold and royal, and the same paper seam,
+  on a paper tile — the header and the tab are one logo. `favicon.ico` (32px) and
+  `apple-touch-icon.png` (180px) are rasterised *from* that SVG, and the `.ico`
+  matters: browsers probe `/favicon.ico` whatever the `<link>` tags say, and
+  Laravel ships a 0-byte placeholder there. Change the mark and all four move
+  together — `Logo.tsx` holds the copy of record.
 - **Text over photography uses `text-paper` and needs a `scrim`.** `text-ink` on a hero
   image is invisible; muted tones like `text-mist` disappear entirely. Pages that open
   on a full-bleed image pass `heroImage` to `SiteLayout` so the header inverts too.

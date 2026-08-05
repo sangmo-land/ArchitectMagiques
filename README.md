@@ -1,6 +1,6 @@
-# Architect Magiques
+# Rock Entreprise and Partners
 
-The website for Architect Magiques — an architecture and interiors studio based in
+The website for Rock Entreprise and Partners — an architecture and interiors studio based in
 Yaoundé, Cameroon. A Laravel application serving a React front end through Inertia,
 with a Filament admin panel for content.
 
@@ -51,7 +51,7 @@ php artisan serve
 The seeder creates a studio administrator:
 
 - URL: `/admin`
-- Email: `admin@architectmagiques.test`
+- Email: `admin@rockentreprisepartners.test`
 - Password: `password`
 
 **Change this before deploying.** Panel access is gated on `users.is_admin`; Breeze
@@ -107,7 +107,11 @@ hairlines and carried by white space.
 - **Surfaces** — `paper` → `bone` → `sand`, ruled with `line` / `line-strong`.
   `pitch` is the one inverted block, used for the footer.
 - **Text** — `ink`, `graphite`, `ash`, `mist`.
-- **Accent** — a single muted `clay`, used at very small scale only.
+- **Accents** — the studio mark's two colours, split by job. `royal` for anything
+  that carries meaning (labels, links, states, headline halves); `gold` for ornament
+  only (the mark, the lit aperture in generated artwork, quote marks), because gold
+  on paper is too low-contrast to read. `gold-deep` is the text-safe gold; the
+  `-soft` cuts are for the footer and for the mark over photography.
 - **Photography** — every content image goes through `<Plate>`, which unmasks the
   frame on entry, drifts the image slowly inside it as you scroll, lifts scale and
   saturation on hover, and lays a fine grain over the top. Never place a bare `<img>`.

@@ -53,7 +53,7 @@ export default function Error({ status }: ErrorProps) {
                 {/* The status number is set at hero scale — on a page with
                     almost nothing else on it, the number is the image. */}
                 <p
-                    className="numeric font-display text-clay/25 mt-10 text-[clamp(6rem,22vw,16rem)] leading-[0.82] tracking-[-0.03em]"
+                    className="numeric font-display text-royal/25 mt-10 text-[clamp(6rem,22vw,16rem)] leading-[0.82] tracking-[-0.03em]"
                     aria-hidden="true"
                 >
                     {status}
@@ -90,7 +90,7 @@ export default function Error({ status }: ErrorProps) {
 
                         <Link
                             href={path('/contact')}
-                            className="type-label text-mist hover:text-clay underline-offset-4 transition-colors hover:underline"
+                            className="type-label text-mist hover:text-royal underline-offset-4 transition-colors hover:underline"
                         >
                             {t('errors.get_in_touch')}
                         </Link>

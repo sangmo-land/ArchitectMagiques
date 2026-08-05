@@ -69,8 +69,15 @@ class Schema
             'description' => $settings['manifesto'] ?? null,
             'slogan' => $settings['tagline'] ?? null,
             'email' => $settings['email'] ?? null,
-            'telephone' => $settings['phone'] ?? null,
+            // schema.org takes a repeated telephone as a list; a single string
+            // holding both would be parsed as one unreachable number.
+            'telephone' => array_values(array_filter([
+                $settings['phone'] ?? null,
+                $settings['phone_secondary'] ?? null,
+            ])) ?: null,
             'foundingDate' => $settings['founded_year'] ?? null,
+            'taxID' => $settings['tax_number'] ?? null,
+            'identifier' => $settings['registration_number'] ?? null,
             'image' => $settings['og_image'] ? asset('storage/'.$settings['og_image']) : null,
             'logo' => url('/favicon.svg'),
             'address' => array_filter([
@@ -264,10 +271,13 @@ class Schema
                     'studio_name' => $settings->studio_name,
                     'email' => $settings->email,
                     'phone' => $settings->phone,
+                    'phone_secondary' => $settings->phone_secondary,
                     'address' => $settings->address,
                     'city' => $settings->city,
                     'country' => $settings->country,
                     'founded_year' => $settings->founded_year,
+                    'registration_number' => $settings->registration_number,
+                    'tax_number' => $settings->tax_number,
                     'og_image' => $settings->og_image,
                     'instagram_url' => $settings->instagram_url,
                     'linkedin_url' => $settings->linkedin_url,

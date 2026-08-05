@@ -1,6 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Matches the studio mark in Components/site/Logo.tsx: plot, gable, aperture. -->
-  <rect width="64" height="64" fill="#121214"/>
-  <path d="M8 44 L32 20 L56 44" fill="none" stroke="#fcfcfa" stroke-width="3.5" stroke-linejoin="miter"/>
-  <rect x="27" y="45" width="10" height="13" fill="#a86a44"/>
+  <!-- The studio mark exactly as the navbar draws it in Components/site/Logo.tsx:
+       same path data, same gold, same royal, same paper seam between the gable
+       and the peaks, on the same paper surface. The tab and the header have to
+       be the one logo. Keep the two in step. -->
+  <rect width="64" height="64" fill="#fcfcfa"/>
+  <g transform="translate(-1.1 9.3) scale(1.378)">
+    <path d="M27.5 5.5 L36 30 L31.6 30 L27.5 17.5 L23.4 30 L19 30 Z" fill="#3b3aa8"/>
+    <path d="M39.5 12 L46.5 30 L42.6 30 L39.5 20 L36.4 30 L32.5 30 Z" fill="#3b3aa8"/>
+    <path d="M13 3 L24.5 30 L18.5 30 L13 16.4 L7.5 30 L1.5 30 Z" fill="#c08a2e" stroke="#fcfcfa" stroke-width="1" stroke-linejoin="miter"/>
+    <rect x="11.2" y="22.2" width="1.7" height="1.7" fill="#c08a2e"/>
+    <rect x="13.3" y="22.2" width="1.7" height="1.7" fill="#c08a2e"/>
+    <rect x="11.2" y="24.3" width="1.7" height="1.7" fill="#c08a2e"/>
+    <rect x="13.3" y="24.3" width="1.7" height="1.7" fill="#c08a2e"/>
+  </g>
 </svg>

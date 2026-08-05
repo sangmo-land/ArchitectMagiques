@@ -63,9 +63,9 @@ class LocaleTest extends TestCase
         return [
             'home' => ['/'],
             'projects' => ['/projects'],
-            'studio' => ['/studio'],
+            'studio' => ['/about'],
             'services' => ['/services'],
-            'journal' => ['/journal'],
+            'journal' => ['/news'],
             'contact' => ['/contact'],
         ];
     }
@@ -101,8 +101,8 @@ class LocaleTest extends TestCase
 
     public function test_the_html_lang_attribute_follows_the_locale(): void
     {
-        $this->get('/studio')->assertSee('<html lang="en"', false);
-        $this->get('/fr/studio')->assertSee('<html lang="fr"', false);
+        $this->get('/about')->assertSee('<html lang="en"', false);
+        $this->get('/fr/about')->assertSee('<html lang="fr"', false);
     }
 
     /*
@@ -174,10 +174,10 @@ class LocaleTest extends TestCase
     {
         $this->get('/services')
             ->assertSee('Services')
-            ->assertSee('From feasibility and concept design', false);
+            ->assertSee('From feasibility and technical studies', false);
 
         $this->get('/fr/services')
-            ->assertSee('De la faisabilité et de l’esquisse', false);
+            ->assertSee('Des études de faisabilité et des études techniques', false);
     }
 
     public function test_contact_options_are_labelled_in_the_active_locale(): void
@@ -472,8 +472,8 @@ class LocaleTest extends TestCase
 
     public function test_routes_resolve_in_a_named_locale(): void
     {
-        $this->assertSame(url('/studio'), Locales::route('studio', [], 'en'));
-        $this->assertSame(url('/fr/studio'), Locales::route('studio', [], 'fr'));
+        $this->assertSame(url('/about'), Locales::route('studio', [], 'en'));
+        $this->assertSame(url('/fr/about'), Locales::route('studio', [], 'fr'));
     }
 
     public function test_unsupported_locales_are_rejected(): void

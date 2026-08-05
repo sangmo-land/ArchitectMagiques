@@ -14,30 +14,30 @@ return [
 
     'seo' => [
         'home' => [
-            'title' => 'Atelier d’architecture',
-            'description' => 'Un atelier d’architecture et d’intérieurs à Yaoundé, à la rencontre du paysage, de la lumière et de la matière.',
+            'title' => 'Bâtiment & génie civil',
+            'description' => 'Bureau d’études à Yaoundé pour les projets de bâtiment, de travaux publics et de génie civil — études techniques, suivi de chantier et réalisation.',
         ],
         'projects' => [
-            'title' => 'Projets',
-            'description' => 'Œuvres choisies de :studio — architecture résidentielle, culturelle et civique.',
+            'title' => 'Réalisations',
+            'description' => 'Réalisations choisies de :studio — bâtiment, travaux publics et génie civil au Cameroun.',
         ],
         'studio' => [
-            'title' => 'L’atelier',
-            'description' => 'Les personnes, les principes et les distinctions derrière :studio.',
+            'title' => 'Le bureau',
+            'description' => 'Les personnes, la méthode et les distinctions derrière :studio.',
         ],
         'services' => [
             'title' => 'Services',
-            'description' => 'De la faisabilité et de l’esquisse jusqu’à la livraison du chantier et aux intérieurs.',
+            'description' => 'Des études de faisabilité et des études techniques jusqu’au suivi de chantier et à la réception.',
         ],
         'journal' => [
-            'title' => 'Journal',
-            'description' => 'Essais, distinctions et actualités de l’atelier :studio.',
+            'title' => 'Actualités',
+            'description' => 'Notes de chantier, distinctions et actualités de :studio.',
         ],
         'contact' => [
             'title' => 'Contact',
             'description' => 'Engagez la conversation avec :studio au sujet de votre projet.',
         ],
-        'fallback_tagline' => 'Atelier d’architecture',
+        'fallback_tagline' => 'Bâtiment & génie civil',
     ],
 
     'contact' => [

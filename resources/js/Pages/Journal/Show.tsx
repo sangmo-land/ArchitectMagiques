@@ -53,7 +53,7 @@ export default function JournalShow({ post, related }: JournalShowProps) {
                 <header className="mx-auto max-w-3xl px-6 pt-40 pb-14 text-center md:pt-48">
                     <div className="flex items-center justify-center gap-3">
                         {post.category && (
-                            <span className="type-label text-clay">
+                            <span className="type-label text-royal">
                                 {post.category}
                             </span>
                         )}
@@ -103,6 +103,9 @@ export default function JournalShow({ post, related }: JournalShowProps) {
                         sizes="100vw"
                         parallax={0.14}
                         interactive={false}
+                        /* The article's own hero — left flat, like every other
+                           page's opening image. */
+                        lift={false}
                         className="aspect-[16/9]"
                     />
                 </div>
@@ -112,7 +115,7 @@ export default function JournalShow({ post, related }: JournalShowProps) {
                         <div
                             className={cn(
                                 'text-ash space-y-6 text-[1.0625rem] leading-[1.85] font-light tracking-[-0.006em] text-pretty',
-                                '[&_a]:text-clay [&_a]:underline [&_a]:underline-offset-4',
+                                '[&_a]:text-royal [&_a]:underline [&_a]:underline-offset-4',
                                 '[&_h2]:font-display [&_h2]:text-ink [&_h2]:mt-14 [&_h2]:mb-2 [&_h2]:text-3xl [&_h2]:leading-tight [&_h2]:tracking-[-0.018em]',
                                 '[&_h3]:font-display [&_h3]:text-ink [&_h3]:mt-10 [&_h3]:text-2xl',
                                 '[&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6',
@@ -156,7 +159,7 @@ export default function JournalShow({ post, related }: JournalShowProps) {
                                     {post.author.name}
                                 </p>
                                 {post.author.role && (
-                                    <p className="type-label text-clay mt-2">
+                                    <p className="type-label text-royal mt-2">
                                         {post.author.role}
                                     </p>
                                 )}
@@ -182,7 +185,7 @@ export default function JournalShow({ post, related }: JournalShowProps) {
                             {related.map((item, i) => (
                                 <Reveal key={item.id} delay={i * 0.08}>
                                     <Link
-                                        href={path(`/journal/${item.slug}`)}
+                                        href={path(`/news/${item.slug}`)}
                                         className="group block"
                                     >
                                         <Plate
@@ -196,7 +199,7 @@ export default function JournalShow({ post, related }: JournalShowProps) {
 
                                         <div className="mt-4 flex items-center gap-3">
                                             {item.category && (
-                                                <span className="type-label text-clay">
+                                                <span className="type-label text-royal">
                                                     {item.category}
                                                 </span>
                                             )}
@@ -205,7 +208,7 @@ export default function JournalShow({ post, related }: JournalShowProps) {
                                             </span>
                                         </div>
 
-                                        <h3 className="type-subheading text-ink group-hover:text-clay mt-3 transition-colors duration-300">
+                                        <h3 className="type-subheading text-ink group-hover:text-royal mt-3 transition-colors duration-300">
                                             {item.title}
                                         </h3>
                                     </Link>
@@ -215,8 +218,8 @@ export default function JournalShow({ post, related }: JournalShowProps) {
 
                         <div className="mt-14 text-center">
                             <Link
-                                href={path('/journal')}
-                                className="type-label text-mist hover:text-clay transition-colors"
+                                href={path('/news')}
+                                className="type-label text-mist hover:text-royal transition-colors"
                             >
                                 {t('journal.show.all_entries')}
                             </Link>

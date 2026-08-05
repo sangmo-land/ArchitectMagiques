@@ -25,6 +25,7 @@ class ContactController extends Controller
             'studio' => [
                 'email' => $settings->email,
                 'phone' => $settings->phone,
+                'phone_secondary' => $settings->phone_secondary,
                 'address' => $settings->address,
                 'city' => $settings->city,
                 'country' => $settings->country,

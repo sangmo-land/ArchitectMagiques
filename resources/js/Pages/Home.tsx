@@ -200,7 +200,7 @@ export default function Home({
 
                         <Reveal delay={0.1}>
                             <div className="mt-10">
-                                <ArrowLink href={path('/studio')}>
+                                <ArrowLink href={path('/about')}>
                                     {t('home.about_studio')}
                                 </ArrowLink>
                             </div>
@@ -290,7 +290,7 @@ export default function Home({
                                     href={path('/services')}
                                     className="group border-line hover:bg-bone grid items-baseline gap-4 border-b py-8 transition-colors duration-500 md:grid-cols-12 md:gap-8 md:py-10"
                                 >
-                                    <span className="type-label numeric text-clay md:col-span-1">
+                                    <span className="type-label numeric text-royal md:col-span-1">
                                         {service.number ?? pad(i + 1)}
                                     </span>
 
@@ -400,7 +400,7 @@ export default function Home({
                         label={t('home.journal_label')}
                         title={t('home.journal_title')}
                         action={
-                            <ArrowLink href={path('/journal')}>
+                            <ArrowLink href={path('/news')}>
                                 {t('home.read_journal')}
                             </ArrowLink>
                         }
@@ -410,7 +410,7 @@ export default function Home({
                         {journal.map((post, i) => (
                             <Reveal key={post.id} delay={i * 0.08}>
                                 <Link
-                                    href={path(`/journal/${post.slug}`)}
+                                    href={path(`/news/${post.slug}`)}
                                     className="group block"
                                 >
                                     <Plate
@@ -424,7 +424,7 @@ export default function Home({
 
                                     <div className="mt-5 flex items-center gap-3">
                                         {post.category && (
-                                            <span className="type-label text-clay">
+                                            <span className="type-label text-royal">
                                                 {post.category}
                                             </span>
                                         )}

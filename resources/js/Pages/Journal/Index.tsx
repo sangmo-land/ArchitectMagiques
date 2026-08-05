@@ -17,7 +17,7 @@ export default function JournalIndex({ posts }: JournalIndexProps) {
 
     return (
         <>
-            <Head title={t('nav.journal')} />
+            <Head title={t('nav.news')} />
 
             <section className="mx-auto max-w-[1680px] px-6 pt-40 pb-16 md:px-10 md:pt-48 md:pb-20 lg:px-14">
                 <span className="type-label numeric text-mist flex items-center gap-4">
@@ -32,7 +32,7 @@ export default function JournalIndex({ posts }: JournalIndexProps) {
                     <RevealLines lines={[t('journal.index.title_lead')]} />
                     <span className="-mb-[0.16em] block overflow-hidden pb-[0.16em]">
                         <motion.span
-                            className="text-clay block italic"
+                            className="text-royal block italic"
                             initial={{ y: '110%' }}
                             animate={{ y: 0 }}
                             transition={{
@@ -70,7 +70,7 @@ export default function JournalIndex({ posts }: JournalIndexProps) {
                     <section className="mx-auto max-w-[1680px] px-6 pb-20 md:px-10 lg:px-14">
                         <Reveal>
                             <Link
-                                href={path(`/journal/${lead.slug}`)}
+                                href={path(`/news/${lead.slug}`)}
                                 className="group grid gap-10 lg:grid-cols-12 lg:gap-16"
                             >
                                 <div className="lg:col-span-7">
@@ -88,7 +88,7 @@ export default function JournalIndex({ posts }: JournalIndexProps) {
                                 <div className="flex flex-col justify-center lg:col-span-5">
                                     <div className="flex items-center gap-3">
                                         {lead.category && (
-                                            <span className="type-label text-clay">
+                                            <span className="type-label text-royal">
                                                 {lead.category}
                                             </span>
                                         )}
@@ -97,7 +97,7 @@ export default function JournalIndex({ posts }: JournalIndexProps) {
                                         </span>
                                     </div>
 
-                                    <h2 className="type-feature text-ink group-hover:text-clay mt-5 text-balance transition-colors duration-500">
+                                    <h2 className="type-feature text-ink group-hover:text-royal mt-5 text-balance transition-colors duration-500">
                                         {lead.title}
                                     </h2>
 
@@ -139,7 +139,7 @@ export default function JournalIndex({ posts }: JournalIndexProps) {
                                         delay={(i % 3) * 0.08}
                                     >
                                         <Link
-                                            href={path(`/journal/${post.slug}`)}
+                                            href={path(`/news/${post.slug}`)}
                                             className="group block"
                                         >
                                             <Plate
@@ -153,7 +153,7 @@ export default function JournalIndex({ posts }: JournalIndexProps) {
 
                                             <div className="mt-5 flex items-center gap-3">
                                                 {post.category && (
-                                                    <span className="type-label text-clay">
+                                                    <span className="type-label text-royal">
                                                         {post.category}
                                                     </span>
                                                 )}
@@ -164,7 +164,7 @@ export default function JournalIndex({ posts }: JournalIndexProps) {
                                                 </span>
                                             </div>
 
-                                            <h3 className="type-subheading text-ink group-hover:text-clay mt-3 transition-colors duration-300">
+                                            <h3 className="type-subheading text-ink group-hover:text-royal mt-3 transition-colors duration-300">
                                                 {post.title}
                                             </h3>
 

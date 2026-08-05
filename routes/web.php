@@ -39,15 +39,20 @@ foreach (Locales::all() as $locale) {
             Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
             Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
 
-            Route::get('/studio', StudioController::class)->name('studio');
+            // Paths and route names diverge here on purpose. The public URLs
+            // read as a bureau d'études would name them — /about, /news —
+            // while the names stay `studio` and `journal.*`, matching the
+            // controllers, the JournalPost model and the i18n namespaces that
+            // every one of them is reached through.
+            Route::get('/about', StudioController::class)->name('studio');
 
             Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
 
-            Route::get('/journal', [JournalController::class, 'index'])->name('journal.index');
+            Route::get('/news', [JournalController::class, 'index'])->name('journal.index');
             // Registered before the {journalPost} route so 'feed.xml' is not
             // swallowed as a slug.
-            Route::get('/journal/feed.xml', FeedController::class)->name('journal.feed');
-            Route::get('/journal/{journalPost}', [JournalController::class, 'show'])->name('journal.show');
+            Route::get('/news/feed.xml', FeedController::class)->name('journal.feed');
+            Route::get('/news/{journalPost}', [JournalController::class, 'show'])->name('journal.show');
 
             Route::get('/contact', [ContactController::class, 'create'])->name('contact.create');
             // Named limiter, not `throttle:6,1` — the limit has to span every

@@ -92,7 +92,7 @@ class AdminContentTest extends TestCase
     {
         Livewire::test(ManageSiteSettings::class)
             ->fillForm([
-                'studio_name' => 'Architect Magiques',
+                'studio_name' => 'Rock Entreprise and Partners',
                 'tagline' => 'Between landscape, light and material.',
                 'email' => 'studio@architectmagiques.test',
                 'city' => 'Paris',

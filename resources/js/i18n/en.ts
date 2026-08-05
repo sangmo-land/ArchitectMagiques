@@ -12,7 +12,7 @@
  *   - `singular|plural` marks a counted message, selected by a `count`
  *     replacement using the locale's own plural rule.
  *   - Headline halves are separate keys (`title_lead` / `title_accent`) because
- *     the second half is set in italic clay and animates on its own line. Word
+ *     the second half is set in italic royal and animates on its own line. Word
  *     order differs between languages, so they cannot be concatenated blindly —
  *     each locale writes both halves to suit its own grammar.
  *
@@ -27,9 +27,9 @@
 const en = {
     nav: {
         projects: 'Projects',
-        studio: 'Studio',
+        about: 'The firm',
         services: 'Services',
-        journal: 'Journal',
+        news: 'News',
         contact: 'Contact',
     },
 
@@ -41,24 +41,26 @@ const en = {
         local_time: 'Local time {time}',
         primary_nav: 'Primary',
         mobile_nav: 'Mobile',
-        studio_fallback: 'Studio',
+        studio_fallback: 'The firm',
         language: 'Language',
         language_switch: 'View this page in {language}',
     },
 
     logo: {
-        descriptor: 'Architecture & Interiors',
+        descriptor: 'Building & Civil Engineering',
     },
 
     footer: {
         start_conversation: 'Start a conversation',
         build_lead: "Let's build",
         build_accent: 'something',
-        studio: 'Studio',
+        studio: 'Office',
         contact: 'Contact',
         navigate: 'Navigate',
         follow: 'Follow',
         established: 'established {year}',
+        registration_number: 'NRCCM',
+        tax_number: 'NUI',
     },
 
     common: {
@@ -67,7 +69,7 @@ const en = {
         scroll: 'Scroll',
         previous_projects: 'Previous projects',
         more_projects: 'More projects',
-        placeholder_alt: 'Architectural study',
+        placeholder_alt: 'Construction study',
         min_read: '{count} min read',
         skip_to_content: 'Skip to content',
     },
@@ -100,7 +102,7 @@ const en = {
         },
         '500': {
             title: 'Something broke at our end',
-            body: 'This is our fault, not yours. The studio has been notified. Please try again shortly.',
+            body: 'This is our fault, not yours. The office has been notified. Please try again shortly.',
         },
         '503': {
             title: 'Briefly closed for works',
@@ -113,33 +115,33 @@ const en = {
     },
 
     home: {
-        seo_title: 'Architecture Studio',
-        hero_line_one: 'Architecture',
-        hero_line_two: 'that holds',
-        hero_accent: 'its silence',
+        seo_title: 'Building & Civil Engineering',
+        hero_line_one: 'Built to',
+        hero_line_two: 'outlast',
+        hero_accent: 'the rain',
         tagline_fallback:
-            'An architecture and interiors studio working between landscape, light and material.',
+            'A design office for building, public works and civil engineering, from the first study to reception of works.',
         view_work: 'View the work',
         start_project: 'Start a project',
         since: 'Since {year}',
-        the_studio: 'The studio',
+        the_studio: 'The firm',
         manifesto_fallback:
-            'We design buildings that age well — quiet, durable, and specific to the ground they stand on.',
-        about_studio: 'About the studio',
+            'We study the ground, size the structure honestly, and stay on site until the work is signed off.',
+        about_studio: 'About the firm',
         selected_work: 'Selected work',
-        work_title_lead: 'Projects shaped by',
-        work_title_accent: 'place',
+        work_title_lead: 'Work that answers',
+        work_title_accent: 'the ground',
         all_projects: 'All projects',
         what_we_do: 'What we do',
-        services_title: 'From first sketch to handover',
+        services_title: 'From first study to reception of works',
         services_intro:
-            'A single team carries a project through every stage, so intent survives the journey from drawing to building.',
+            'One team carries a project through every stage, so what was calculated is what gets built.',
         all_services: 'All services',
         in_their_words: 'In their words',
         recognition: 'Recognition',
-        journal_label: 'Journal',
-        journal_title: 'Notes from the studio',
-        read_journal: 'Read the journal',
+        journal_label: 'News',
+        journal_title: 'Notes from site',
+        read_journal: 'Read all news',
     },
 
     projects: {
@@ -147,7 +149,7 @@ const en = {
             count: '{count} project|{count} projects',
             title_lead: 'Selected',
             title_accent: 'works',
-            intro: 'Each project begins with the ground it sits on — its light, its climate, its history — and ends with a building that could not have been placed anywhere else.',
+            intro: 'Each project begins with the ground it sits on — its soil, its slope, where the water goes — and ends with something built to survive what this climate does to it.',
             all_filter: 'All',
             empty_title: 'Nothing here yet',
             empty_body: 'No published projects in this category.',
@@ -175,16 +177,16 @@ const en = {
 
     studio: {
         established: 'Established {year}',
-        the_studio: 'The studio',
+        the_studio: 'The firm',
         title_lead: 'A practice of',
-        title_accent: 'patience',
+        title_accent: 'measurement',
         count_projects: 'Projects',
         count_awards: 'Awards',
         count_people: 'People',
         people_label: 'The people',
         people_title: 'Small by intention',
         people_intro:
-            'Every project is led by a partner from first sketch to final handover. We stay small so nothing is delegated away.',
+            'Every project is led by one engineer from the first survey to reception of works. We stay small so nothing is delegated away.',
         recognition_label: 'Recognition',
         awards_title: 'Awards & honours',
         undated: 'Undated',
@@ -196,28 +198,28 @@ const en = {
         stage_count: '{count} stage|{count} stages',
         title_lead: 'How we',
         title_accent: 'work',
-        intro: 'We take projects from the first conversation to the day the doors open — and often stay involved long after. One team carries every stage, so intent survives the journey from drawing to building.',
+        intro: 'We take projects from the first survey to reception of works — and often stay involved long after. One team carries every stage, so what was calculated is what gets built.',
         the_process: 'The process',
         deliverables: 'Deliverables',
         empty: 'Services coming soon',
         close_title: 'Not sure where your project fits?',
         close_body:
-            "Most conversations start with a sketch on a napkin. Tell us what you have in mind and we'll tell you honestly whether we're the right studio.",
+            "Most projects start with a site and a question. Tell us what you have in mind and we'll tell you honestly whether we're the right office for it.",
         close_cta: 'Start a conversation',
     },
 
     journal: {
         index: {
             count: '{count} entry|{count} entries',
-            title_lead: 'The',
-            title_accent: 'journal',
-            intro: 'Essays on material and light, notes on projects in progress, and the occasional award.',
+            title_lead: 'News from',
+            title_accent: 'the field',
+            intro: 'Notes on method and materials, updates from sites in progress, and the occasional award.',
             empty_title: 'No entries yet',
-            empty_body: 'The first essay is being written.',
+            empty_body: 'The first entry is being written.',
         },
         show: {
             keep_reading: 'Keep reading',
-            all_entries: 'All journal entries',
+            all_entries: 'All news',
         },
     },
 
@@ -227,7 +229,7 @@ const en = {
         title_accent: 'your project',
         email: 'Email',
         telephone: 'Telephone',
-        studio: 'Studio',
+        studio: 'Office',
         hours: 'Hours',
         reassurance:
             'We read every enquiry ourselves and reply within two working days.',

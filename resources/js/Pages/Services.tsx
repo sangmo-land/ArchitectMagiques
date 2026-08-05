@@ -49,7 +49,7 @@ export default function Services({ services }: ServicesProps) {
                     <RevealLines lines={[t('services.title_lead')]} />
                     <span className="-mb-[0.16em] block overflow-hidden pb-[0.16em]">
                         <motion.span
-                            className="text-clay block italic"
+                            className="text-royal block italic"
                             initial={{ y: '110%' }}
                             animate={{ y: 0 }}
                             transition={{
@@ -94,7 +94,7 @@ export default function Services({ services }: ServicesProps) {
                                             className={cn(
                                                 'type-label numeric transition-colors duration-300',
                                                 active === i
-                                                    ? 'text-clay'
+                                                    ? 'text-royal'
                                                     : 'text-mist',
                                             )}
                                         >
@@ -160,7 +160,7 @@ export default function Services({ services }: ServicesProps) {
                                                     className={cn(
                                                         'type-label numeric shrink-0 transition-colors duration-300',
                                                         active === i
-                                                            ? 'text-clay'
+                                                            ? 'text-royal'
                                                             : 'text-mist',
                                                     )}
                                                 >
@@ -252,7 +252,7 @@ function Stage({
         >
             <Reveal>
                 <div className="border-line-strong flex items-baseline gap-5 border-b pb-5">
-                    <span className="type-label numeric text-clay">
+                    <span className="type-label numeric text-royal">
                         {service.number ?? pad(index + 1)}
                     </span>
                     <h2 className="type-feature text-ink">{service.title}</h2>
@@ -274,7 +274,7 @@ function Stage({
                             <div
                                 className={cn(
                                     'type-body text-ash mt-6 space-y-4 text-pretty',
-                                    '[&_a]:text-clay [&_a]:underline [&_a]:underline-offset-4',
+                                    '[&_a]:text-royal [&_a]:underline [&_a]:underline-offset-4',
                                     '[&_ul]:list-disc [&_ul]:pl-5',
                                 )}
                                 dangerouslySetInnerHTML={{

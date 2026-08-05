@@ -227,7 +227,7 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
 
                         {project.brief && (
                             <Reveal delay={0.1}>
-                                <h2 className="type-label text-clay mt-16">
+                                <h2 className="type-label text-royal mt-16">
                                     {t('projects.show.brief')}
                                 </h2>
                                 <Prose html={project.brief} className="mt-5" />
@@ -236,7 +236,7 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
 
                         {project.approach && (
                             <Reveal delay={0.1}>
-                                <h2 className="type-label text-clay mt-16">
+                                <h2 className="type-label text-royal mt-16">
                                     {t('projects.show.approach')}
                                 </h2>
                                 <Prose
@@ -303,9 +303,10 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
                         <Reveal>
                             <blockquote>
                                 <p className="type-statement text-ink text-balance">
-                                    <span className="text-clay">“</span>
+                                    {/* Ornament, not meaning — so gold. */}
+                                    <span className="text-gold">“</span>
                                     {project.testimonials[0].quote}
-                                    <span className="text-clay">”</span>
+                                    <span className="text-gold">”</span>
                                 </p>
                                 <footer className="type-micro text-mist mt-8">
                                     <span className="text-ink">
@@ -333,7 +334,7 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
                 <div className="mt-12 text-center">
                     <Link
                         href={path('/projects')}
-                        className="type-label text-mist hover:text-clay transition-colors"
+                        className="type-label text-mist hover:text-royal transition-colors"
                     >
                         {t('projects.show.all_projects')}
                     </Link>
@@ -372,7 +373,9 @@ function ProjectNavLink({
                     alt={project.title}
                     seed={project.slug}
                     className="h-full w-full"
-                    imgClassName="transition-transform duration-1000 group-hover:scale-110"
+                    // A little more travel than a full plate's 1.04: at 80px
+                    // tall, four per cent is three pixels and reads as nothing.
+                    imgClassName="plate-motion duration-[900ms] group-hover:scale-[1.06]"
                 />
             </div>
 
@@ -382,7 +385,7 @@ function ProjectNavLink({
                         ? t('projects.show.next_project')
                         : t('projects.show.previous_project')}
                 </span>
-                <span className="type-subheading text-ink group-hover:text-clay mt-3 block truncate transition-colors duration-300">
+                <span className="type-subheading text-ink group-hover:text-royal mt-3 block truncate transition-colors duration-300">
                     {project.title}
                 </span>
             </div>
@@ -398,7 +401,7 @@ function Prose({ html, className }: { html: string; className?: string }) {
         <div
             className={cn(
                 'measure type-body text-ash space-y-5 text-pretty',
-                '[&_a]:text-clay [&_a]:underline [&_a]:underline-offset-4',
+                '[&_a]:text-royal [&_a]:underline [&_a]:underline-offset-4',
                 '[&_h2]:font-display [&_h2]:text-ink [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:tracking-tight',
                 '[&_h3]:font-display [&_h3]:text-ink [&_h3]:mt-8 [&_h3]:text-xl',
                 '[&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5',

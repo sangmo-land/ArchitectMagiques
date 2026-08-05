@@ -89,6 +89,11 @@ class ManageSiteSettings extends Page
                             Section::make()->columns(2)->schema([
                                 TextInput::make('email')->email()->maxLength(255),
                                 TextInput::make('phone')->tel()->maxLength(255),
+                                TextInput::make('phone_secondary')
+                                    ->label('Second phone')
+                                    ->tel()
+                                    ->maxLength(255)
+                                    ->helperText('Optional. Shown beneath the first, as its own dialable link.'),
                                 TextInput::make('city')->maxLength(255),
                                 TextInput::make('country')->maxLength(255),
                                 TextInput::make('opening_hours')
@@ -96,6 +101,20 @@ class ManageSiteSettings extends Page
                                     ->maxLength(255),
                                 Textarea::make('address')->rows(3)->columnSpanFull(),
                             ]),
+
+                            Section::make('Registration')
+                                ->description('Shown as fine print in the footer.')
+                                ->columns(2)
+                                ->schema([
+                                    TextInput::make('registration_number')
+                                        ->label('NRCCM')
+                                        ->placeholder('RC/YAO/2020/A/3680')
+                                        ->maxLength(255),
+                                    TextInput::make('tax_number')
+                                        ->label('NUI')
+                                        ->placeholder('P058715225683')
+                                        ->maxLength(255),
+                                ]),
                         ]),
 
                         // The studio's name, address, phone and email read the

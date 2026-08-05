@@ -6,7 +6,7 @@
 @source '../views';
 
 /* ==========================================================================
-   Architect Magiques — design system
+   Rock Entreprise and Partners — design system
 
    Direction follows how established practices actually present work: a light,
    near-monochrome page where photography is the only source of colour, ruled
@@ -38,13 +38,31 @@
     --color-pitch: #0f0f10;
     --color-slate: #1b1c1e;
 
-    /* --- Accent: one muted clay, used at very small scale ---------------- */
-    --color-clay: #8a5230;
-    --color-clay-soft: #a86a44;
+    /* --- Accents: the two colours of the studio mark ---------------------
+       Royal is the accent that carries meaning — labels, links, states,
+       headline halves. Gold is ornament and never carries meaning, because
+       it cannot: gold on near-white tops out around 3:1, which is fine for a
+       filled shape and disqualifying for anything anyone has to read. The
+       -soft pair is for the footer and for type over photography, where the
+       page colours are the ones that go dark. --gold-deep is the single gold
+       that passes as text; reach for it only when warmth is the point. */
+    --color-royal: #3b3aa8;
+    --color-royal-soft: #7d7ce4;
+    --color-gold: #c08a2e;
+    --color-gold-soft: #e6bd6d;
+    --color-gold-deep: #7d5f1c;
 
-    /* --- Motion --------------------------------------------------------- */
+    /* --- Motion ---------------------------------------------------------
+       Entrances and hovers want different curves. An entrance plays once,
+       from rest, and never reverses, so a hard ease-out reads as arrival.
+       A hover is a two-way state that can be reversed halfway through —
+       and ease-out-expo covers four fifths of its travel in the first fifth
+       of the duration, so catching it mid-flight looks like a snap. Hovers
+       use the symmetric curve instead: same gentle rate leaving as
+       returning, whichever direction it is interrupted in. */
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+    --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
 
     --radius-none: 0px;
 }
@@ -216,6 +234,51 @@
         mix-blend-mode: multiply;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
     }
+}
+
+/* --------------------------------------------------------------------------
+   Depth — content plates sit *on* the paper rather than in it.
+
+   Three casts rather than one: a tight contact shadow anchoring the bottom
+   edge, a mid ambient one, and a wide diffuse fall-off. Every layer is mixed
+   from --color-ink so the shadow stays warm like the surfaces around it; a
+   neutral grey goes grubby against #fcfcfa. Corners stay square — the lift is
+   what separates the image from the page, never a rounded corner.
+   -------------------------------------------------------------------------- */
+@utility plate-depth {
+    box-shadow:
+        0 2px 4px -2px color-mix(in oklab, var(--color-ink) 16%, transparent),
+        0 16px 32px -12px color-mix(in oklab, var(--color-ink) 24%, transparent),
+        0 40px 72px -32px color-mix(in oklab, var(--color-ink) 30%, transparent);
+}
+
+/* The motion half of the same treatment, and the reason it is a utility
+   rather than a string of classes at each call site.
+
+   Tailwind v4 animates `scale`, `translate` and `rotate` as their own CSS
+   properties, not as parts of `transform`. A hand-written
+   `transition-[transform,filter]` therefore covers the saturation and
+   silently drops the scale — the photograph jumps to its hover size while
+   the colour eases in over a second behind it. That is exactly what a
+   "not smooth" hover looks like, and it is invisible in the class list.
+   Naming the whole property set once means no call site can forget half
+   of it again. */
+@utility plate-motion {
+    transition-property: box-shadow, transform, translate, scale, rotate, filter;
+    transition-timing-function: var(--ease-in-out-cubic);
+    /* A large photograph repainted every frame is what makes a slow scale
+       visibly step; its own compositor layer is what stops it. */
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+/* Hovered: the cast lengthens and softens rather than merely darkening, which
+   is what reads as distance from the page instead of a heavier shadow. */
+@utility plate-depth-lift {
+    box-shadow:
+        0 4px 8px -4px color-mix(in oklab, var(--color-ink) 12%, transparent),
+        0 26px 46px -18px color-mix(in oklab, var(--color-ink) 24%, transparent),
+        0 62px 96px -44px color-mix(in oklab, var(--color-ink) 30%, transparent);
 }
 
 /* --------------------------------------------------------------------------

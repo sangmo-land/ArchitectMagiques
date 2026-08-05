@@ -63,7 +63,7 @@ export default function ProjectsIndex({
                     <RevealLines lines={[t('projects.index.title_lead')]} />
                     <span className="-mb-[0.16em] block overflow-hidden pb-[0.16em]">
                         <motion.span
-                            className="text-clay block italic"
+                            className="text-royal block italic"
                             initial={{ y: '110%' }}
                             animate={{ y: 0 }}
                             transition={{
@@ -130,7 +130,7 @@ export default function ProjectsIndex({
                         </p>
                         <Link
                             href={path('/projects')}
-                            className="type-label text-clay mt-8 inline-block"
+                            className="type-label text-royal mt-8 inline-block"
                         >
                             {t('projects.index.clear_filter')}
                         </Link>

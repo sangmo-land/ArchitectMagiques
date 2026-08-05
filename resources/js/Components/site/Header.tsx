@@ -20,9 +20,9 @@ import { useEffect, useRef, useState } from 'react';
  */
 const NAV: Array<{ key: MessageKey; href: string }> = [
     { key: 'nav.projects', href: '/projects' },
-    { key: 'nav.studio', href: '/studio' },
+    { key: 'nav.about', href: '/about' },
     { key: 'nav.services', href: '/services' },
-    { key: 'nav.journal', href: '/journal' },
+    { key: 'nav.news', href: '/news' },
 ];
 
 interface HeaderProps {
@@ -168,7 +168,7 @@ export default function Header({ overImage = false }: HeaderProps) {
                             <span
                                 className={cn(
                                     'h-1 w-1 rounded-full',
-                                    inverted ? 'bg-paper/60' : 'bg-clay',
+                                    inverted ? 'bg-paper/60' : 'bg-royal',
                                 )}
                                 aria-hidden="true"
                             />
@@ -337,7 +337,7 @@ export default function Header({ overImage = false }: HeaderProps) {
                                 )}
                             </div>
 
-                            <LogoMark className="text-ink opacity-30" />
+                            <LogoMark className="opacity-30" />
                         </motion.div>
                     </motion.div>
                 )}

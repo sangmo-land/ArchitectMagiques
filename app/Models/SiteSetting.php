@@ -64,7 +64,7 @@ class SiteSetting extends Model
     public static function current(): self
     {
         return static::firstOrCreate(['id' => 1], [
-            'studio_name' => 'Architect Magiques',
+            'studio_name' => 'Rock Entreprise and Partners',
         ]);
     }
 }

@@ -18,30 +18,30 @@ return [
 
     'seo' => [
         'home' => [
-            'title' => 'Architecture Studio',
-            'description' => 'An architecture and interiors studio in Yaoundé, working between landscape, light and material.',
+            'title' => 'Building & Civil Engineering',
+            'description' => 'A design office in Yaoundé for building, public works and civil engineering projects — technical studies, site supervision and delivery.',
         ],
         'projects' => [
             'title' => 'Projects',
-            'description' => 'Selected works by :studio — residential, cultural and civic architecture.',
+            'description' => 'Selected works by :studio — buildings, public works and civil engineering across Cameroon.',
         ],
         'studio' => [
-            'title' => 'Studio',
-            'description' => 'The people, principles and recognition behind :studio.',
+            'title' => 'The firm',
+            'description' => 'The people, method and recognition behind :studio.',
         ],
         'services' => [
             'title' => 'Services',
-            'description' => 'From feasibility and concept design through to construction delivery and interiors.',
+            'description' => 'From feasibility and technical studies through to site supervision and handover.',
         ],
         'journal' => [
-            'title' => 'Journal',
-            'description' => 'Essays, awards and studio news from :studio.',
+            'title' => 'News',
+            'description' => 'Notes from site, awards and news from :studio.',
         ],
         'contact' => [
             'title' => 'Contact',
             'description' => 'Start a conversation with :studio about your project.',
         ],
-        'fallback_tagline' => 'Architecture Studio',
+        'fallback_tagline' => 'Building & Civil Engineering',
     ],
 
     'contact' => [

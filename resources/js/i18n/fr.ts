@@ -7,21 +7,22 @@ import type { Messages } from './en';
  * or misspelled key fails `npm run typecheck`.
  *
  * Notes on the translation rather than the mechanism:
- *   - The studio is in Yaoundé, so this is the register a Cameroonian practice
- *     would actually publish in: "atelier" for the studio, "maîtrise d'œuvre"
- *     vocabulary for the process, typographic apostrophes throughout.
+ *   - The firm is in Yaoundé, so this is the register a Cameroonian bureau
+ *     d'études would actually publish in: "le bureau" rather than "l'atelier",
+ *     BTP and génie civil vocabulary for the process ("levé", "réception des
+ *     travaux"), typographic apostrophes throughout.
  *   - Headline halves are rewritten, not translated word-for-word, because the
  *     accent half carries the italic and has to land on a noun that works
- *     alone: "Selected / works" becomes "Œuvres / choisies".
+ *     alone: "News from / the field" becomes "Nouvelles du / terrain".
  *   - Counted messages keep the French rule that zero takes the singular; the
  *     engine's plural selector handles the choice.
  */
 const fr: Messages = {
     nav: {
-        projects: 'Projets',
-        studio: 'L’atelier',
+        projects: 'Réalisations',
+        about: 'Le bureau',
         services: 'Services',
-        journal: 'Journal',
+        news: 'Actualités',
         contact: 'Contact',
     },
 
@@ -33,24 +34,26 @@ const fr: Messages = {
         local_time: 'Heure locale {time}',
         primary_nav: 'Principale',
         mobile_nav: 'Mobile',
-        studio_fallback: 'Atelier',
+        studio_fallback: 'Le bureau',
         language: 'Langue',
         language_switch: 'Voir cette page en {language}',
     },
 
     logo: {
-        descriptor: 'Architecture & Intérieurs',
+        descriptor: 'Bâtiment & Génie Civil',
     },
 
     footer: {
         start_conversation: 'Engagez la conversation',
         build_lead: 'Construisons',
         build_accent: 'ensemble',
-        studio: 'Atelier',
+        studio: 'Bureau',
         contact: 'Contact',
         navigate: 'Navigation',
         follow: 'Suivre',
         established: 'fondé en {year}',
+        registration_number: 'NRCCM',
+        tax_number: 'NUI',
     },
 
     common: {
@@ -59,7 +62,7 @@ const fr: Messages = {
         scroll: 'Défiler',
         previous_projects: 'Projets précédents',
         more_projects: 'Projets suivants',
-        placeholder_alt: 'Étude architecturale',
+        placeholder_alt: 'Étude de construction',
         min_read: '{count} min de lecture',
         skip_to_content: 'Aller au contenu',
     },
@@ -87,7 +90,7 @@ const fr: Messages = {
         },
         '500': {
             title: 'Quelque chose a cédé de notre côté',
-            body: 'L’erreur vient de nous, pas de vous. L’atelier a été prévenu. Merci de réessayer dans un instant.',
+            body: 'L’erreur vient de nous, pas de vous. Le bureau a été prévenu. Merci de réessayer dans un instant.',
         },
         '503': {
             title: 'Fermé pour travaux, brièvement',
@@ -100,41 +103,41 @@ const fr: Messages = {
     },
 
     home: {
-        seo_title: 'Atelier d’architecture',
-        hero_line_one: 'Une architecture',
-        hero_line_two: 'qui tient',
-        hero_accent: 'son silence',
+        seo_title: 'Bâtiment & génie civil',
+        hero_line_one: 'Bâtir',
+        hero_line_two: 'pour durer',
+        hero_accent: 'sous la pluie',
         tagline_fallback:
-            'Un atelier d’architecture et d’intérieurs à la rencontre du paysage, de la lumière et de la matière.',
-        view_work: 'Voir les projets',
+            'Bureau d’études en bâtiment, travaux publics et génie civil, de la première étude à la réception des travaux.',
+        view_work: 'Voir les réalisations',
         start_project: 'Démarrer un projet',
         since: 'Depuis {year}',
-        the_studio: 'L’atelier',
+        the_studio: 'Le bureau',
         manifesto_fallback:
-            'Nous concevons des bâtiments qui vieillissent bien — sobres, durables, et propres au sol qui les porte.',
-        about_studio: 'À propos de l’atelier',
-        selected_work: 'Œuvres choisies',
-        work_title_lead: 'Des projets façonnés par le',
-        work_title_accent: 'lieu',
+            'Nous étudions le sol, dimensionnons la structure avec justesse, et restons sur le chantier jusqu’à la réception.',
+        about_studio: 'À propos du bureau',
+        selected_work: 'Réalisations choisies',
+        work_title_lead: 'Des ouvrages qui répondent au',
+        work_title_accent: 'terrain',
         all_projects: 'Tous les projets',
         what_we_do: 'Notre métier',
-        services_title: 'De la première esquisse à la remise des clés',
+        services_title: 'De la première étude à la réception des travaux',
         services_intro:
-            'Une seule équipe accompagne le projet à chaque étape, pour que l’intention survive au passage du dessin au bâti.',
+            'Une seule équipe accompagne le projet à chaque étape, pour que ce qui a été calculé soit ce qui est construit.',
         all_services: 'Tous les services',
         in_their_words: 'Leurs mots',
         recognition: 'Distinctions',
-        journal_label: 'Journal',
-        journal_title: 'Notes de l’atelier',
-        read_journal: 'Lire le journal',
+        journal_label: 'Actualités',
+        journal_title: 'Notes de chantier',
+        read_journal: 'Lire les actualités',
     },
 
     projects: {
         index: {
             count: '{count} projet|{count} projets',
-            title_lead: 'Œuvres',
+            title_lead: 'Réalisations',
             title_accent: 'choisies',
-            intro: 'Chaque projet commence par le sol qui l’accueille — sa lumière, son climat, son histoire — et aboutit à un bâtiment qui n’aurait pu être posé ailleurs.',
+            intro: 'Chaque projet commence par le sol qui l’accueille — sa nature, sa pente, le trajet des eaux — et aboutit à un ouvrage bâti pour supporter ce que ce climat lui inflige.',
             all_filter: 'Tous',
             empty_title: 'Rien ici pour l’instant',
             empty_body: 'Aucun projet publié dans cette catégorie.',
@@ -162,16 +165,16 @@ const fr: Messages = {
 
     studio: {
         established: 'Fondé en {year}',
-        the_studio: 'L’atelier',
+        the_studio: 'Le bureau',
         title_lead: 'Une pratique de la',
-        title_accent: 'patience',
+        title_accent: 'mesure',
         count_projects: 'Projets',
         count_awards: 'Distinctions',
         count_people: 'Collaborateurs',
         people_label: 'L’équipe',
         people_title: 'Petits par choix',
         people_intro:
-            'Chaque projet est porté par un associé, de la première esquisse à la remise des clés. Nous restons peu nombreux pour ne rien déléguer.',
+            'Chaque projet est porté par un ingénieur, du premier levé à la réception des travaux. Nous restons peu nombreux pour ne rien déléguer.',
         recognition_label: 'Distinctions',
         awards_title: 'Prix & distinctions',
         undated: 'Sans date',
@@ -183,28 +186,28 @@ const fr: Messages = {
         stage_count: '{count} étape|{count} étapes',
         title_lead: 'Notre',
         title_accent: 'méthode',
-        intro: 'Nous accompagnons les projets de la première conversation au jour de l’ouverture — et souvent bien après. Une seule équipe porte chaque étape, pour que l’intention survive au passage du dessin au bâti.',
+        intro: 'Nous accompagnons les projets du premier levé à la réception des travaux — et souvent bien après. Une seule équipe porte chaque étape, pour que ce qui a été calculé soit ce qui est construit.',
         the_process: 'Le processus',
         deliverables: 'Livrables',
         empty: 'Services à venir',
         close_title: 'Vous ne savez pas où situer votre projet ?',
         close_body:
-            'La plupart des conversations commencent par une esquisse sur un coin de nappe. Dites-nous ce que vous avez en tête et nous vous dirons honnêtement si nous sommes le bon atelier.',
+            'La plupart des projets commencent par un terrain et une question. Dites-nous ce que vous avez en tête et nous vous dirons honnêtement si nous sommes le bon bureau pour le mener.',
         close_cta: 'Engagez la conversation',
     },
 
     journal: {
         index: {
             count: '{count} entrée|{count} entrées',
-            title_lead: 'Le',
-            title_accent: 'journal',
-            intro: 'Essais sur la matière et la lumière, notes sur les chantiers en cours, et quelques distinctions.',
+            title_lead: 'Nouvelles du',
+            title_accent: 'terrain',
+            intro: 'Notes sur la méthode et les matériaux, nouvelles des chantiers en cours, et quelques distinctions.',
             empty_title: 'Aucune entrée pour l’instant',
-            empty_body: 'Le premier essai est en cours d’écriture.',
+            empty_body: 'La première entrée est en cours de rédaction.',
         },
         show: {
             keep_reading: 'Continuer la lecture',
-            all_entries: 'Toutes les entrées du journal',
+            all_entries: 'Toutes les actualités',
         },
     },
 
@@ -214,7 +217,7 @@ const fr: Messages = {
         title_accent: 'votre projet',
         email: 'E-mail',
         telephone: 'Téléphone',
-        studio: 'Atelier',
+        studio: 'Bureau',
         hours: 'Horaires',
         reassurance:
             'Nous lisons nous-mêmes chaque demande et répondons sous deux jours ouvrés.',

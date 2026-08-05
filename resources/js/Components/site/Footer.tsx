@@ -5,9 +5,9 @@ import { Link, usePage } from '@inertiajs/react';
 
 const NAV: Array<{ key: MessageKey; href: string }> = [
     { key: 'nav.projects', href: '/projects' },
-    { key: 'nav.studio', href: '/studio' },
+    { key: 'nav.about', href: '/about' },
     { key: 'nav.services', href: '/services' },
-    { key: 'nav.journal', href: '/journal' },
+    { key: 'nav.news', href: '/news' },
     { key: 'nav.contact', href: '/contact' },
 ];
 
@@ -85,16 +85,20 @@ export default function Footer() {
                                     </a>
                                 </li>
                             )}
-                            {settings.phone && (
-                                <li>
-                                    <a
-                                        href={`tel:${settings.phone.replace(/\s+/g, '')}`}
-                                        className="numeric text-paper/75 hover:text-paper underline-offset-4 transition-colors hover:underline"
-                                    >
-                                        {settings.phone}
-                                    </a>
-                                </li>
-                            )}
+                            {/* Each number is its own dialable link — one
+                                `tel:` holding both would dial neither. */}
+                            {[settings.phone, settings.phone_secondary]
+                                .filter((n): n is string => Boolean(n))
+                                .map((number) => (
+                                    <li key={number}>
+                                        <a
+                                            href={`tel:${number.replace(/[\s-]+/g, '')}`}
+                                            className="numeric text-paper/75 hover:text-paper underline-offset-4 transition-colors hover:underline"
+                                        >
+                                            {number}
+                                        </a>
+                                    </li>
+                                ))}
                         </ul>
                     </div>
 
@@ -140,12 +144,31 @@ export default function Footer() {
                 </div>
 
                 <div className="border-paper/12 type-micro text-paper/45 mt-20 flex flex-col gap-4 border-t pt-8 sm:flex-row sm:items-center sm:justify-between">
-                    <p>
-                        © {year} {settings.studio_name}
-                        {settings.founded_year
-                            ? ` — ${t('footer.established', { year: settings.founded_year })}`
-                            : ''}
-                    </p>
+                    <div className="flex flex-col gap-1">
+                        <p>
+                            © {year} {settings.studio_name}
+                            {settings.founded_year
+                                ? ` — ${t('footer.established', { year: settings.founded_year })}`
+                                : ''}
+                        </p>
+
+                        {/* Trade register and taxpayer numbers. Both are
+                            identifiers rather than prose, so they keep their
+                            Cameroonian labels in either language. */}
+                        {(settings.registration_number ||
+                            settings.tax_number) && (
+                            <p className="numeric text-paper/35">
+                                {[
+                                    settings.registration_number &&
+                                        `${t('footer.registration_number')} ${settings.registration_number}`,
+                                    settings.tax_number &&
+                                        `${t('footer.tax_number')} ${settings.tax_number}`,
+                                ]
+                                    .filter(Boolean)
+                                    .join(' · ')}
+                            </p>
+                        )}
+                    </div>
 
                     {/* A second, spelled-out switcher at the foot of the page:
                         someone who has read to the bottom in the wrong language

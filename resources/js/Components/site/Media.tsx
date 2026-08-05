@@ -133,9 +133,10 @@ function PlaceholderArtwork({ seed }: { seed: string }) {
                 />
             ))}
 
-            {/* A single lit aperture — the one point of warmth */}
+            {/* A single lit aperture — the one point of warmth, and the same
+                gold as the window in the studio mark */}
             <div
-                className="bg-clay absolute"
+                className="bg-gold absolute"
                 style={{
                     left: `${34 + b * 34}%`,
                     bottom: `${16 + c * 16}%`,

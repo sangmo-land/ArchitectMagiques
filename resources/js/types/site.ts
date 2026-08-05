@@ -116,11 +116,15 @@ export interface SiteSettings {
     tagline: string | null;
     email: string | null;
     phone: string | null;
+    phone_secondary: string | null;
     address: string | null;
     city: string | null;
     country: string | null;
     opening_hours: string | null;
     founded_year: string | null;
+    /** Trade register (NRCCM) and taxpayer (NUI) numbers, for the footer. */
+    registration_number: string | null;
+    tax_number: string | null;
     socials: Record<string, string>;
 }
 

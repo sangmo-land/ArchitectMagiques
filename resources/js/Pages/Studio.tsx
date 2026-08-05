@@ -41,7 +41,7 @@ export default function Studio({
 
     return (
         <>
-            <Head title={t('nav.studio')} />
+            <Head title={t('nav.about')} />
 
             <section className="mx-auto max-w-[1680px] px-6 pt-40 pb-20 md:px-10 md:pt-48 md:pb-28 lg:px-14">
                 <span className="type-label numeric text-mist flex items-center gap-4">
@@ -58,7 +58,7 @@ export default function Studio({
                     <RevealLines lines={[t('studio.title_lead')]} />
                     <span className="-mb-[0.16em] block overflow-hidden pb-[0.16em]">
                         <motion.span
-                            className="text-clay block italic"
+                            className="text-royal block italic"
                             initial={{ y: '110%' }}
                             animate={{ y: 0 }}
                             transition={{
@@ -155,7 +155,7 @@ export default function Studio({
                                     {/* Portraits sit in monochrome until hovered, which
                                         keeps the team grid calm beside the colour of
                                         the project photography. */}
-                                    <div className="grain bg-bone relative aspect-[3/4] overflow-hidden">
+                                    <div className="grain bg-bone plate-depth plate-motion group-hover:plate-depth-lift relative aspect-[3/4] overflow-hidden duration-[620ms] group-hover:-translate-y-1.5">
                                         <Media
                                             src={member.photo}
                                             alt={member.name}
@@ -164,7 +164,7 @@ export default function Studio({
                                             className="h-full w-full"
                                             /* Portraits crop from the top so a 3:4
                                                frame keeps the face, not the chest. */
-                                            imgClassName="object-top grayscale transition-all duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:grayscale-0 group-hover:scale-[1.04]"
+                                            imgClassName="object-top grayscale plate-motion duration-[900ms] group-hover:grayscale-0 group-hover:scale-[1.04]"
                                         />
                                     </div>
 
@@ -172,7 +172,7 @@ export default function Studio({
                                         {member.name}
                                     </h3>
                                     {member.role && (
-                                        <p className="type-label text-clay mt-2">
+                                        <p className="type-label text-royal mt-2">
                                             {member.role}
                                         </p>
                                     )}
@@ -202,7 +202,7 @@ export default function Studio({
                                         {member.email && (
                                             <a
                                                 href={`mailto:${member.email}`}
-                                                className="type-label text-mist hover:text-clay underline-offset-4 transition-colors hover:underline"
+                                                className="type-label text-mist hover:text-royal underline-offset-4 transition-colors hover:underline"
                                             >
                                                 {t('studio.email')}
                                             </a>
@@ -212,7 +212,7 @@ export default function Studio({
                                                 href={member.linkedin_url}
                                                 target="_blank"
                                                 rel="noreferrer noopener"
-                                                className="type-label text-mist hover:text-clay underline-offset-4 transition-colors hover:underline"
+                                                className="type-label text-mist hover:text-royal underline-offset-4 transition-colors hover:underline"
                                             >
                                                 {t('studio.linkedin')}
                                             </a>
@@ -240,7 +240,7 @@ export default function Studio({
                                 .map(([year, entries]) => (
                                     <Reveal key={year}>
                                         <div className="border-line-strong grid gap-6 border-t pt-6 md:grid-cols-12">
-                                            <span className="numeric font-display text-clay text-4xl leading-none md:col-span-2">
+                                            <span className="numeric font-display text-royal text-4xl leading-none md:col-span-2">
                                                 {year}
                                             </span>
 
@@ -259,7 +259,7 @@ export default function Studio({
                                                                     href={path(
                                                                         `/projects/${award.project.slug}`,
                                                                     )}
-                                                                    className="type-micro text-mist hover:text-clay mt-1 inline-block underline-offset-4 transition-colors hover:underline"
+                                                                    className="type-micro text-mist hover:text-royal mt-1 inline-block underline-offset-4 transition-colors hover:underline"
                                                                 >
                                                                     {
                                                                         award

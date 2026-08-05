@@ -26,6 +26,11 @@ interface PlateProps {
     /** Lifts scale and saturation when the parent group is hovered. */
     interactive?: boolean;
     /**
+     * Casts the plate off the page. Off for hero imagery, which is full-bleed
+     * and has no paper beside it for a shadow to fall on.
+     */
+    lift?: boolean;
+    /**
      * Horizontal drift, for frames that travel sideways rather than down —
      * the image lags its frame so the wall gains depth as it moves.
      */
@@ -34,9 +39,10 @@ interface PlateProps {
 
 /**
  * The site's photographic frame. Every content image goes through here so the
- * treatment is consistent: the plate unmasks on entry, the photograph drifts
- * slowly inside it as you scroll, and a fine grain sits over the top so large
- * images read as printed rather than pasted in.
+ * treatment is consistent: the plate stands off the page on a soft cast,
+ * unmasks on entry, the photograph drifts slowly inside it as you scroll, and
+ * a fine grain sits over the top so large images read as printed rather than
+ * pasted in.
  *
  * The image is deliberately over-sized relative to the frame — the parallax
  * translates it, and the extra height is what stops an edge appearing.
@@ -51,6 +57,7 @@ export default function Plate({
     parallax = 0.1,
     reveal = true,
     interactive = true,
+    lift = true,
     driftX,
 }: PlateProps) {
     const ref = useRef<HTMLDivElement>(null);
@@ -74,7 +81,17 @@ export default function Plate({
     return (
         <div
             ref={ref}
-            className={cn('grain bg-bone relative overflow-hidden', className)}
+            className={cn(
+                'grain bg-bone relative overflow-hidden',
+                lift && [
+                    'plate-depth plate-motion duration-[620ms]',
+                    // The rise is the half of the effect the eye actually
+                    // reads; the shadow only explains it.
+                    interactive && 'group-hover:plate-depth-lift',
+                    interactive && !reduced && 'group-hover:-translate-y-1.5',
+                ],
+                className,
+            )}
         >
             <motion.div
                 className="absolute inset-0"
@@ -117,7 +134,7 @@ export default function Plate({
                         priority={priority}
                         className="h-full w-full"
                         imgClassName={cn(
-                            'h-full w-full transition-[transform,filter] duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)]',
+                            'h-full w-full plate-motion duration-[900ms]',
                             interactive &&
                                 'saturate-[0.92] group-hover:scale-[1.04] group-hover:saturate-100',
                         )}

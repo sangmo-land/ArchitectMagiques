@@ -23,6 +23,7 @@ interface ContactProps {
     studio: {
         email: string | null;
         phone: string | null;
+        phone_secondary: string | null;
         address: string | null;
         city: string | null;
         country: string | null;
@@ -78,7 +79,7 @@ export default function Contact({
                     <RevealLines lines={[t('contact.title_lead')]} />
                     <span className="-mb-[0.16em] block overflow-hidden pb-[0.16em]">
                         <motion.span
-                            className="text-clay block italic"
+                            className="text-royal block italic"
                             initial={{ y: '110%' }}
                             animate={{ y: 0 }}
                             transition={{
@@ -106,7 +107,7 @@ export default function Contact({
                                         <dd className="mt-3">
                                             <a
                                                 href={`mailto:${studio.email}`}
-                                                className="type-subheading text-ink hover:text-clay underline-offset-4 transition-colors hover:underline"
+                                                className="type-subheading text-ink hover:text-royal underline-offset-4 transition-colors hover:underline"
                                             >
                                                 {studio.email}
                                             </a>
@@ -119,14 +120,26 @@ export default function Contact({
                                         <dt className="type-label text-mist">
                                             {t('contact.telephone')}
                                         </dt>
-                                        <dd className="mt-3">
-                                            <a
-                                                href={`tel:${studio.phone.replace(/\s+/g, '')}`}
-                                                className="numeric type-subheading text-ink hover:text-clay underline-offset-4 transition-colors hover:underline"
-                                            >
-                                                {studio.phone}
-                                            </a>
-                                        </dd>
+                                        {/* Each number is its own dialable
+                                            link — one `tel:` holding both
+                                            would dial neither. */}
+                                        {[
+                                            studio.phone,
+                                            studio.phone_secondary,
+                                        ]
+                                            .filter((n): n is string =>
+                                                Boolean(n),
+                                            )
+                                            .map((number) => (
+                                                <dd key={number} className="mt-3">
+                                                    <a
+                                                        href={`tel:${number.replace(/[\s-]+/g, '')}`}
+                                                        className="numeric type-subheading text-ink hover:text-royal underline-offset-4 transition-colors hover:underline"
+                                                    >
+                                                        {number}
+                                                    </a>
+                                                </dd>
+                                            ))}
                                     </div>
                                 )}
 
@@ -355,7 +368,7 @@ function Field({
                 {label}
                 {required && (
                     <span
-                        className="text-clay ml-1"
+                        className="text-royal ml-1"
                         title={t('contact.form.required')}
                     >
                         *
@@ -372,7 +385,7 @@ function Field({
             {error && (
                 <p
                     id={errorId}
-                    className="type-micro text-clay mt-2"
+                    className="type-micro text-royal mt-2"
                     role="alert"
                 >
                     {error}
@@ -430,7 +443,7 @@ function SelectField({
             {error && (
                 <p
                     id={errorId}
-                    className="type-micro text-clay mt-2"
+                    className="type-micro text-royal mt-2"
                     role="alert"
                 >
                     {error}

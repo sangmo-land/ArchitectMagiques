@@ -70,10 +70,13 @@ class HandleInertiaRequests extends Middleware
                         'studio_name' => $settings->studio_name,
                         'email' => $settings->email,
                         'phone' => $settings->phone,
+                        'phone_secondary' => $settings->phone_secondary,
                         'address' => $settings->address,
                         'city' => $settings->city,
                         'country' => $settings->country,
                         'founded_year' => $settings->founded_year,
+                        'registration_number' => $settings->registration_number,
+                        'tax_number' => $settings->tax_number,
 
                         'tagline' => $settings->tr('tagline'),
                         'opening_hours' => $settings->tr('opening_hours'),

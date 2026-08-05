@@ -10,6 +10,16 @@
     $seoImage = $seo['image'] ?? asset('images/og-default.jpg');
     $seoType = $seo['type'] ?? 'website';
 
+    // The tab leads with the studio and follows with the page — every seo.title
+    // but the home page's is a bare page name ("Projects"). app.tsx prefixes the
+    // same way client-side, so this has to match or the title reorders itself on
+    // hydration. Home's title already opens with the name, hence the guard
+    // rather than an unconditional prefix.
+    $studioName = $page['props']['settings']['studio_name'] ?? config('app.name');
+    $documentTitle = str_starts_with($seoTitle, $studioName)
+        ? $seoTitle
+        : $studioName.' — '.$seoTitle;
+
     // Each locale's URL for this same page. Empty off the localised routes.
     $alternates = $page['props']['i18n']['alternates'] ?? [];
     $htmlLang = Locales::meta()['html'] ?? app()->getLocale();
@@ -25,7 +35,9 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#fcfcfa">
 
-        <title inertia>{{ $seoTitle }}</title>
+        {{-- og:title and twitter:title deliberately stay the bare page title:
+             og:site_name already carries the studio, and unfurlers show both. --}}
+        <title inertia>{{ $documentTitle }}</title>
         <meta name="description" content="{{ $seoDescription }}">
         <link rel="canonical" href="{{ url()->current() }}">
 
@@ -62,7 +74,14 @@
         <meta name="twitter:description" content="{{ $seoDescription }}">
         <meta name="twitter:image" content="{{ $seoImage }}">
 
+        {{-- The mark, for the tab. SVG first for anything that takes one; the
+             .ico is not decoration — browsers probe /favicon.ico directly and
+             Laravel ships a 0-byte placeholder there, which is what an empty
+             tab icon looks like. All three are generated from the same
+             favicon.svg, so regenerate all three together. --}}
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+        <link rel="icon" href="/favicon.ico" sizes="32x32">
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
         {{-- One journal feed per language, each announced under its own title
              so a reader subscribing from the French site gets French posts. --}}
