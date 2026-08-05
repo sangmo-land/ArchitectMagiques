@@ -87,6 +87,7 @@ class Schema
                 'addressCountry' => $settings['country'] ?? null,
             ]),
             'sameAs' => array_values(array_filter([
+                $settings['facebook_url'] ?? null,
                 $settings['instagram_url'] ?? null,
                 $settings['linkedin_url'] ?? null,
                 $settings['pinterest_url'] ?? null,
@@ -279,6 +280,7 @@ class Schema
                     'registration_number' => $settings->registration_number,
                     'tax_number' => $settings->tax_number,
                     'og_image' => $settings->og_image,
+                    'facebook_url' => $settings->facebook_url,
                     'instagram_url' => $settings->instagram_url,
                     'linkedin_url' => $settings->linkedin_url,
                     'pinterest_url' => $settings->pinterest_url,

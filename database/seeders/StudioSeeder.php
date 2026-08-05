@@ -60,6 +60,7 @@ class StudioSeeder extends Seeder
             'opening_hours' => 'Monday–Friday, 08:00–17:00 WAT',
             'registration_number' => 'RC/YAO/2020/A/3680',
             'tax_number' => 'P058715225683',
+            'facebook_url' => 'https://facebook.com/rockentreprisepartners',
             'instagram_url' => 'https://instagram.com/rockentreprisepartners',
             'linkedin_url' => 'https://linkedin.com/company/rockentreprisepartners',
             'pinterest_url' => 'https://pinterest.com/rockentreprisepartners',

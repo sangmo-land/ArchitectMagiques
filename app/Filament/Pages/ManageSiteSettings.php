@@ -178,6 +178,11 @@ class ManageSiteSettings extends Page
 
                         Tabs\Tab::make('Social')->schema([
                             Section::make()->columns(2)->schema([
+                                TextInput::make('facebook_url')
+                                    ->label('Facebook')
+                                    ->url()
+                                    ->maxLength(255)
+                                    ->placeholder('https://facebook.com/rockentreprisepartners'),
                                 TextInput::make('instagram_url')->label('Instagram')->url()->maxLength(255),
                                 TextInput::make('linkedin_url')->label('LinkedIn')->url()->maxLength(255),
                                 TextInput::make('pinterest_url')->label('Pinterest')->url()->maxLength(255),

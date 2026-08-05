@@ -82,6 +82,7 @@ class HandleInertiaRequests extends Middleware
                         'opening_hours' => $settings->tr('opening_hours'),
 
                         'socials' => array_filter([
+                            'Facebook' => $settings->facebook_url,
                             'Instagram' => $settings->instagram_url,
                             'LinkedIn' => $settings->linkedin_url,
                             'Pinterest' => $settings->pinterest_url,
