@@ -92,6 +92,15 @@
       "_Plate-DinX22Uz.js"
     ]
   },
+  "resources/css/filament/admin/theme.css": {
+    "file": "assets/theme-BhfcsWku.css",
+    "name": "theme",
+    "names": [
+      "theme.css"
+    ],
+    "src": "resources/css/filament/admin/theme.css",
+    "isEntry": true
+  },
   "resources/js/Pages/Auth/ConfirmPassword.tsx": {
     "file": "assets/ConfirmPassword-Bsexd4_H.js",
     "name": "ConfirmPassword",

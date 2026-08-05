@@ -7,7 +7,13 @@ import { defineConfig } from 'vite';
 export default defineConfig({
     plugins: [
         laravel({
-            input: 'resources/js/app.tsx',
+            // The panel's theme is a second entry point, not part of the site
+            // bundle: it is Filament's stylesheet plus the studio's tokens, and
+            // no public page loads it.
+            input: [
+                'resources/js/app.tsx',
+                'resources/css/filament/admin/theme.css',
+            ],
             refresh: true,
         }),
         react(),

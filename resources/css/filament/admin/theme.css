@@ -1,0 +1,312 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+/* ---------------------------------------------------------------------------
+   The panel wears the studio's identity, not Filament's defaults.
+
+   The tokens below are copied from the `@theme` block in resources/css/app.css
+   rather than imported: that file is Tailwind v4 with the site's own utilities
+   and pulling it in here would ship the whole public stylesheet into the admin
+   bundle. Only the values the panel actually uses are repeated, and they must
+   stay in step with app.css.
+
+   Everything is styled through Filament's `fi-` CSS hooks. No Filament view is
+   published — the one Blade file involved is our own brand partial.
+--------------------------------------------------------------------------- */
+
+:root {
+    --paper: #fcfcfa;
+    --bone: #f3f2ef;
+    --line: #e3e1dc;
+    --line-strong: #c9c6bf;
+    --ink: #121214;
+    --ash: #676a6f;
+    --mist: #9b9ea3;
+    --royal: #3b3aa8;
+    --gold: #c08a2e;
+
+    /* The mark inverts by swapping to the -soft cuts, never to monochrome.
+       The seam between the gable and the peaks has to read as *not* the
+       surface behind it, so it flips with them. */
+    --mark-royal: #3b3aa8;
+    --mark-gold: #c08a2e;
+    --mark-seam: #fcfcfa;
+
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fi-theme-dark {
+    --mark-royal: #7d7ce4;
+    --mark-gold: #e6bd6d;
+    --mark-seam: #0f0f10;
+}
+
+/* --- Brand lockup ------------------------------------------------------- */
+
+/* Sized for the panel chrome, where it shares a 20rem sidebar column with
+   nothing to spare. The login card scales it back up further down. */
+.fi-brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.fi-brand-mark {
+    height: 1.75rem;
+    width: auto;
+    flex-shrink: 0;
+}
+
+.fi-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    text-align: start;
+    min-width: 0;
+}
+
+/* The painted wordmark is gold; on paper that sits near 2:1, so the name is
+   set in ink and the gold stays in the mark beside it. */
+.fi-brand-name {
+    font-family: 'Newsreader', ui-serif, Charter, Georgia, serif;
+    font-size: 0.9375rem;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    color: var(--ink);
+}
+
+.fi-brand-descriptor {
+    margin-top: 0.25rem;
+    font-size: 0.5rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mist);
+}
+
+/* On the sign-in card the lockup is the whole identity, so it gets its full
+   size — the same cut the public header uses. */
+.fi-simple-main .fi-brand-lockup {
+    gap: 0.75rem;
+}
+
+.fi-simple-main .fi-brand-mark {
+    height: 2.25rem;
+}
+
+.fi-simple-main .fi-brand-name {
+    font-size: 1.1875rem;
+}
+
+.fi-simple-main .fi-brand-descriptor {
+    margin-top: 0.3rem;
+    font-size: 0.5625rem;
+    letter-spacing: 0.22em;
+}
+
+.fi-theme-dark .fi-brand-name {
+    color: var(--paper);
+}
+
+.fi-theme-dark .fi-brand-descriptor {
+    color: #8b8e93;
+}
+
+/* --- Login page --------------------------------------------------------- */
+
+/* The sign-in screen is the first thing anyone sees of the panel, so it gets
+   the site's surface rather than Filament's grey: warm paper, a hairline
+   grid, and a single gold aperture bled in from the top. */
+.fi-simple-layout {
+    background-color: var(--paper);
+    background-image:
+        radial-gradient(
+            42rem 30rem at 50% -12%,
+            rgb(192 138 46 / 0.09),
+            transparent 70%
+        ),
+        linear-gradient(rgb(201 198 191 / 0.34) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(201 198 191 / 0.34) 1px, transparent 1px);
+    background-size:
+        100% 100%,
+        4.5rem 4.5rem,
+        4.5rem 4.5rem;
+}
+
+.fi-theme-dark .fi-simple-layout {
+    background-color: #0f0f10;
+    background-image: radial-gradient(
+        42rem 30rem at 50% -12%,
+        rgb(230 189 109 / 0.07),
+        transparent 70%
+    );
+}
+
+/* Square, not rounded: the public site has no radius anywhere and the panel
+   should not either. */
+.fi-simple-main {
+    background-color: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow:
+        0 1px 2px rgb(18 18 20 / 0.04),
+        0 24px 48px -24px rgb(18 18 20 / 0.14);
+    padding: 2.75rem 2.5rem;
+}
+
+.fi-theme-dark .fi-simple-main {
+    background-color: #1b1c1e;
+    border-color: #2e3033;
+}
+
+.fi-simple-header {
+    align-items: flex-start;
+    text-align: start;
+}
+
+/* A rule under the lockup separates identity from task — the panel says who
+   this is before it says what to do. */
+.fi-simple-header-heading {
+    font-family: 'Newsreader', ui-serif, Charter, Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-top: 1.75rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line);
+    width: 100%;
+    /* Ranged left, under the lockup. Filament centres it by default, which
+       leaves the logo and the heading on two different axes. */
+    text-align: start;
+}
+
+.fi-theme-dark .fi-simple-header-heading {
+    color: var(--paper);
+    border-top-color: #2e3033;
+}
+
+.fi-simple-header-subheading {
+    color: var(--ash);
+    font-size: 0.9375rem;
+    text-align: start;
+    width: 100%;
+}
+
+/* --- Form controls ------------------------------------------------------ */
+
+.fi-fo-field-wrp-label {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ash);
+}
+
+.fi-theme-dark .fi-fo-field-wrp-label {
+    color: var(--mist);
+}
+
+.fi-input-wrp {
+    border-radius: 0;
+    background-color: var(--paper);
+    box-shadow: none;
+    outline: 1px solid var(--line-strong);
+    outline-offset: -1px;
+    transition: outline-color 250ms var(--ease-out-expo);
+}
+
+.fi-input-wrp:hover {
+    outline-color: var(--ash);
+}
+
+/* Royal is the accent that carries meaning, and focus is meaning. */
+.fi-input-wrp:has(:focus, :focus-visible) {
+    outline: 2px solid var(--royal);
+    outline-offset: -2px;
+}
+
+.fi-theme-dark .fi-input-wrp {
+    background-color: #141517;
+    outline-color: #34363a;
+}
+
+.fi-input {
+    font-size: 0.9375rem;
+    padding-block: 0.6875rem;
+}
+
+.fi-checkbox-input {
+    border-radius: 0;
+}
+
+/* --- Primary action ----------------------------------------------------- */
+
+/* The site's own button: ink fill, square, and it goes royal on hover rather
+   than merely lightening. */
+.fi-simple-main .fi-btn {
+    border-radius: 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding-block: 0.875rem;
+    box-shadow: none;
+    transition:
+        background-color 400ms var(--ease-out-expo),
+        color 400ms var(--ease-out-expo);
+}
+
+.fi-simple-main .fi-btn.fi-color-primary {
+    background-color: var(--ink);
+    color: var(--paper);
+}
+
+.fi-simple-main .fi-btn.fi-color-primary:hover {
+    background-color: var(--royal);
+}
+
+.fi-theme-dark .fi-simple-main .fi-btn.fi-color-primary {
+    background-color: var(--paper);
+    color: var(--ink);
+}
+
+.fi-theme-dark .fi-simple-main .fi-btn.fi-color-primary:hover {
+    background-color: #7d7ce4;
+    color: var(--paper);
+}
+
+/* --- Footer line under the card ----------------------------------------- */
+
+.fi-brand-footnote {
+    margin-top: 1.75rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mist);
+}
+
+.fi-brand-footnote a {
+    color: var(--royal);
+    text-decoration: none;
+    transition: color 250ms var(--ease-out-expo);
+}
+
+.fi-brand-footnote a:hover {
+    color: var(--ink);
+}
+
+.fi-theme-dark .fi-brand-footnote a {
+    color: #7d7ce4;
+}
+
+.fi-theme-dark .fi-brand-footnote a:hover {
+    color: var(--paper);
+}
