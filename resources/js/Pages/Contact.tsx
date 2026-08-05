@@ -123,15 +123,15 @@ export default function Contact({
                                         {/* Each number is its own dialable
                                             link — one `tel:` holding both
                                             would dial neither. */}
-                                        {[
-                                            studio.phone,
-                                            studio.phone_secondary,
-                                        ]
+                                        {[studio.phone, studio.phone_secondary]
                                             .filter((n): n is string =>
                                                 Boolean(n),
                                             )
                                             .map((number) => (
-                                                <dd key={number} className="mt-3">
+                                                <dd
+                                                    key={number}
+                                                    className="mt-3"
+                                                >
                                                     <a
                                                         href={`tel:${number.replace(/[\s-]+/g, '')}`}
                                                         className="numeric type-subheading text-ink hover:text-royal underline-offset-4 transition-colors hover:underline"
@@ -297,16 +297,52 @@ export default function Contact({
                                         />
                                     </div>
 
-                                    <div className="sm:col-span-2">
+                                    <div className="flex flex-wrap items-center gap-x-8 gap-y-4 sm:col-span-2">
+                                        {/* The site's button: ink fill wiping
+                                            up from the base, gold lozenge as
+                                            ornament, arrow that travels. Same
+                                            object as the hero's, so the two
+                                            read as one vocabulary. */}
                                         <button
                                             type="submit"
                                             disabled={processing}
-                                            className="type-label border-line-strong text-ink hover:border-ink hover:bg-ink hover:text-paper w-full border px-8 py-5 transition-all duration-500 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                                            className="group type-label border-line-strong text-ink hover:border-ink relative w-full overflow-hidden border px-9 py-5 transition-colors duration-500 disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto"
                                         >
-                                            {processing
-                                                ? t('contact.form.submitting')
-                                                : t('contact.form.submit')}
+                                            <span
+                                                aria-hidden="true"
+                                                className="bg-ink absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100 group-disabled:scale-y-0"
+                                            />
+
+                                            <span className="relative flex items-center justify-center gap-4">
+                                                <span
+                                                    aria-hidden="true"
+                                                    className={cn(
+                                                        'bg-gold h-1.5 w-1.5 shrink-0',
+                                                        processing &&
+                                                            'animate-pulse',
+                                                    )}
+                                                />
+                                                <span className="group-hover:text-paper group-disabled:group-hover:text-ink transition-colors duration-500">
+                                                    {processing
+                                                        ? t(
+                                                              'contact.form.submitting',
+                                                          )
+                                                        : t(
+                                                              'contact.form.submit',
+                                                          )}
+                                                </span>
+                                                <span
+                                                    aria-hidden="true"
+                                                    className="group-hover:text-paper group-disabled:group-hover:text-ink inline-block transition-[transform,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5"
+                                                >
+                                                    →
+                                                </span>
+                                            </span>
                                         </button>
+
+                                        <p className="type-micro text-ash">
+                                            {t('contact.form.required_note')}
+                                        </p>
                                     </div>
                                 </motion.form>
                             )}
@@ -330,6 +366,86 @@ interface FieldProps {
     autoComplete?: string;
 }
 
+/**
+ * The label sits above the well and takes its cue from the field's state: mist
+ * at rest, ink once you are in it. `peer` rather than React state, so there is
+ * no re-render on every focus.
+ */
+function FieldLabel({
+    htmlFor,
+    children,
+    required,
+}: {
+    htmlFor: string;
+    children: ReactNode;
+    required?: boolean;
+}) {
+    const { t } = useTranslation();
+
+    return (
+        <label
+            htmlFor={htmlFor}
+            // `ash`, not the `mist` used for decorative metadata elsewhere: a
+            // field label is essential text, and mist measures 2.6:1 on paper
+            // against the 4.5:1 that small text needs. Ash is 5.3:1.
+            className="type-label text-ash peer-focus:text-ink order-first mb-2.5 block transition-colors duration-300"
+        >
+            {children}
+            {required && (
+                <span
+                    className="text-royal ml-1"
+                    title={t('contact.form.required')}
+                >
+                    *
+                </span>
+            )}
+        </label>
+    );
+}
+
+/**
+ * The message under a failed field. Marked with a rule and a glyph as well as
+ * royal, because colour on its own is not a message.
+ */
+function FieldError({ id, children }: { id: string; children: ReactNode }) {
+    return (
+        <motion.p
+            id={id}
+            role="alert"
+            initial={{ opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+            className="type-micro text-royal mt-2.5 flex items-start gap-2"
+        >
+            <span
+                aria-hidden="true"
+                className="border-royal text-royal mt-px flex h-3.5 w-3.5 shrink-0 items-center justify-center border text-[9px] leading-none"
+            >
+                !
+            </span>
+            {children}
+        </motion.p>
+    );
+}
+
+/**
+ * The rule that wipes in along the base of a focused field. Purely decorative
+ * — the well's own lift already carries the state — but it is the same
+ * left-origin wipe the nav links and the buttons use, so a field reads as part
+ * of the same object.
+ */
+function FocusRule({ invalid }: { invalid?: boolean }) {
+    return (
+        <span
+            aria-hidden="true"
+            className={cn(
+                'absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] peer-focus:scale-x-100',
+                invalid ? 'bg-royal' : 'bg-ink',
+            )}
+        />
+    );
+}
+
 function Field({
     label,
     value,
@@ -341,7 +457,6 @@ function Field({
     className,
     autoComplete,
 }: FieldProps) {
-    const { t } = useTranslation();
     const id = useId();
     const errorId = `${id}-error`;
 
@@ -356,41 +471,48 @@ function Field({
             e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
         ) => onChange(e.target.value),
         className: cn(
-            'mt-2 w-full border-0 border-b bg-transparent px-0 py-3 text-ink placeholder:text-mist/60',
-            'focus:border-ink focus:ring-0',
-            error ? 'border-ink' : 'border-line-strong',
+            'peer field-well type-body px-4 py-3.5',
+            error && 'field-well-invalid',
         ),
     };
 
     return (
-        <div className={className}>
-            <label htmlFor={id} className="type-label text-mist block">
-                {label}
-                {required && (
-                    <span
-                        className="text-royal ml-1"
-                        title={t('contact.form.required')}
-                    >
-                        *
-                    </span>
+        // `flex-col` with the label ordered first: the input has to precede the
+        // label in the DOM for `peer-focus` to reach it, but it has to sit
+        // under the label on the page.
+        <div className={cn('flex flex-col', className)}>
+            <div className="relative order-last">
+                {textarea ? (
+                    <textarea
+                        {...shared}
+                        rows={6}
+                        className={cn(shared.className, 'resize-y')}
+                    />
+                ) : (
+                    <input {...shared} type={type} />
                 )}
-            </label>
 
-            {textarea ? (
-                <textarea {...shared} rows={5} />
-            ) : (
-                <input {...shared} type={type} />
-            )}
+                <FocusRule invalid={Boolean(error)} />
 
-            {error && (
-                <p
-                    id={errorId}
-                    className="type-micro text-royal mt-2"
-                    role="alert"
-                >
-                    {error}
-                </p>
-            )}
+                {/* A blade down the leading edge, so a failed field is
+                    identifiable at a glance and without colour vision. */}
+                {error && (
+                    <span
+                        aria-hidden="true"
+                        className="bg-royal absolute inset-y-0 left-0 w-0.5"
+                    />
+                )}
+            </div>
+
+            <FieldLabel htmlFor={id} required={required}>
+                {label}
+            </FieldLabel>
+
+            <div className="order-last">
+                <AnimatePresence>
+                    {error && <FieldError id={errorId}>{error}</FieldError>}
+                </AnimatePresence>
+            </div>
         </div>
     );
 }
@@ -413,42 +535,68 @@ function SelectField({
     const errorId = `${id}-error`;
 
     return (
-        <div>
-            <label htmlFor={id} className="type-label text-mist block">
-                {label}
-            </label>
-
-            <select
-                id={id}
-                value={value}
-                onChange={(e) => onChange(e.target.value)}
-                aria-invalid={Boolean(error)}
-                aria-describedby={error ? errorId : undefined}
-                className={cn(
-                    'text-ink focus:border-ink mt-2 w-full border-0 border-b bg-transparent px-0 py-3 focus:ring-0',
-                    error ? 'border-ink' : 'border-line-strong',
-                    // The native menu inherits the page background on most
-                    // platforms; force readable option colours on dark.
-                    '[&>option]:bg-bone [&>option]:text-ink',
-                )}
-            >
-                <option value="">{t('common.select')}</option>
-                {options.map((option) => (
-                    <option key={option.value} value={option.value}>
-                        {option.label}
-                    </option>
-                ))}
-            </select>
-
-            {error && (
-                <p
-                    id={errorId}
-                    className="type-micro text-royal mt-2"
-                    role="alert"
+        <div className="flex flex-col">
+            <div className="relative order-last">
+                <select
+                    id={id}
+                    value={value}
+                    onChange={(e) => onChange(e.target.value)}
+                    aria-invalid={Boolean(error)}
+                    aria-describedby={error ? errorId : undefined}
+                    className={cn(
+                        'peer field-well type-body cursor-pointer appearance-none py-3.5 pr-12 pl-4',
+                        error && 'field-well-invalid',
+                        // The native menu inherits the page background on most
+                        // platforms; force readable option colours.
+                        '[&>option]:bg-paper [&>option]:text-ink',
+                        // Nothing chosen yet reads as placeholder, not value.
+                        value === '' && 'text-ash',
+                    )}
                 >
-                    {error}
-                </p>
-            )}
+                    <option value="">{t('common.select')}</option>
+                    {options.map((option) => (
+                        <option key={option.value} value={option.value}>
+                            {option.label}
+                        </option>
+                    ))}
+                </select>
+
+                {/* `appearance-none` takes the platform arrow with it, so the
+                    caret is drawn here. Pointer-events off, or it would swallow
+                    the click that opens the menu. */}
+                <span
+                    aria-hidden="true"
+                    className="text-ash peer-focus:text-ink pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 transition-colors duration-300"
+                >
+                    <svg
+                        width="11"
+                        height="7"
+                        viewBox="0 0 11 7"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.4"
+                    >
+                        <path d="M1 1L5.5 5.5L10 1" />
+                    </svg>
+                </span>
+
+                <FocusRule invalid={Boolean(error)} />
+
+                {error && (
+                    <span
+                        aria-hidden="true"
+                        className="bg-royal absolute inset-y-0 left-0 w-0.5"
+                    />
+                )}
+            </div>
+
+            <FieldLabel htmlFor={id}>{label}</FieldLabel>
+
+            <div className="order-last">
+                <AnimatePresence>
+                    {error && <FieldError id={errorId}>{error}</FieldError>}
+                </AnimatePresence>
+            </div>
         </div>
     );
 }

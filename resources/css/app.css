@@ -352,6 +352,68 @@
     max-width: 48ch;
 }
 
+/* ==========================================================================
+   Form wells
+
+   The fields used to be a bare bottom rule on the page background, which read
+   as a printed line rather than as somewhere to type. They are wells now: cut
+   into the paper with a bone fill and a hairline, held down by a shallow inset
+   shadow.
+
+   The state change is the point. Resting, a field sits *in* the sheet; focused,
+   it comes up out of it — the fill lifts to paper, the inset releases, the
+   frame goes to ink. That reversal is what makes the field you are in obvious
+   without an outline ring, which the rest of the site does not use anywhere.
+
+   Uses the symmetric curve, not ease-out-expo: focus and blur are a two-way
+   state that can be interrupted halfway, and expo covers four fifths of its
+   travel in the first fifth of the duration, so catching it mid-flight snaps.
+   ========================================================================== */
+@utility field-well {
+    width: 100%;
+    background-color: var(--color-bone);
+    border: 1px solid var(--color-line);
+    border-radius: 0;
+    color: var(--color-ink);
+    box-shadow: inset 0 1px 2px
+        color-mix(in oklab, var(--color-ink) 7%, transparent);
+    transition:
+        border-color 340ms var(--ease-in-out-cubic),
+        background-color 340ms var(--ease-in-out-cubic),
+        box-shadow 340ms var(--ease-in-out-cubic);
+
+    &::placeholder {
+        color: var(--color-mist);
+    }
+
+    &:hover:not(:disabled):not(:focus) {
+        border-color: var(--color-line-strong);
+    }
+
+    /* No ring: the lift *is* the focus indicator, and it carries a 3.4:1
+       border change on top of the fill change, so it does not rely on colour
+       alone. */
+    &:focus {
+        outline: none;
+        border-color: var(--color-ink);
+        background-color: var(--color-paper);
+        box-shadow: inset 0 1px 2px transparent;
+    }
+
+    &:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+    }
+}
+
+/* A field that failed validation keeps the well but takes a royal frame, and
+   the component pairs it with a blade down the left edge and a marked message
+   — colour is never the only thing saying so. */
+@utility field-well-invalid {
+    border-color: var(--color-royal);
+    background-color: color-mix(in oklab, var(--color-royal) 4%, var(--color-paper));
+}
+
 /* Hides the scrollbar on the horizontal work gallery without disabling it */
 @utility no-scrollbar {
     -ms-overflow-style: none;

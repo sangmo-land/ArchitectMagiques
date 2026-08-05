@@ -261,6 +261,7 @@ const en = {
             submit: 'Send enquiry',
             submitting: 'Sending…',
             required: 'required',
+            required_note: '* Required',
         },
     },
 };

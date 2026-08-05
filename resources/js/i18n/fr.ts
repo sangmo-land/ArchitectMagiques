@@ -249,6 +249,7 @@ const fr: Messages = {
             submit: 'Envoyer la demande',
             submitting: 'Envoi…',
             required: 'obligatoire',
+            required_note: '* Obligatoire',
         },
     },
 };
