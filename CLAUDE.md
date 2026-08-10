@@ -155,7 +155,7 @@ the account area. The public site lives in `Components/site/` and `SiteLayout`.
 - **The site is light.** Surfaces are `paper`/`bone`/`sand`, rules are `line` and
   `line-strong`, text is `ink`/`graphite`/`ash`/`mist`. The footer is the single
   inverted block (`pitch`).
-- **The accents are the two colours of the studio mark, and they divide by job.**
+- **There are two accents and they divide by job.**
   `royal` is the accent that *carries meaning* — labels, categories, roles, links,
   hover and active states, the italic half of a headline. `gold` is ornament and
   never carries meaning: the mark, the lit aperture in generated artwork, the
@@ -173,19 +173,38 @@ the account area. The public site lives in `Components/site/` and `SiteLayout`.
   `Header` measures and publishes. `top-0` puts it behind the fixed header — with a
   lens you can see straight through and it looks broken. The value differs by
   breakpoint (66px desktop, 57px mobile), so don't hardcode it.
-- **The studio mark lives in `Components/site/Logo.tsx`** as inline SVG: a gold
-  gable with a four-pane window (the A, read as a roof) locked to two royal peaks
-  (the M), traced from the painted sign. It does **not** take `currentColor` — a
-  monochrome cut of a two-colour logo is a different logo — so it inverts by
-  swapping to the `-soft` cuts instead, via `inverted`. Size it by height
-  (`h-8 w-auto`) and let the viewBox set the width.
+- **The studio mark lives in `Components/site/Logo.tsx`** as inline SVG, traced
+  from the painted logo: a tower of floor slabs fanning open like pages from a
+  binding, a gold spine down its left edge, and a gold swoosh leaving the foot
+  of that spine and climbing across the base. The stack is *generated*
+  (`buildSlabs(floors, fill)`) rather than drawn, so the silhouette is fixed by
+  `t0`/`span` and only the floor count inside it varies. Two things it is not:
+  the painted original's **handshake roundel and fanned page edges are absent**
+  — both are finer than a 32px tab can hold, and a mark that only works above
+  100px is not a mark; and the swoosh **must keep climbing to the right**, since
+  drawn as a symmetric dip it closes into a bowl with the spine and the mark
+  reads as a letter U. It does **not** take `currentColor` — a monochrome cut of
+  a two-colour logo is a different logo — so it inverts via `inverted`. Size it
+  by height (`h-8 w-auto`) and let the viewBox set the width.
+- **The painted mark's slabs are brushed silver; on the site they are
+  `graphite`.** Silver is a light, not a colour — on paper it has nothing to
+  reflect and would vanish, so the slabs take `graphite` on light and `paper`
+  over dark, which is what the metal is doing in the original. This is why the
+  mark no longer contains `royal`: `royal` keeps its job across the site as the
+  accent that carries meaning, but it is no longer traceable to the logo.
 - **The tab icon is the navbar mark, not a variant of it.** `public/favicon.svg`
-  carries the same path data, the same gold and royal, and the same paper seam,
-  on a paper tile — the header and the tab are one logo. `favicon.ico` (32px) and
-  `apple-touch-icon.png` (180px) are rasterised *from* that SVG, and the `.ico`
-  matters: browsers probe `/favicon.ico` whatever the `<link>` tags say, and
-  Laravel ships a 0-byte placeholder there. Change the mark and all four move
-  together — `Logo.tsx` holds the copy of record.
+  carries the same spine, the same swoosh and the same graphite and gold, on a
+  paper tile — the header and the tab are one logo. The single difference is the
+  floor count: `Logo.tsx` stacks eight, and below about 40px their gaps fall
+  under a pixel and the tower greys out, so the tab takes `buildSlabs(6, 0.72)`.
+  `favicon.ico` (32px) and `apple-touch-icon.png` (180px) are rasterised *from*
+  that SVG, and the `.ico` matters: browsers probe `/favicon.ico` whatever the
+  `<link>` tags say, and Laravel ships a 0-byte placeholder there. Change the
+  mark and all four move together — `Logo.tsx` holds the copy of record.
+- **The wordmark is Archivo caps, not the editorial serif.** The painted lockup
+  is wide-tracked geometric caps over a second gold line ("and Partners" between
+  two rules), so `Logo` sets it in `font-sans` and leaves Newsreader to the
+  prose. That gold line is `gold-deep`: it is the only gold that passes as text.
 - **Text over photography uses `text-paper` and needs a `scrim`.** `text-ink` on a hero
   image is invisible; muted tones like `text-mist` disappear entirely. Pages that open
   on a full-bleed image pass `heroImage` to `SiteLayout` so the header inverts too.

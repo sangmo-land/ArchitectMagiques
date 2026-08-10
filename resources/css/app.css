@@ -38,7 +38,10 @@
     --color-pitch: #0f0f10;
     --color-slate: #1b1c1e;
 
-    /* --- Accents: the two colours of the studio mark ---------------------
+    /* --- Accents ---------------------------------------------------------
+       Gold is the studio mark's own colour; royal is the site's, and no
+       longer appears in the mark (the painted logo's second colour is a
+       brushed silver, which becomes graphite on paper). They divide by job.
        Royal is the accent that carries meaning — labels, links, states,
        headline halves. Gold is ornament and never carries meaning, because
        it cannot: gold on near-white tops out around 3:1, which is fine for a

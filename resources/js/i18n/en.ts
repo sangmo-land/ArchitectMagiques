@@ -47,10 +47,6 @@ const en = {
         language_switch: 'View this page in {language}',
     },
 
-    logo: {
-        descriptor: 'Building & Civil Engineering',
-    },
-
     lightbox: {
         label: '{title} — image viewer',
         close: 'Close',

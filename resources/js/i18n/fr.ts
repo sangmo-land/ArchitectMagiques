@@ -40,10 +40,6 @@ const fr: Messages = {
         language_switch: 'Voir cette page en {language}',
     },
 
-    logo: {
-        descriptor: 'Bâtiment & Génie Civil',
-    },
-
     lightbox: {
         label: '{title} — visionneuse',
         close: 'Fermer',
