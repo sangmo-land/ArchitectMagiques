@@ -27,20 +27,19 @@
     --royal: #3b3aa8;
     --gold: #c08a2e;
 
-    /* The mark inverts by swapping to the -soft cuts, never to monochrome.
-       The seam between the gable and the peaks has to read as *not* the
-       surface behind it, so it flips with them. */
-    --mark-royal: #3b3aa8;
+    /* The mark inverts by swapping cuts, never to monochrome. The tower's
+       slabs are brushed silver in the painted logo; silver has nothing to
+       reflect on a panel surface, so they take graphite on light and paper on
+       dark — see the mark notes in CLAUDE.md. */
+    --mark-metal: #3c3e42;
     --mark-gold: #c08a2e;
-    --mark-seam: #fcfcfa;
 
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .fi-theme-dark {
-    --mark-royal: #7d7ce4;
+    --mark-metal: #fcfcfa;
     --mark-gold: #e6bd6d;
-    --mark-seam: #0f0f10;
 }
 
 /* --- Brand lockup ------------------------------------------------------- */

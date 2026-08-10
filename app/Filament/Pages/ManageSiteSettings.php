@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Support\Seo;
 use App\Filament\Support\Translations;
 use App\Models\SiteSetting;
 use BackedEnum;
@@ -163,16 +164,8 @@ class ManageSiteSettings extends Page
                             Section::make('SEO')
                                 ->collapsed()
                                 ->schema([
-                                    TextInput::make(Translations::path($locale, 'meta_title'))
-                                        ->label('Meta title')
-                                        ->maxLength(60)
-                                        ->columnSpanFull(),
-
-                                    Textarea::make(Translations::path($locale, 'meta_description'))
-                                        ->label('Meta description')
-                                        ->rows(3)
-                                        ->maxLength(160)
-                                        ->columnSpanFull(),
+                                    Seo::title(Translations::path($locale, 'meta_title')),
+                                    Seo::description(Translations::path($locale, 'meta_description')),
                                 ]),
                         ]),
 
@@ -192,15 +185,8 @@ class ManageSiteSettings extends Page
 
                         Tabs\Tab::make('SEO')->schema([
                             Section::make()->schema([
-                                TextInput::make('meta_title')
-                                    ->maxLength(60)
-                                    ->helperText('Default title for pages without their own.')
-                                    ->columnSpanFull(),
-
-                                Textarea::make('meta_description')
-                                    ->rows(3)
-                                    ->maxLength(160)
-                                    ->columnSpanFull(),
+                                Seo::title(note: 'Default title for pages without their own.'),
+                                Seo::description(),
 
                                 FileUpload::make('og_image')
                                     ->label('Social share image')

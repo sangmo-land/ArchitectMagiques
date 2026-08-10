@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\JournalPosts\Schemas;
 
+use App\Filament\Support\Seo;
 use App\Filament\Support\Translations;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
@@ -89,16 +90,8 @@ class JournalPostForm
                     ->label('Body')
                     ->columnSpanFull(),
 
-                TextInput::make(Translations::path($locale, 'meta_title'))
-                    ->label('Meta title')
-                    ->maxLength(60)
-                    ->columnSpanFull(),
-
-                Textarea::make(Translations::path($locale, 'meta_description'))
-                    ->label('Meta description')
-                    ->rows(3)
-                    ->maxLength(160)
-                    ->columnSpanFull(),
+                Seo::title(Translations::path($locale, 'meta_title')),
+                Seo::description(Translations::path($locale, 'meta_description')),
             ]),
 
             Section::make('Presentation')
@@ -143,14 +136,8 @@ class JournalPostForm
             Section::make('SEO')
                 ->collapsed()
                 ->schema([
-                    TextInput::make('meta_title')
-                        ->maxLength(60)
-                        ->columnSpanFull(),
-
-                    Textarea::make('meta_description')
-                        ->rows(3)
-                        ->maxLength(160)
-                        ->columnSpanFull(),
+                    Seo::title(),
+                    Seo::description(),
                 ]),
         ]);
     }

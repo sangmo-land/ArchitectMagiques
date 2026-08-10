@@ -29,7 +29,11 @@ class ContactController extends Controller
                 'address' => $settings->address,
                 'city' => $settings->city,
                 'country' => $settings->country,
-                'opening_hours' => $settings->opening_hours,
+                // Translated, unlike everything above it: the address and the
+                // phone read the same in both languages, "Monday–Friday" does
+                // not. Reading the column directly served the English hours on
+                // /fr/contact.
+                'opening_hours' => $settings->tr('opening_hours'),
             ],
             'seo' => [
                 'title' => __('site.seo.contact.title'),

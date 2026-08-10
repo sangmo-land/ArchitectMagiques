@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Projects\Schemas;
 
+use App\Filament\Support\Seo;
 use App\Filament\Support\Translations;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
@@ -120,16 +121,8 @@ class ProjectForm
             Section::make('SEO')
                 ->collapsed()
                 ->schema([
-                    TextInput::make($path('meta_title'))
-                        ->label('Meta title')
-                        ->maxLength(60)
-                        ->columnSpanFull(),
-
-                    Textarea::make($path('meta_description'))
-                        ->label('Meta description')
-                        ->rows(3)
-                        ->maxLength(160)
-                        ->columnSpanFull(),
+                    Seo::title($path('meta_title')),
+                    Seo::description($path('meta_description')),
                 ]),
         ];
     }
@@ -385,16 +378,8 @@ class ProjectForm
     protected static function seo(): array
     {
         return [
-            TextInput::make('meta_title')
-                ->maxLength(60)
-                ->helperText('Up to 60 characters. Falls back to the project title.')
-                ->columnSpanFull(),
-
-            Textarea::make('meta_description')
-                ->rows(3)
-                ->maxLength(160)
-                ->helperText('Up to 160 characters. Falls back to the excerpt.')
-                ->columnSpanFull(),
+            Seo::title(note: 'Falls back to the project title.'),
+            Seo::description(note: 'Falls back to the excerpt.'),
         ];
     }
 }

@@ -226,6 +226,20 @@ the account area. The public site lives in `Components/site/` and `SiteLayout`.
   outside the viewport and stay masked. Pass `reveal={false}` there.
 - **Admin access is gated on `users.is_admin`** via `User::canAccessPanel()`. Breeze
   registration must never grant panel access.
+- **SEO length limits are guidance, never validation.** `App\Filament\Support\Seo`
+  declares the meta title and description everywhere they appear. 60 and 160
+  characters are where a search result truncates — they describe how a result
+  *looks*, not what may be stored, and the shipped copy is over both in both
+  languages. As `maxLength()` rules they made a field on a tab nobody had opened
+  veto the whole form: editing the studio's email on the Contact tab failed
+  validation on the Français tab, so the contact details could not be changed at
+  all. The only hard caps left are the columns' own. **Never put a rule on a
+  settings field that the stored content cannot already satisfy** — that form is
+  one form across every tab.
+- **Test admin forms over content, not over a blank row.** `AdminContentTest`'s
+  original settings test filled an empty record, where every meta field was null
+  and every rule passed, which is exactly why it missed the above. The companion
+  test seeds over-long copy first and then changes one unrelated field.
 
 ## Checks before calling something done
 

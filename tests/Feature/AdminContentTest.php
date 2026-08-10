@@ -109,4 +109,42 @@ class AdminContentTest extends TestCase
         $this->assertSame('Paris', $settings->city);
         $this->assertSame([['value' => '120+', 'label' => 'Projects delivered']], $settings->stats);
     }
+
+    /**
+     * The settings form is one form across several tabs, so a rule on any field
+     * can veto a save of every other field — including fields on a tab the
+     * studio never opened.
+     *
+     * The shipped copy is longer than the 60 and 160 characters a search result
+     * displays, in both languages. While those lengths were `maxLength()` rules
+     * rather than guidance, changing the studio's email on the Contact tab
+     * failed validation over on the Français tab, and the email silently never
+     * saved. `test_site_settings_can_be_saved` above could not catch it: it
+     * fills a blank row, where the meta fields are empty and every rule passes.
+     * This one loads the form the way production does — over content that is
+     * already there.
+     */
+    public function test_contact_details_save_over_seo_copy_longer_than_a_search_result(): void
+    {
+        SiteSetting::current()->update([
+            'meta_title' => str_repeat('a', 68),
+            'meta_description' => str_repeat('b', 165),
+            'translations' => [
+                'fr' => [
+                    'meta_title' => str_repeat('c', 62),
+                    'meta_description' => str_repeat('d', 184),
+                ],
+            ],
+        ]);
+
+        Livewire::test(ManageSiteSettings::class)
+            ->fillForm(['email' => 'nouveau@rockentreprise.cm'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->assertSame(
+            'nouveau@rockentreprise.cm',
+            SiteSetting::current()->fresh()->email,
+        );
+    }
 }
