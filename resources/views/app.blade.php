@@ -1,4 +1,5 @@
 @php
+    use App\Support\Icons;
     use App\Support\Locales;
     use App\Support\Schema;
 
@@ -78,10 +79,14 @@
              .ico is not decoration — browsers probe /favicon.ico directly and
              Laravel ships a 0-byte placeholder there, which is what an empty
              tab icon looks like. All three are generated from the same
-             favicon.svg, so regenerate all three together. --}}
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-        <link rel="icon" href="/favicon.ico" sizes="32x32">
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+             favicon.svg, so regenerate all three together.
+
+             The ?v= stamp is not optional: tab icons live in a cache of their
+             own that survives a hard refresh, so without it a redrawn mark
+             never reaches anyone who has already visited. See App\Support\Icons. --}}
+        <link rel="icon" href="{{ Icons::url('/favicon.svg') }}" type="image/svg+xml">
+        <link rel="icon" href="{{ Icons::url('/favicon.ico') }}" sizes="32x32">
+        <link rel="apple-touch-icon" href="{{ Icons::url('/apple-touch-icon.png') }}">
 
         {{-- One journal feed per language, each announced under its own title
              so a reader subscribing from the French site gets French posts. --}}

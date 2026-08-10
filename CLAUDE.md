@@ -213,8 +213,18 @@ the account area. The public site lives in `Components/site/` and `SiteLayout`.
   under a pixel and the tower greys out, so the tab takes `buildSlabs(6, 0.72)`.
   `favicon.ico` (32px) and `apple-touch-icon.png` (180px) are rasterised *from*
   that SVG, and the `.ico` matters: browsers probe `/favicon.ico` whatever the
-  `<link>` tags say, and Laravel ships a 0-byte placeholder there. Change the
-  mark and all four move together — `Logo.tsx` holds the copy of record.
+  `<link>` tags say, and Laravel ships a 0-byte placeholder there. There is a
+  **fifth** copy in `resources/views/filament/brand.blade.php` for the admin
+  panel's brand slot (the six-floor cut again, since it draws at 1.75rem), which
+  takes its colours from `--mark-metal`/`--mark-gold` in the admin theme. Change
+  the mark and all of them move together — `Logo.tsx` holds the copy of record.
+- **Tab icon URLs must carry `Icons::url()`'s `?v=` stamp.** Browsers keep
+  favicons in a cache of their own, keyed on URL, that survives a hard refresh
+  and often survives clearing the normal cache. Ship a redrawn mark under the
+  same three filenames and nobody who has already visited will ever see it —
+  which is exactly what happened the first time. `App\Support\Icons` stamps the
+  URLs with `favicon.svg`'s mtime, so regenerating the icons moves the stamp on
+  its own and there is no constant to remember to bump.
 - **The wordmark is Archivo caps, not the editorial serif.** The painted lockup
   is wide-tracked geometric caps over a second gold line ("and Partners" between
   two rules), so `Logo` sets it in `font-sans` and leaves Newsreader to the

@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Support\Icons;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -43,7 +44,7 @@ class AdminPanelProvider extends PanelProvider
                 'descriptor' => 'Building & Civil Engineering',
             ]))
             ->brandLogoHeight('auto')
-            ->favicon(asset('favicon.svg'))
+            ->favicon(Icons::url(asset('favicon.svg')))
 
             // Royal is the accent that carries meaning, so it is the primary.
             // Gold is ornament and never carries meaning — it cannot, at ~3:1
