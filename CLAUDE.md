@@ -171,8 +171,22 @@ the account area. The public site lives in `Components/site/` and `SiteLayout`.
   fallback to an opaque panel.
 - **Anything `sticky` below the header must offset by `var(--header-h)`**, which
   `Header` measures and publishes. `top-0` puts it behind the fixed header — with a
-  lens you can see straight through and it looks broken. The value differs by
-  breakpoint (66px desktop, 57px mobile), so don't hardcode it.
+  lens you can see straight through and it looks broken. The value is **not a
+  constant per breakpoint**: the logo steps down once `condensed` fires, so the
+  bar goes from ~113px to ~67px on desktop and ~97px to ~57px on mobile as you
+  scroll. The `ResizeObserver` catches every frame of that, so sticky elements
+  ride it down — but it means nothing may hardcode the height. The `66px`
+  literals in `Projects/Index` and `Services` are pre-JS fallbacks and match the
+  *condensed* height on purpose, since that is the state a sticky offset is
+  wanted in.
+- **The header overflows between about 1024px and 1200px, and worse in French.**
+  Pre-existing, not caused by the logo: at `lg` the centred nav and the full
+  actions column (city clock, Admin, locale, Enquire) appear together with only
+  ~1070px of content width, and "Nous écrire" runs the Enquire button off the
+  edge. This is why `Logo`'s resting sizes dip at `lg` and climb back at `xl`
+  rather than scaling smoothly — the band has no room to give. Fixing it
+  properly means dropping something at `lg` (the clock is the obvious
+  candidate), which is a content decision nobody has taken yet.
 - **The studio mark lives in `Components/site/Logo.tsx`** as inline SVG, traced
   from the painted logo: a tower of floor slabs fanning open like pages from a
   binding, a gold spine down its left edge, and a gold swoosh leaving the foot

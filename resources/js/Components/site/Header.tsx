@@ -46,8 +46,11 @@ export default function Header({ overImage = false }: HeaderProps) {
 
     // Publish the bar's own height so sticky elements underneath it (the
     // portfolio filters) can park below it instead of behind it. Measured
-    // rather than hardcoded: the header is shorter on mobile, where the
-    // wordmark's descriptor line is hidden.
+    // rather than hardcoded, and it has to stay measured: the bar is shorter
+    // on mobile, and it is much shorter once `condensed` steps the logo down,
+    // so this is now a scroll-dependent value and not a constant per
+    // breakpoint. The observer catches every frame of that transition, so the
+    // sticky elements ride it down rather than jumping at the end.
     useEffect(() => {
         const el = headerRef.current;
         if (!el) return;
@@ -117,7 +120,7 @@ export default function Header({ overImage = false }: HeaderProps) {
                         })}
                         className="justify-self-start"
                     >
-                        <Logo inverted={inverted} />
+                        <Logo inverted={inverted} condensed={condensed} />
                     </Link>
 
                     <nav
@@ -132,7 +135,11 @@ export default function Header({ overImage = false }: HeaderProps) {
                                     isActive(item.href) ? 'page' : undefined
                                 }
                                 className={cn(
-                                    'group type-label relative py-1 transition-colors duration-300',
+                                    // Never wrap: a two-line label breaks the
+                                    // bar's rhythm far more visibly than a nav
+                                    // sitting a few pixels off centre, and the
+                                    // French labels are the longer set.
+                                    'group type-label relative py-1 whitespace-nowrap transition-colors duration-300',
                                     inverted
                                         ? isActive(item.href)
                                             ? 'text-paper'

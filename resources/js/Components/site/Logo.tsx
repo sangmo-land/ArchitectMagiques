@@ -115,16 +115,61 @@ export function LogoMark({ className, inverted = false }: LogoMarkProps) {
     );
 }
 
+/* The lockup is deliberately large on arrival and small once you are reading.
+   Width, not height, is what limits the logo: the header is a `1fr auto 1fr`
+   grid whose middle column is the centred nav, and past about 1100px of lockup
+   the nav visibly drifts off centre. Tying the size to the bar's existing
+   `condensed` state sidesteps that — the mark is only big while you are at the
+   top of the page, where the nav has room to spare — and it costs no new
+   machinery, since the header is already animating its padding on the same
+   signal. The transition is the symmetric curve, not the expo one: this is a
+   two-way state that can reverse mid-flight when someone scrolls back up. */
+const EASE = 'ease-[cubic-bezier(0.65,0,0.35,1)]';
+
+/* The resting sizes dip at `lg` and climb back at `xl`. That is not a typo:
+   `lg` is where the centred nav appears, and between 1024 and 1280 the bar is
+   carrying the nav and the full actions column at once, with roughly 1070px of
+   content width to do it in. Measured there, the big lockup needs about 275px
+   and only ~224px is going spare — enough to push the nav off centre and wrap
+   a label onto two lines. Below `lg` the nav is hidden entirely, so the mark is
+   free to be large again. */
+const REST_MARK = 'h-12 md:h-16 lg:h-10 xl:h-14 2xl:h-16';
+const REST_NAME = 'text-[0.82rem] sm:text-[0.9rem] md:text-[1rem] lg:text-[0.86rem] xl:text-[1rem]';
+const REST_LINE =
+    'mt-2 text-[0.525rem] sm:text-[0.5625rem] md:mt-2.5 md:text-[0.625rem] lg:mt-2 lg:text-[0.5375rem] xl:mt-2.5 xl:text-[0.625rem]';
+
 interface LogoProps {
     className?: string;
     /** Light treatment for use over a hero photograph. */
     inverted?: boolean;
+    /** Scrolled state: the whole lockup steps down to navbar scale. */
+    condensed?: boolean;
 }
 
-export default function Logo({ className, inverted = false }: LogoProps) {
+export default function Logo({
+    className,
+    inverted = false,
+    condensed = false,
+}: LogoProps) {
     return (
-        <span className={cn('flex items-center gap-2.5 md:gap-3', className)}>
-            <LogoMark inverted={inverted} />
+        <span
+            className={cn(
+                'flex items-center transition-[gap] duration-500',
+                EASE,
+                condensed
+                    ? 'gap-2.5 md:gap-3'
+                    : 'gap-3.5 md:gap-4 lg:gap-3 xl:gap-4',
+                className,
+            )}
+        >
+            <LogoMark
+                inverted={inverted}
+                className={cn(
+                    'transition-[height] duration-500',
+                    EASE,
+                    condensed ? 'h-7 md:h-8' : REST_MARK,
+                )}
+            />
 
             {/* The painted wordmark is wide-tracked geometric caps over a
                 second gold line, not the site's editorial serif — so the
@@ -137,7 +182,11 @@ export default function Logo({ className, inverted = false }: LogoProps) {
                     most work. */}
                 <span
                     className={cn(
-                        'text-[0.7rem] leading-none font-medium tracking-[0.16em] whitespace-nowrap uppercase transition-colors duration-500 sm:text-[0.78rem] md:text-[0.86rem] md:tracking-[0.18em]',
+                        'leading-none font-medium tracking-[0.16em] whitespace-nowrap uppercase transition-[color,font-size] duration-500 md:tracking-[0.18em]',
+                        EASE,
+                        condensed
+                            ? 'text-[0.7rem] sm:text-[0.78rem] md:text-[0.86rem]'
+                            : REST_NAME,
                         inverted ? 'text-paper' : 'text-ink',
                     )}
                 >
@@ -149,14 +198,20 @@ export default function Logo({ className, inverted = false }: LogoProps) {
                     ornament, so they can take it. */}
                 <span
                     className={cn(
-                        'mt-1.5 flex items-center gap-1.5 text-[0.4625rem] leading-none font-medium tracking-[0.28em] whitespace-nowrap uppercase transition-colors duration-500 sm:text-[0.5rem] md:text-[0.5375rem]',
+                        'flex items-center gap-1.5 leading-none font-medium tracking-[0.28em] whitespace-nowrap uppercase transition-[color,font-size,margin] duration-500',
+                        EASE,
+                        condensed
+                            ? 'mt-1.5 text-[0.4625rem] sm:text-[0.5rem] md:text-[0.5375rem]'
+                            : REST_LINE,
                         inverted ? 'text-gold-soft' : 'text-gold-deep',
                     )}
                 >
                     <span
                         aria-hidden="true"
                         className={cn(
-                            'h-px w-2.5 transition-colors duration-500 md:w-3',
+                            'h-px transition-[background-color,width] duration-500',
+                            EASE,
+                            condensed ? 'w-2.5 md:w-3' : 'w-3 md:w-4',
                             inverted ? 'bg-gold-soft/60' : 'bg-gold/60',
                         )}
                     />
@@ -164,7 +219,9 @@ export default function Logo({ className, inverted = false }: LogoProps) {
                     <span
                         aria-hidden="true"
                         className={cn(
-                            'h-px w-2.5 transition-colors duration-500 md:w-3',
+                            'h-px transition-[background-color,width] duration-500',
+                            EASE,
+                            condensed ? 'w-2.5 md:w-3' : 'w-3 md:w-4',
                             inverted ? 'bg-gold-soft/60' : 'bg-gold/60',
                         )}
                     />
