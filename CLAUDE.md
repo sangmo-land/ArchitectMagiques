@@ -188,18 +188,25 @@ the account area. The public site lives in `Components/site/` and `SiteLayout`.
   properly means dropping something at `lg` (the clock is the obvious
   candidate), which is a content decision nobody has taken yet.
 - **The studio mark lives in `Components/site/Logo.tsx`** as inline SVG, traced
-  from the painted logo: a tower of floor slabs fanning open like pages from a
-  binding, a gold spine down its left edge, and a gold swoosh leaving the foot
-  of that spine and climbing across the base. The stack is *generated*
-  (`buildSlabs(floors, fill)`) rather than drawn, so the silhouette is fixed by
-  `t0`/`span` and only the floor count inside it varies. Two things it is not:
-  the painted original's **handshake roundel and fanned page edges are absent**
-  — both are finer than a 32px tab can hold, and a mark that only works above
-  100px is not a mark; and the swoosh **must keep climbing to the right**, since
-  drawn as a symmetric dip it closes into a bowl with the spine and the mark
-  reads as a letter U. It does **not** take `currentColor` — a monochrome cut of
-  a two-colour logo is a different logo — so it inverts via `inverted`. Size it
-  by height (`h-8 w-auto`) and let the viewBox set the width.
+  from the painted logo, and it carries **all six** of that drawing's parts: the
+  gold cover blade down the left edge, the brushed binding beside it, the tower
+  of floor slabs, the fanned page edges under the tower, the gold swoosh, and
+  the handshake roundel at the lower right. The slabs and the page edges are
+  *generated* (`buildSlabs(floors, fill)`, `buildPageFan(lines)`) rather than
+  drawn, so the silhouette is fixed by `t0`/`span` and only the count inside it
+  varies. Three things the geometry will not survive losing. The slabs **rise to
+  the right** — every outer end sits above the end nested in the binding, which
+  is the whole reason the stack reads as a fan and not as a bar chart. The
+  swoosh **must keep climbing to the right**, since drawn as a symmetric dip it
+  closes into a bowl with the blade and the mark reads as a letter U. And the
+  roundel's two forearms are **offset, one low and one high**: laid end to end
+  at the same height they merge into a single bar however much finger detail is
+  cut into them, and the clasp stops reading as two hands. It does **not** take
+  `currentColor` — a monochrome cut of a two-colour logo is a different logo —
+  so it inverts via `inverted`. Size it by height (`h-8 w-auto`) and let the
+  viewBox set the width; the drawing is about **1.4 times as wide as it is
+  tall**, so a height costs 40% more bar than the old square cut did, which is
+  why every step in `REST_MARK` is shorter than the header once used.
 - **The painted mark's slabs are brushed silver; on the site they are
   `graphite`.** Silver is a light, not a colour — on paper it has nothing to
   reflect and would vanish, so the slabs take `graphite` on light and `paper`
@@ -207,10 +214,15 @@ the account area. The public site lives in `Components/site/` and `SiteLayout`.
   mark no longer contains `royal`: `royal` keeps its job across the site as the
   accent that carries meaning, but it is no longer traceable to the logo.
 - **The tab icon is the navbar mark, not a variant of it.** `public/favicon.svg`
-  carries the same spine, the same swoosh and the same graphite and gold, on a
-  paper tile — the header and the tab are one logo. The single difference is the
-  floor count: `Logo.tsx` stacks eight, and below about 40px their gaps fall
-  under a pixel and the tower greys out, so the tab takes `buildSlabs(6, 0.72)`.
+  carries the same blade, swoosh, page fan and roundel in the same graphite and
+  gold, on a paper tile — the header and the tab are one logo. Two differences,
+  both forced by the size. The drawing is 1.4:1, so fitting it to a square tile
+  by width leaves it about two-thirds of the tile's height — that is the
+  `translate(2 8.81) scale(0.594)` wrapper, not a crop. And the counts: `Logo.tsx`
+  stacks nine slabs and six page lines, and below about 40px their gaps fall
+  under a pixel and the tower greys out, so the tab takes `buildSlabs(6, 0.86)`
+  and `buildPageFan(4)`. At 16px the mark is a smudge whatever is done to it —
+  that is the price of a logo with a roundel in it, and it was paid knowingly.
   `favicon.ico` (32px) and `apple-touch-icon.png` (180px) are rasterised *from*
   that SVG, and the `.ico` matters: browsers probe `/favicon.ico` whatever the
   `<link>` tags say, and Laravel ships a 0-byte placeholder there. There is a

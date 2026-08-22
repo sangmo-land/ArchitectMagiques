@@ -1,51 +1,60 @@
 import { cn } from '@/lib/utils';
 
-/* The mark is drawn once, here, and mirrored in public/favicon.svg — the two
-   have to stay in step, so the geometry below is the copy of record.
+/* The mark is drawn once, here, and mirrored in public/favicon.svg and
+   resources/views/filament/brand.blade.php — the three have to stay in step,
+   so the geometry below is the copy of record.
 
-   Traced from the painted logo: a tower of floor slabs fanning open like pages
-   from a binding, a gold spine down its left edge, and a gold swoosh leaving
-   the foot of that spine and climbing across the base. The painted original
-   renders the slabs in brushed silver; silver is a light, not a colour, and on
-   paper it has nothing to reflect — so the slabs are set in graphite here and
-   in paper over dark, which is what the metal is actually doing in the
-   original. The gold stays gold.
+   Traced from the painted logo. Six parts, left to right:
 
-   The handshake roundel and the fanned page edges under the swoosh are
-   deliberately not here. Both are finer than a 32px tab can hold, and a mark
-   that only works above 100px is not a mark. */
+     · a gold blade down the left edge — the book's outer cover;
+     · a brushed binding beside it, mitred at the top to match;
+     · the tower of floor slabs, fanning open like pages and *rising to the
+       right*: every slab's outer end sits above the end nested in the binding,
+       which is what makes the stack read as a fan rather than a filing
+       cabinet, and it is the one thing that cannot be flattened without the
+       mark turning into a bar chart;
+     · the fanned page edges below the tower, a block of hairlines the swoosh
+       crosses — showing above it on the left, hanging below it on the right;
+     · the gold swoosh leaving the foot of the blade and climbing across the
+       base, with a brushed prow under its left tip;
+     · the handshake roundel, set against the tower's lower right.
+
+   The painted original renders every silver part in brushed metal. Silver is a
+   light, not a colour, and on paper it has nothing to reflect — so the metal is
+   set in graphite here and in paper over dark, which is what the brushing is
+   actually doing in the original. The gold stays gold. */
 
 const round = (n: number) => Math.round(n * 100) / 100;
 
 /**
- * The slab stack, generated rather than drawn, so the tab cut can use fewer and
- * thicker floors without becoming a different building: `t0` and `span` fix the
- * silhouette, and only the number of floors inside it changes.
+ * The slab stack, generated rather than drawn, so the small cuts can use fewer
+ * and thicker floors without becoming a different building: `t0` and `span` fix
+ * the silhouette, and only the number of floors inside it changes.
  *
  * @param floors how many slabs to stack
  * @param fill   how much of each floor's pitch is slab rather than gap
  */
-export function buildSlabs(floors: number, fill = 0.66): string[] {
-    const t0 = 2.9;
-    const span = 16.6;
+export function buildSlabs(floors: number, fill = 0.76): string[] {
+    const t0 = 7.4;
+    const span = 45.2;
 
     return Array.from({ length: floors }, (_, i) => {
         const u = i / (floors - 1);
 
-        const a = 7.6 + 2.2 * u; // left end, stacked against the spine
-        // The fan opens quickly and then eases, so the outer edge is a curve
-        // rather than a wedge — and so the lowest floor does not overshoot the
-        // swoosh that crosses in front of it and hang there orphaned.
-        const b = 21.2 + 5.4 * Math.sin((u * Math.PI) / 2);
+        const a = 19.6 + 2.1 * u; // inner end, nested in the binding
+        // The tower's open edge leans out as it descends. Near-linear on
+        // purpose: a sharper curve makes the top slab visibly shorter than the
+        // one under it and notches the corner.
+        const b = 60.6 + 8.0 * Math.pow(u, 0.85);
         const t = t0 + span * u;
-        const d = 2.3 - 1.1 * u; // how far the right end drops below the left
+        const d = -(4.2 - 0.6 * u); // outer end rides *above* the inner one
         const h = (span / (floors - 1)) * fill;
 
-        // The control point sits far right and near the starting height, so
-        // each band runs flat out of the spine and plunges only as it reaches
-        // the outer edge.
-        const cx = a + 0.66 * (b - a);
-        const cy = t + 0.06 * d;
+        // The control point sits far out and near the starting height, so each
+        // slab runs almost flat out of the binding and lifts as it reaches the
+        // open edge — a page turning, not a ramp.
+        const cx = a + 0.62 * (b - a);
+        const cy = t + 0.12 * d;
 
         return (
             `M${round(a)} ${round(t)}` +
@@ -57,30 +66,96 @@ export function buildSlabs(floors: number, fill = 0.66): string[] {
     });
 }
 
-/** A blade down the left edge, mitred at the top. Its foot runs under the
-    swoosh, which is painted over it, so the two read as one stroke. */
-export const SPINE = 'M4.2 5.4 L6.9 3.9 L6.9 24.6 L4.2 25.6 Z';
+/**
+ * The page edges under the tower: hairlines on the same rising curve as the
+ * slabs, packed tight. The swoosh is painted over them, so the left of the
+ * block shows above it and the right hangs below — which is why the block is
+ * drawn full width rather than clipped to the gap between the two.
+ */
+export function buildPageFan(lines = 6): string[] {
+    const thickness = 0.66;
 
-/** The swoosh leaves the foot of the spine low on the left and climbs across
-    the tower's base to a point on the right. The climb is the whole shape:
-    drawn as a symmetric dip it closes into a bowl with the spine, and the mark
-    stops being a building and starts being a letter U. */
+    return Array.from({ length: lines }, (_, k) => {
+        const yl = 58.4 + k * 1.55;
+        const yr = 54.4 + k * 1.46;
+        const a = 22.4 + 0.35 * k;
+        const b = 66 - 0.55 * k;
+        const cx = a + 0.62 * (b - a);
+        const cy = yl - 0.9;
+
+        return (
+            `M${round(a)} ${round(yl)}` +
+            `Q${round(cx)} ${round(cy)} ${round(b)} ${round(yr)}` +
+            `L${round(b)} ${round(yr + thickness)}` +
+            `Q${round(cx)} ${round(cy + thickness)} ${round(a)} ${round(yl + thickness)}` +
+            'Z'
+        );
+    });
+}
+
+/** The gold cover blade down the left edge, mitred at the top. Its foot runs
+    under the swoosh, which is painted over it, so the two read as one stroke. */
+export const SPINE = 'M8.4 15.4 L15.2 11.6 L15.2 60.6 L7.2 65.6 Z';
+
+/** The brushed binding the slabs are nested into, mitred to echo the blade. */
+export const BINDING = 'M15.7 12.6 L20 8.6 L21.9 58.6 L16.3 61.2 Z';
+
+/** The swoosh leaves the foot of the blade low on the left and climbs across
+    the tower's base to a point beside the roundel. The climb is the whole
+    shape: drawn as a symmetric dip it closes into a bowl with the blade, and
+    the mark stops being a building and starts being a letter U. */
 export const SWOOSH =
-    'M4 25.5 C7.4 29.5 13.2 29.9 19 27.6 C23.6 25.8 27.2 22.9 29.8 19.6 ' +
-    'L28.6 19.2 C26 22.2 22.7 24.7 18.5 26.3 C13.2 28.3 8 27.7 5.5 24.4 Z';
+    'M2.6 61.4 C5.4 69.6 14.2 73.2 26 71.6 C42.6 69.2 60.4 62.4 74 53.6 ' +
+    'L71.4 51.2 C57.6 59.4 41.4 64.6 25.8 65.6 C16 66.2 8.4 63.4 4.6 59.2 Z';
+
+/** The brushed prow under the swoosh's left tip — its top edge *is* the
+    swoosh's underside, so the two meet without a seam. */
+export const PROW =
+    'M2.6 61.4 C5.4 69.6 14.2 73.2 26 71.6 C16.4 74.6 5.6 71.6 1 63.2 Z';
+
+/* The handshake roundel. The painted original fills the disc with the same
+   near-black as the surface behind it, so nothing there says whether the middle
+   is ink or a knockout; on paper a filled disc would be a heavy blot in a mark
+   that is otherwise all line, so it is left open. */
+export const RING = { cx: 84.7, cy: 53.2, r: 13.9, width: 2.6 };
+
+/** The broken inner ring, gapped left and right so it reads as two sweeps
+    rather than a second rim. */
+export const ARC_TOP = 'M73.99 49.3 A11.4 11.4 0 0 1 95.41 49.3';
+export const ARC_BOTTOM = 'M95.41 57.1 A11.4 11.4 0 0 1 73.99 57.1';
+
+/* The clasp. Two forearms, and the offset between them is doing all the work:
+   drawn end to end at the same height the pair reads as a single bar however
+   much finger detail is cut into it, so the left arm sits low, the right arm
+   sits high, and the rounded clasp bridges the step where they overlap. */
+export const ARM_LOW = 'M75.9 54.7 L85.3 53.1 L86.2 58.3 L76.8 59.9 Z';
+export const ARM_HIGH = 'M92.7 46.6 L93.7 51.8 L84.3 53.4 L83.3 48.2 Z';
+export const CLASP_TILT = 'rotate(-12 85.3 53.1)';
+export const CLASP = { x: 80.4, y: 48.9, width: 9.8, height: 8.4, r: 3.5 };
+
+/** The finger separations, cut across the clasp in metal. */
+export const FINGERS = [
+    'M83.1 50.1 L83.1 56.1',
+    'M85.4 50.1 L85.4 56.1',
+    'M87.7 50.1 L87.7 56.1',
+];
+
+/** The bead on the roundel's left rim, where the swoosh tucks in behind it. */
+export const BEAD = { cx: 71.6, cy: 50.6, r: 1.3 };
 
 /** Cropped to the drawing, not to round numbers, so the mark optically centres
     against whatever it is set beside. */
-export const VIEW_BOX = '3 3 28 28';
+export const VIEW_BOX = '0 2 101 74';
 
-const SLABS = buildSlabs(8);
+const SLABS = buildSlabs(9);
+const PAGE_FAN = buildPageFan(6);
 
 interface LogoMarkProps {
     className?: string;
     /**
      * Lighter cuts of both brand colours, for the mark sitting on a hero
-     * photograph or on the footer's pitch. The slabs carry the surface's own
-     * colour rather than a fixed grey: they have to read as *not* the surface
+     * photograph or on the footer's pitch. The metal carries the surface's own
+     * colour rather than a fixed grey: it has to read as *not* the surface
      * behind, whichever surface that is.
      */
     inverted?: boolean;
@@ -90,7 +165,8 @@ interface LogoMarkProps {
  * The studio mark. Unlike the rest of the site it does not take currentColor
  * — gold and the metal of the tower *are* the identity, and a monochrome cut
  * of a two-colour logo is a different logo. It scales from its viewBox, so
- * size it by height (`h-8 w-auto`) and let the width follow.
+ * size it by height (`h-8 w-auto`) and let the width follow; the drawing is
+ * about 1.4 times as wide as it is tall.
  */
 export function LogoMark({ className, inverted = false }: LogoMarkProps) {
     const gold = inverted ? 'var(--color-gold-soft)' : 'var(--color-gold)';
@@ -103,14 +179,71 @@ export function LogoMark({ className, inverted = false }: LogoMarkProps) {
             aria-hidden="true"
             focusable="false"
         >
-            <path d={SPINE} fill={gold} />
+            <path d={BINDING} fill={metal} />
 
             {SLABS.map((d) => (
                 <path key={d} d={d} fill={metal} />
             ))}
 
-            {/* Painted last: the swoosh passes in front of the tower's base. */}
+            {PAGE_FAN.map((d) => (
+                <path key={d} d={d} fill={metal} />
+            ))}
+
+            <path d={SPINE} fill={gold} />
+
+            {/* Painted over the tower's base: the swoosh passes in front of it,
+                and the prow rides under the swoosh's own underside. */}
+            <path d={PROW} fill={metal} />
             <path d={SWOOSH} fill={gold} />
+
+            {/* Last, so the rim covers the swoosh's tip where it tucks behind. */}
+            <g>
+                <circle
+                    cx={RING.cx}
+                    cy={RING.cy}
+                    r={RING.r}
+                    fill="none"
+                    stroke={metal}
+                    strokeWidth={RING.width}
+                />
+                <path
+                    d={ARC_TOP}
+                    fill="none"
+                    stroke={metal}
+                    strokeWidth={1.2}
+                    strokeLinecap="round"
+                />
+                <path
+                    d={ARC_BOTTOM}
+                    fill="none"
+                    stroke={metal}
+                    strokeWidth={1.2}
+                    strokeLinecap="round"
+                />
+                <circle cx={BEAD.cx} cy={BEAD.cy} r={BEAD.r} fill={gold} />
+                <path d={ARM_LOW} fill={gold} />
+                <path d={ARM_HIGH} fill={gold} />
+                <rect
+                    x={CLASP.x}
+                    y={CLASP.y}
+                    width={CLASP.width}
+                    height={CLASP.height}
+                    rx={CLASP.r}
+                    transform={CLASP_TILT}
+                    fill={gold}
+                />
+                {FINGERS.map((d) => (
+                    <path
+                        key={d}
+                        d={d}
+                        transform={CLASP_TILT}
+                        fill="none"
+                        stroke={metal}
+                        strokeWidth={0.9}
+                        strokeLinecap="round"
+                    />
+                ))}
+            </g>
         </svg>
     );
 }
@@ -129,11 +262,15 @@ const EASE = 'ease-[cubic-bezier(0.65,0,0.35,1)]';
 /* The resting sizes dip at `lg` and climb back at `xl`. That is not a typo:
    `lg` is where the centred nav appears, and between 1024 and 1280 the bar is
    carrying the nav and the full actions column at once, with roughly 1070px of
-   content width to do it in. Measured there, the big lockup needs about 275px
-   and only ~224px is going spare — enough to push the nav off centre and wrap
-   a label onto two lines. Below `lg` the nav is hidden entirely, so the mark is
-   free to be large again. */
-const REST_MARK = 'h-12 md:h-16 lg:h-10 xl:h-14 2xl:h-16';
+   content width to do it in. Below `lg` the nav is hidden entirely, so the mark
+   is free to be large again.
+
+   Every step is shorter than it was before the roundel joined the mark. The
+   drawing went from square to about 1.4:1, so a height that used to cost 64px
+   of bar now costs 88px — and the band the header is tightest in has nothing
+   like that to spare. The heights came down roughly a fifth so the lockup stays
+   the width it already was. */
+const REST_MARK = 'h-10 md:h-13 lg:h-9 xl:h-11 2xl:h-13';
 const REST_NAME = 'text-[0.82rem] sm:text-[0.9rem] md:text-[1rem] lg:text-[0.86rem] xl:text-[1rem]';
 const REST_LINE =
     'mt-2 text-[0.525rem] sm:text-[0.5625rem] md:mt-2.5 md:text-[0.625rem] lg:mt-2 lg:text-[0.5375rem] xl:mt-2.5 xl:text-[0.625rem]';
@@ -167,7 +304,7 @@ export default function Logo({
                 className={cn(
                     'transition-[height] duration-500',
                     EASE,
-                    condensed ? 'h-7 md:h-8' : REST_MARK,
+                    condensed ? 'h-6 md:h-7' : REST_MARK,
                 )}
             />
 

@@ -4,8 +4,9 @@
     Same geometry and same two colours as Components/site/Logo.tsx and
     public/favicon.svg — the header, the tab and the panel have to be one logo,
     so all of them move together. Logo.tsx holds the copy of record; this is the
-    six-floor cut it generates with buildSlabs(6, 0.72), because the panel draws
-    the mark at 1.75rem and the eight-floor stack greys out below about 40px.
+    six-floor cut it generates with buildSlabs(6, 0.86) and buildPageFan(4),
+    because the panel draws the mark at 1.75rem and the nine-floor stack greys
+    out below about 40px.
 
     Rendered inline rather than as an <img> so the wordmark beside it is real
     text in the site's own Newsreader, and so the mark can invert. It does not
@@ -15,26 +16,51 @@
 <span class="fi-brand-lockup">
     <svg
         class="fi-brand-mark"
-        viewBox="3 3 28 28"
+        viewBox="0 2 101 74"
         aria-hidden="true"
         focusable="false"
     >
-        {{-- The gold spine down the left edge; its foot runs under the swoosh. --}}
-        <path d="M4.2 5.4 L6.9 3.9 L6.9 24.6 L4.2 25.6 Z" fill="var(--mark-gold)" />
+        {{-- The brushed binding the slabs are nested into. --}}
+        <path d="M15.7 12.6 L20 8.6 L21.9 58.6 L16.3 61.2 Z" fill="var(--mark-metal)" />
 
-        {{-- The tower: floor slabs fanning open like pages from a binding. --}}
-        <path d="M7.6 2.9Q16.58 3.04 21.2 5.2L21.2 7.59Q16.58 5.43 7.6 5.29Z" fill="var(--mark-metal)" />
-        <path d="M8.04 6.22Q17.83 6.34 22.87 8.3L22.87 10.69Q17.83 8.74 8.04 8.61Z" fill="var(--mark-metal)" />
-        <path d="M8.48 9.54Q18.97 9.65 24.37 11.4L24.37 13.79Q18.97 12.04 8.48 11.93Z" fill="var(--mark-metal)" />
-        <path d="M8.92 12.86Q19.91 12.96 25.57 14.5L25.57 16.89Q19.91 15.35 8.92 15.25Z" fill="var(--mark-metal)" />
-        <path d="M9.36 16.18Q20.56 16.27 26.34 17.6L26.34 19.99Q20.56 18.66 9.36 18.57Z" fill="var(--mark-metal)" />
-        <path d="M9.8 19.5Q20.89 19.57 26.6 20.7L26.6 23.09Q20.89 21.96 9.8 21.89Z" fill="var(--mark-metal)" />
+        {{-- The tower: floor slabs fanning open like pages, rising to the right. --}}
+        <path d="M19.6 7.4Q45.02 6.9 60.6 3.2L60.6 10.97Q45.02 14.67 19.6 15.17Z" fill="var(--mark-metal)" />
+        <path d="M20.02 16.44Q46.44 15.95 62.64 12.36L62.64 20.13Q46.44 23.72 20.02 24.21Z" fill="var(--mark-metal)" />
+        <path d="M20.44 25.48Q47.62 25 64.27 21.52L64.27 29.29Q47.62 32.78 20.44 33.25Z" fill="var(--mark-metal)" />
+        <path d="M20.86 34.52Q48.71 34.06 65.78 30.68L65.78 38.45Q48.71 41.83 20.86 42.29Z" fill="var(--mark-metal)" />
+        <path d="M21.28 43.56Q49.76 43.11 67.22 39.84L67.22 47.61Q49.76 50.89 21.28 51.33Z" fill="var(--mark-metal)" />
+        <path d="M21.7 52.6Q50.78 52.17 68.6 49L68.6 56.77Q50.78 59.94 21.7 60.37Z" fill="var(--mark-metal)" />
 
-        {{-- Painted last: the swoosh passes in front of the tower's base. --}}
+        {{-- The fanned page edges under the tower. --}}
+        <path d="M22.4 58.4Q49.43 57.5 66 54.4L66 55.06Q49.43 58.16 22.4 59.06Z" fill="var(--mark-metal)" />
+        <path d="M22.75 59.95Q49.22 59.05 65.45 55.86L65.45 56.52Q49.22 59.71 22.75 60.61Z" fill="var(--mark-metal)" />
+        <path d="M23.1 61.5Q49.02 60.6 64.9 57.32L64.9 57.98Q49.02 61.26 23.1 62.16Z" fill="var(--mark-metal)" />
+        <path d="M23.45 63.05Q48.81 62.15 64.35 58.78L64.35 59.44Q48.81 62.81 23.45 63.71Z" fill="var(--mark-metal)" />
+
+        {{-- The gold cover blade down the left edge; its foot runs under the swoosh. --}}
+        <path d="M8.4 15.4 L15.2 11.6 L15.2 60.6 L7.2 65.6 Z" fill="var(--mark-gold)" />
+
+        {{-- Painted over the tower's base: the prow rides under the swoosh. --}}
         <path
-            d="M4 25.5 C7.4 29.5 13.2 29.9 19 27.6 C23.6 25.8 27.2 22.9 29.8 19.6 L28.6 19.2 C26 22.2 22.7 24.7 18.5 26.3 C13.2 28.3 8 27.7 5.5 24.4 Z"
+            d="M2.6 61.4 C5.4 69.6 14.2 73.2 26 71.6 C16.4 74.6 5.6 71.6 1 63.2 Z"
+            fill="var(--mark-metal)"
+        />
+        <path
+            d="M2.6 61.4 C5.4 69.6 14.2 73.2 26 71.6 C42.6 69.2 60.4 62.4 74 53.6 L71.4 51.2 C57.6 59.4 41.4 64.6 25.8 65.6 C16 66.2 8.4 63.4 4.6 59.2 Z"
             fill="var(--mark-gold)"
         />
+
+        {{-- The handshake roundel, last, so its rim covers the swoosh's tip. --}}
+        <circle cx="84.7" cy="53.2" r="13.9" fill="none" stroke="var(--mark-metal)" stroke-width="2.6" />
+        <path d="M73.99 49.3 A11.4 11.4 0 0 1 95.41 49.3" fill="none" stroke="var(--mark-metal)" stroke-width="1.2" stroke-linecap="round" />
+        <path d="M95.41 57.1 A11.4 11.4 0 0 1 73.99 57.1" fill="none" stroke="var(--mark-metal)" stroke-width="1.2" stroke-linecap="round" />
+        <circle cx="71.6" cy="50.6" r="1.3" fill="var(--mark-gold)" />
+        <path d="M75.9 54.7 L85.3 53.1 L86.2 58.3 L76.8 59.9 Z" fill="var(--mark-gold)" />
+        <path d="M92.7 46.6 L93.7 51.8 L84.3 53.4 L83.3 48.2 Z" fill="var(--mark-gold)" />
+        <rect x="80.4" y="48.9" width="9.8" height="8.4" rx="3.5" transform="rotate(-12 85.3 53.1)" fill="var(--mark-gold)" />
+        <path d="M83.1 50.1 L83.1 56.1" transform="rotate(-12 85.3 53.1)" fill="none" stroke="var(--mark-metal)" stroke-width="0.9" stroke-linecap="round" />
+        <path d="M85.4 50.1 L85.4 56.1" transform="rotate(-12 85.3 53.1)" fill="none" stroke="var(--mark-metal)" stroke-width="0.9" stroke-linecap="round" />
+        <path d="M87.7 50.1 L87.7 56.1" transform="rotate(-12 85.3 53.1)" fill="none" stroke="var(--mark-metal)" stroke-width="0.9" stroke-linecap="round" />
     </svg>
 
     <span class="fi-brand-text">
