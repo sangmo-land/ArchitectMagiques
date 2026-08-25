@@ -68,6 +68,14 @@ export default function Home({
 
     const lead = featured[0] ?? recent[0] ?? null;
     const gallery = featured.length > 0 ? featured : recent;
+
+    // The manifesto's portrait. Deliberately something the wall below does not
+    // already show: repeating a photograph within one screen makes the library
+    // look thin. Null when there is nothing spare, and the column collapses.
+    const aside =
+        [...recent, ...featured].find(
+            (p) => !gallery.some((g) => g.id === p.id),
+        ) ?? null;
     const typologies = Array.from(
         new Set(
             [...featured, ...recent]
@@ -110,6 +118,14 @@ export default function Home({
                 </motion.div>
 
                 <div className="scrim pointer-events-none absolute inset-0" />
+                {/* The headline sits top-left over open sky, which the
+                    bottom-up scrim never reaches. A second wash from the left
+                    edge gives it a ground of its own instead of darkening the
+                    whole photograph to fix one corner. */}
+                <div
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(100deg,color-mix(in_oklab,var(--color-void)_78%,transparent)_0%,color-mix(in_oklab,var(--color-void)_38%,transparent)_38%,transparent_66%)]"
+                    aria-hidden="true"
+                />
 
                 <motion.div
                     style={{ opacity: heroFade }}
@@ -125,7 +141,7 @@ export default function Home({
                         />
                         <span className="-mb-[0.16em] block overflow-hidden pb-[0.16em]">
                             <motion.span
-                                className="text-chalk/80 block italic"
+                                className="text-gold-soft block italic [text-shadow:0_2px_24px_rgba(5,7,14,0.55)]"
                                 initial={{ y: '110%' }}
                                 animate={{ y: 0 }}
                                 transition={{
@@ -159,27 +175,27 @@ export default function Home({
                             the headline. */}
                         <Link
                             href={path('/projects')}
-                            className="group type-label text-chalk border-chalk/40 hover:border-bronze relative inline-flex shrink-0 items-center gap-4 overflow-hidden border px-9 py-5 whitespace-nowrap transition-colors duration-500"
+                            className="group type-label text-chalk border-chalk/40 hover:border-gold relative inline-flex shrink-0 items-center gap-4 overflow-hidden border px-9 py-5 whitespace-nowrap transition-colors duration-500"
                         >
                             {/* Fill wipes up from the base rather than
                                 cross-fading — the same mechanism the header's
                                 enquire button uses, so the site has one
-                                vocabulary for a button that fills. Bronze, not
+                                vocabulary for a button that fills. Gold, not
                                 chalk: on a dark page a white fill is the
                                 loudest thing on the screen, and this button is
                                 already sitting on a photograph. */}
                             <span
-                                className="bg-bronze absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100"
+                                className="bg-gold absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100"
                                 aria-hidden="true"
                             />
 
                             {/* The lozenge is the swoosh reduced to a dot. It
                                 inverts with the wipe rather than holding, since
-                                bronze on bronze is nothing — and inverting is
+                                gold on gold is nothing — and inverting is
                                 what keeps a fixed point in the middle of a
                                 button where everything else has changed. */}
                             <span
-                                className="bg-bronze group-hover:bg-obsidian relative h-1.5 w-1.5 shrink-0 transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-150"
+                                className="bg-gold group-hover:bg-obsidian relative h-1.5 w-1.5 shrink-0 transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-150"
                                 aria-hidden="true"
                             />
 
@@ -210,60 +226,136 @@ export default function Home({
             {/* ===============================================================
                 Manifesto
             =============================================================== */}
-            <section className="mx-auto max-w-[1680px] px-6 py-24 md:px-10 md:py-36 lg:px-14">
-                <div className="grid gap-12 lg:grid-cols-12">
-                    <div className="lg:col-span-3">
-                        <Reveal>
-                            <span className="type-label text-mist flex items-center gap-4">
+            <section className="blueprint relative overflow-hidden">
+                {/* The section's light source. A dark page with no glow in it
+                    is a rectangle of paint; one wide, soft azure wash behind
+                    the opening gives the manifesto somewhere to sit. */}
+                <div
+                    className="glow-azure pointer-events-none absolute -top-32 -left-[15%] h-[560px] w-[70%] opacity-70 blur-[80px]"
+                    aria-hidden="true"
+                />
+
+                <div className="relative mx-auto max-w-[1680px] px-6 py-24 md:px-10 md:py-36 lg:px-14">
+                    <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+                        <div className="lg:col-span-4">
+                            <Reveal>
+                                {/* Both brand colours in one hairline, mixed
+                                    rather than butted. It opens the first
+                                    section of the site on purpose. */}
                                 <span
-                                    className="bg-line-strong h-px w-8"
+                                    className="rule-brand block h-px w-28"
                                     aria-hidden="true"
                                 />
-                                {studio.founded_year
-                                    ? t('home.since', {
-                                          year: studio.founded_year,
-                                      })
-                                    : t('home.the_studio')}
-                            </span>
-                        </Reveal>
-                    </div>
-
-                    <div className="lg:col-span-9">
-                        <Reveal>
-                            <p className="type-statement text-chalk text-balance">
-                                {studio.manifesto ??
-                                    t('home.manifesto_fallback')}
-                            </p>
-                        </Reveal>
-
-                        <Reveal delay={0.1}>
-                            <div className="mt-10">
-                                <ArrowLink href={path('/about')}>
-                                    {t('home.about_studio')}
-                                </ArrowLink>
-                            </div>
-                        </Reveal>
-                    </div>
-                </div>
-
-                {studio.stats.length > 0 && (
-                    <div className="border-line bg-line mt-24 grid gap-px border-y sm:grid-cols-2 lg:grid-cols-4">
-                        {studio.stats.map((stat, i) => (
-                            <Reveal
-                                key={i}
-                                delay={i * 0.07}
-                                className="bg-obsidian px-2 py-12"
-                            >
-                                <span className="numeric font-display text-chalk block text-[clamp(2.75rem,5vw,4.5rem)] leading-none tracking-[-0.02em]">
-                                    {stat.value}
+                                <span className="type-label text-gold mt-7 block">
+                                    {studio.founded_year
+                                        ? t('home.since', {
+                                              year: studio.founded_year,
+                                          })
+                                        : t('home.the_studio')}
                                 </span>
-                                <span className="type-label text-mist mt-5 block">
-                                    {stat.label}
-                                </span>
+                                {(settings.city || settings.country) && (
+                                    <p className="type-micro text-mist mt-3">
+                                        {[settings.city, settings.country]
+                                            .filter(Boolean)
+                                            .join(', ')}
+                                    </p>
+                                )}
                             </Reveal>
-                        ))}
+
+                            {/* The link moves up here rather than trailing the
+                                statement. It is what stops this column being
+                                the acre of empty page it used to be, and it
+                                puts the invitation at the reader's starting
+                                corner instead of their finishing one. */}
+                            <Reveal delay={0.12}>
+                                <div className="mt-10">
+                                    <ArrowLink href={path('/about')}>
+                                        {t('home.about_studio')}
+                                    </ArrowLink>
+                                </div>
+                            </Reveal>
+
+                            {/* What used to be an acre of empty page. A tall
+                                plate is the right thing to put in it: the
+                                column is narrow and deep, which is the one
+                                proportion the wall below never uses, and it
+                                gives the manifesto something built to sit
+                                beside while it makes its claim. */}
+                            {aside && (
+                                <Reveal delay={0.2}>
+                                    <Link
+                                        href={path(`/projects/${aside.slug}`)}
+                                        className="group mt-14 hidden lg:block"
+                                    >
+                                        <Plate
+                                            src={aside.cover_image}
+                                            alt={aside.title}
+                                            seed={aside.slug}
+                                            sizes="30vw"
+                                            parallax={0.14}
+                                            className="aspect-[3/4]"
+                                        />
+                                        <div className="mt-4 flex items-baseline justify-between gap-4">
+                                            <span className="type-micro text-ash group-hover:text-gold transition-colors duration-500">
+                                                {aside.title}
+                                            </span>
+                                            {aside.year && (
+                                                <span className="type-micro numeric text-azure/70 shrink-0">
+                                                    {aside.year}
+                                                </span>
+                                            )}
+                                        </div>
+                                    </Link>
+                                </Reveal>
+                            )}
+                        </div>
+
+                        <div className="lg:col-span-8">
+                            <Reveal>
+                                <p className="type-statement text-chalk text-balance">
+                                    {studio.manifesto ??
+                                        t('home.manifesto_fallback')}
+                                </p>
+                            </Reveal>
+                        </div>
                     </div>
-                )}
+
+                    {studio.stats.length > 0 && (
+                        <div className="border-line mt-24 grid border-t sm:grid-cols-2 lg:grid-cols-4">
+                            {studio.stats.map((stat, i) => (
+                                <Reveal
+                                    key={i}
+                                    delay={i * 0.07}
+                                    className="group border-line relative border-b py-12 pr-6 lg:border-r lg:px-6 lg:first:pl-0 lg:last:border-r-0"
+                                >
+                                    {/* Azure, not gold: an index is
+                                        navigation, not a claim. Gold is kept
+                                        for the number that actually says
+                                        something. */}
+                                    <span className="type-micro numeric text-azure/75 block">
+                                        {pad(i + 1)}
+                                    </span>
+
+                                    <span className="numeric font-display text-gold mt-5 block text-[clamp(3rem,5.5vw,5rem)] leading-none tracking-[-0.02em]">
+                                        {stat.value}
+                                    </span>
+
+                                    <span className="type-label text-mist mt-5 block">
+                                        {stat.label}
+                                    </span>
+
+                                    {/* Draws itself along the cell's base on
+                                        hover — the band stays quiet until a
+                                        pointer is actually in it. */}
+                                    <span
+                                        className="bg-gold absolute bottom-0 left-0 h-px w-0 transition-[width] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-full"
+                                        aria-hidden="true"
+                                    />
+                                </Reveal>
+                            ))}
+                        </div>
+                    )}
+                </div>
             </section>
 
             {/* ===============================================================
@@ -326,21 +418,37 @@ export default function Home({
                             <Reveal as="li" key={service.id} delay={i * 0.05}>
                                 <Link
                                     href={path('/services')}
-                                    className="group border-line hover:bg-onyx grid items-baseline gap-4 border-b py-8 transition-colors duration-500 md:grid-cols-12 md:gap-8 md:py-10"
+                                    className="group border-line relative grid items-baseline gap-4 overflow-hidden border-b py-8 md:grid-cols-12 md:gap-8 md:py-11"
                                 >
-                                    <span className="type-label numeric text-bronze md:col-span-1">
+                                    {/* The row fills from the left rather
+                                        than cross-fading, so the hover has a
+                                        direction and the list reads as being
+                                        stepped through. */}
+                                    <span
+                                        className="bg-onyx absolute inset-0 origin-left scale-x-0 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+                                        aria-hidden="true"
+                                    />
+                                    {/* A gold blade down the row's leading
+                                        edge — the cover blade off the painted
+                                        mark, used as a selection marker. */}
+                                    <span
+                                        className="bg-gold absolute top-0 bottom-0 left-0 w-px origin-center scale-y-0 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100"
+                                        aria-hidden="true"
+                                    />
+
+                                    <span className="type-label numeric text-gold relative md:col-span-1">
                                         {service.number ?? pad(i + 1)}
                                     </span>
 
-                                    <h3 className="type-subheading text-chalk md:col-span-4">
+                                    <h3 className="type-subheading text-chalk relative transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 md:col-span-4">
                                         {service.title}
                                     </h3>
 
-                                    <p className="type-body text-ash text-pretty md:col-span-6">
+                                    <p className="type-body text-ash relative text-pretty md:col-span-6">
                                         {service.summary}
                                     </p>
 
-                                    <span className="text-mist group-hover:text-chalk hidden justify-self-end transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5 md:col-span-1 md:block">
+                                    <span className="text-azure group-hover:text-gold relative hidden justify-self-end transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5 md:col-span-1 md:block">
                                         →
                                     </span>
                                 </Link>
@@ -365,9 +473,22 @@ export default function Home({
                                         </span>
                                     </Reveal>
                                     <Reveal delay={0.08}>
-                                        <blockquote className="mt-8">
+                                        <blockquote className="relative mt-8">
+                                            {/* Ornament, so gold is spending
+                                                nothing it needs elsewhere: a
+                                                display quote mark carries no
+                                                meaning the sentence under it
+                                                does not already carry. Set
+                                                oversized and behind the type
+                                                rather than beside it. */}
+                                            <span
+                                                className="font-display text-gold/25 pointer-events-none absolute -top-14 -left-4 -z-10 text-[10rem] leading-none select-none"
+                                                aria-hidden="true"
+                                            >
+                                                “
+                                            </span>
                                             <p className="type-statement text-chalk text-balance">
-                                                “{testimonials[0].quote}”
+                                                {testimonials[0].quote}
                                             </p>
                                             <footer className="type-micro text-mist mt-8">
                                                 <span className="text-chalk">
@@ -415,7 +536,7 @@ export default function Home({
                                                             </p>
                                                         )}
                                                     </div>
-                                                    <span className="type-label numeric text-mist shrink-0">
+                                                    <span className="type-label numeric text-azure/80 shrink-0">
                                                         {award.year}
                                                     </span>
                                                 </div>
@@ -462,7 +583,7 @@ export default function Home({
 
                                     <div className="mt-5 flex items-center gap-3">
                                         {post.category && (
-                                            <span className="type-label text-bronze">
+                                            <span className="type-label text-gold">
                                                 {post.category}
                                             </span>
                                         )}

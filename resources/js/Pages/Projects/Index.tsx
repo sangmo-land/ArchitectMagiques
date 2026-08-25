@@ -50,38 +50,48 @@ export default function ProjectsIndex({
         <>
             <Head title={t('nav.projects')} />
 
-            <section className="mx-auto max-w-[1680px] px-6 pt-40 pb-16 md:px-10 md:pt-48 md:pb-20 lg:px-14">
-                <span className="type-label numeric text-mist flex items-center gap-4">
-                    <span
-                        className="bg-line-strong h-px w-8"
-                        aria-hidden="true"
-                    />
-                    {t('projects.index.count', { count: projects.length })}
-                </span>
-
-                <h1 className="type-title text-chalk mt-8">
-                    <RevealLines lines={[t('projects.index.title_lead')]} />
-                    <span className="-mb-[0.16em] block overflow-hidden pb-[0.16em]">
-                        <motion.span
-                            className="text-bronze block italic"
-                            initial={{ y: '110%' }}
-                            animate={{ y: 0 }}
-                            transition={{
-                                duration: 1.1,
-                                delay: 0.09,
-                                ease: [0.16, 1, 0.3, 1],
-                            }}
-                        >
-                            {t('projects.index.title_accent')}
-                        </motion.span>
+            <section className="blueprint relative overflow-hidden">
+                {/* The page opens on a made surface rather than on flat
+                    colour: a setting-out grid fading out before it
+                    reaches the type, and one wide wash carrying both
+                    brand colours at once. */}
+                <div
+                    className="glow-brand pointer-events-none absolute inset-x-0 -top-32 h-[560px] opacity-60 blur-[90px]"
+                    aria-hidden="true"
+                />
+                <div className="relative mx-auto max-w-[1680px] px-6 pt-40 pb-16 md:px-10 md:pt-48 md:pb-20 lg:px-14">
+                    <span className="type-label numeric text-gold flex items-center gap-4">
+                        <span
+                            className="rule-gold h-px w-10"
+                            aria-hidden="true"
+                        />
+                        {t('projects.index.count', { count: projects.length })}
                     </span>
-                </h1>
 
-                <Reveal delay={0.2}>
-                    <p className="measure type-lead text-ash mt-10 text-pretty">
-                        {t('projects.index.intro')}
-                    </p>
-                </Reveal>
+                    <h1 className="type-title text-chalk mt-8">
+                        <RevealLines lines={[t('projects.index.title_lead')]} />
+                        <span className="-mb-[0.16em] block overflow-hidden pb-[0.16em]">
+                            <motion.span
+                                className="text-gold block italic"
+                                initial={{ y: '110%' }}
+                                animate={{ y: 0 }}
+                                transition={{
+                                    duration: 1.1,
+                                    delay: 0.09,
+                                    ease: [0.16, 1, 0.3, 1],
+                                }}
+                            >
+                                {t('projects.index.title_accent')}
+                            </motion.span>
+                        </span>
+                    </h1>
+
+                    <Reveal delay={0.2}>
+                        <p className="measure type-lead text-ash mt-10 text-pretty">
+                            {t('projects.index.intro')}
+                        </p>
+                    </Reveal>
+                </div>
             </section>
 
             {/* Filters */}
@@ -130,7 +140,7 @@ export default function ProjectsIndex({
                         </p>
                         <Link
                             href={path('/projects')}
-                            className="type-label text-bronze mt-8 inline-block"
+                            className="type-label text-gold mt-8 inline-block"
                         >
                             {t('projects.index.clear_filter')}
                         </Link>
@@ -185,7 +195,7 @@ function FilterChip({
             className={cn(
                 'type-label shrink-0 border px-5 py-3 whitespace-nowrap transition-all duration-300',
                 active
-                    ? 'border-bronze bg-bronze text-obsidian'
+                    ? 'border-gold bg-gold text-obsidian'
                     : 'border-line text-mist hover:border-line-strong hover:text-chalk',
             )}
         >

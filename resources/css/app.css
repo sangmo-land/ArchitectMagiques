@@ -8,66 +8,111 @@
 /* ==========================================================================
    Rock Entreprise and Partners — design system
 
+   A building contractor in Yaoundé: studies, structure, public works, civil
+   engineering. The site has to read as *built* — heavy, material, precise —
+   not as a gallery that happens to show buildings.
+
    The page is dark because the logo is. The painted mark is a brushed-metal
    tower over a gold swoosh, drawn on black: on a near-white page its silver
    has nothing to reflect and its gold falls under 3:1, so both have to be
-   substituted for something else and the identity stops being traceable to
-   the artwork. On an obsidian ground the mark can simply be *placed*, metal
-   and all, and the two accents it is made of become the two the site uses.
+   substituted and the identity stops being traceable to the artwork. On a
+   dark ground the mark can simply be *placed*, metal and all.
 
-   Bronze is the accent that carries meaning — labels, categories, links,
-   states, the italic half of a headline. Platinum is the second metal and
-   stays ornament. Photography is the only other source of colour, and it
-   gains on dark: a lit facade against #0d0d10 carries far more than the same
-   photograph on paper.
+   Two colours, and they are opposites on purpose.
+
+   GOLD (#e0a63c) is the brand, lifted straight off the painted mark. It
+   carries meaning and nothing else: labels, categories, links, states, the
+   italic half of a headline, the one filled button on a screen.
+
+   AZURE is gold's complement — the ground the gold is pushed against. It is
+   not a decorative second colour bolted on; it is the whole field. Every
+   surface on this site is a step of midnight blue, so warmth belongs to the
+   brand alone and everything structural stays cold. The practical dividend is
+   the photography: skies, glass, concrete and water are all cool, and against
+   a neutral grey page they read as a clash. Against blue they read as the
+   same material.
+
+   Where the two meet — `rule-brand`, `aura`, the plate rim on hover — they
+   are blended rather than butted, which is what stops a two-colour scheme
+   looking like a flag.
 
    Type pairs an editorial serif (Newsreader) with a precise grotesque
    (Archivo) for everything functional.
    ========================================================================== */
 
 @theme {
-    --font-sans: 'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-sans:
+        'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+        sans-serif;
     --font-display: 'Newsreader', ui-serif, Charter, Georgia, serif;
 
     /* --- Surfaces --------------------------------------------------------
-       Four steps, all carrying a trace of blue so they read as night rather
-       than as switched-off grey. Never pure #000: black kills the shadow
-       under a photograph and there is then nothing separating the image from
-       the page. */
-    --color-obsidian: #0d0d10; /* page */
-    --color-onyx: #15161b; /* alternating sections, image wells */
-    --color-steel: #1e2027; /* inset / pressed / form wells */
-    --color-void: #08080a; /* the footer, and the base of every scrim */
+       The field is blue, and that is the whole colour decision. Gold sits at
+       roughly 42° on the wheel, so its complement is ~222° — and the page had
+       been neutral grey, which meant the brand colour had nothing to push
+       against. Four steps of midnight blue give it one: gold reads as warm
+       *because* the ground is cold, and the photography — skies, glass, water,
+       all of it cool — stops fighting the page and starts belonging to it.
+
+       Never pure black. Black kills the shadow under a photograph and there is
+       then nothing separating the image from the page. */
+    --color-obsidian: #0a0e17; /* page */
+    --color-onyx: #111725; /* alternating sections, image wells */
+    --color-steel: #18202f; /* inset / pressed / form wells */
+    --color-void: #05070e; /* the footer, and the base of every scrim */
 
     /* --- Rules -----------------------------------------------------------
        A hairline on dark has to be *lighter* than its surface to read at all,
        which is the opposite of the light-page instinct. */
-    --color-line: #24262d;
-    --color-line-strong: #383b45;
+    --color-line: #1e2738;
+    --color-line-strong: #33405a;
 
     /* --- Text ------------------------------------------------------------
-       Four tiers, every one of them checked against --color-obsidian:
-       chalk 17.1:1, platinum 12.4:1, ash 6.8:1, mist 4.9:1. Mist is the floor
-       and it is metadata only. */
-    --color-chalk: #f5f4f1; /* primary */
-    --color-platinum: #cdd0d6; /* strong secondary — the logo's own metal */
-    --color-ash: #9ba0a8; /* body / secondary */
-    --color-mist: #7d8188; /* metadata, tertiary */
+       Chalk is warm and everything under it is cool. That is deliberate: the
+       serif carries a trace of the gold's warmth so the two are on the same
+       side, and the functional tiers stay with the blue ground.
 
-    /* --- Accents ---------------------------------------------------------
-       Bronze is the logo's gold, unmodified: #b37d27. The single most useful
-       consequence of moving the page to dark is that it now *passes as text*
-       — 5.4:1 on obsidian, where the same colour managed 2.9:1 on the old
-       near-white page and had to be kept away from anything anyone read. So
-       bronze is no longer split between an ornament cut and a text cut: one
-       colour, doing one job, everywhere.
+       Checked against --color-obsidian: chalk 16.8:1, platinum 12.3:1,
+       ash 7.4:1, mist 5.2:1. Mist is the floor and it is metadata only. */
+    --color-chalk: #f4f2ee; /* primary */
+    --color-platinum: #c9d1dc; /* strong secondary — the logo's own metal */
+    --color-ash: #97a1b0; /* body / secondary */
+    --color-mist: #7b879a; /* metadata, tertiary */
 
-       -soft is the lifted cut for hovers and for type over photography, where
-       the ground goes darker than the page. -deep is for the rare bronze
-       *fill* that has to carry chalk text on top of it. */
-    --color-bronze: #b37d27;
-    --color-bronze-soft: #d9a94f;
-    --color-bronze-deep: #7a5416;
+    /* --- Gold: the brand -------------------------------------------------
+       Taken off the painted mark rather than guessed. The swoosh and the
+       cover blade are a bright, saturated gold — the old #b37d27 was a
+       muted brown-bronze a full step darker and duller than the artwork,
+       which is why the logo never looked like it belonged to the page it
+       was sitting on.
+
+       8.6:1 on obsidian, so it passes as text anywhere, and it is dark
+       enough that obsidian type on a gold fill passes too. One colour doing
+       one job: gold is the accent that *carries meaning* — labels,
+       categories, links, states, the italic half of a headline.
+
+       -soft is the highlight cut, for hovers and for type over photography
+       where the ground goes darker than the page. -deep is the pressed edge
+       and the fill that has to sit under chalk. */
+    --color-gold: #e0a63c;
+    --color-gold-soft: #f2ce7e;
+    --color-gold-deep: #a8761e;
+
+    /* --- Azure: the complement -------------------------------------------
+       The blue pulled up out of the ground and made usable. It is the same
+       hue family as the surfaces, three steps brighter, and it does the work
+       gold must not: anything technical and neutral — indices, specification
+       lists, survey data, the site clock — where a gold accent would claim
+       importance the content does not have.
+
+       That split is what keeps gold worth something. If every accent on the
+       page is gold, none of them reads as an accent.
+
+       azure-soft is text-safe (7.7:1); azure carries graphics and rules
+       (3.7:1, large shapes only); azure-deep is a fill and a glow. */
+    --color-azure: #5b8fc7;
+    --color-azure-soft: #9dbfe3;
+    --color-azure-deep: #1b3a5c;
 
     /* --- Motion ----------------------------------------------------------
        Entrances and hovers want different curves. An entrance plays once,
@@ -113,15 +158,15 @@
     }
 
     ::selection {
-        background-color: var(--color-bronze);
+        background-color: var(--color-gold);
         color: var(--color-void);
     }
 
-    /* Bronze rather than chalk: the focus ring is the one piece of chrome
+    /* Gold rather than chalk: the focus ring is the one piece of chrome
        that has to be found instantly, and a warm ring is unmistakable against
        a page whose every other line is neutral. */
     :focus-visible {
-        outline: 2px solid var(--color-bronze-soft);
+        outline: 2px solid var(--color-gold-soft);
         outline-offset: 3px;
     }
 
@@ -254,17 +299,206 @@
    ========================================================================== */
 
 /* The rule either side of "AND PARTNERS" in the lockup: a hairline that is
-   bronze in the middle and nothing at its ends, so it terminates without a
+   gold in the middle and nothing at its ends, so it terminates without a
    cut edge. Used to open sections and to underline the active nav item. */
-@utility rule-bronze {
+@utility rule-gold {
     background-image: linear-gradient(
         to right,
         transparent 0%,
-        var(--color-bronze) 22%,
-        var(--color-bronze-soft) 50%,
-        var(--color-bronze) 78%,
+        var(--color-gold) 22%,
+        var(--color-gold-soft) 50%,
+        var(--color-gold) 78%,
         transparent 100%
     );
+}
+
+/* The two-colour rule. Where `rule-gold` is the lockup's own hairline, this
+   one runs the full complement — azure at the left, gold at the right, mixed
+   through the middle rather than butted at a seam.
+
+   It is the palette's thesis stated in one line: the same two colours the
+   page is made of, shown blending. Used to open a major section and to
+   underline the thing a page is actually about. */
+@utility rule-brand {
+    background-image: linear-gradient(
+        to right,
+        transparent 0%,
+        color-mix(in oklab, var(--color-azure) 70%, transparent) 14%,
+        var(--color-azure) 30%,
+        color-mix(in oklab, var(--color-azure) 50%, var(--color-gold)) 50%,
+        var(--color-gold) 70%,
+        color-mix(in oklab, var(--color-gold-soft) 80%, transparent) 86%,
+        transparent 100%
+    );
+}
+
+/* ==========================================================================
+   Ground textures
+
+   A flat fill is what made the old page read as a template: every section
+   was the same untouched rectangle of near-black, so nothing had a surface.
+   These give the page something to be made of. Both are nearly invisible on
+   their own — that is the point; they are felt rather than seen.
+   ========================================================================== */
+
+/* Drafting paper. A fine azure grid, masked so it is strongest where a
+   section opens and gone by the time it reaches the content — a setting-out
+   grid on a drawing, not a background pattern.
+
+   The mask is the whole difference between this and graph paper: an unmasked
+   grid competes with the type at every line, a masked one reads as the page
+   having been drawn on before it was written on.
+
+   z-index -1 with `isolation: isolate` on the parent: a positioned ::before
+   at z-index 0 would paint *above* non-positioned block children, which is
+   every piece of content in the section. */
+@utility blueprint {
+    position: relative;
+    isolation: isolate;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image:
+            linear-gradient(
+                to right,
+                color-mix(in oklab, var(--color-azure) 22%, transparent) 1px,
+                transparent 1px
+            ),
+            linear-gradient(
+                to bottom,
+                color-mix(in oklab, var(--color-azure) 22%, transparent) 1px,
+                transparent 1px
+            );
+        background-size: 88px 88px;
+        -webkit-mask-image: radial-gradient(
+            ellipse 72% 68% at 50% 0%,
+            black 0%,
+            transparent 78%
+        );
+        mask-image: radial-gradient(
+            ellipse 72% 68% at 50% 0%,
+            black 0%,
+            transparent 78%
+        );
+    }
+}
+
+/* The same grid at a coarser pitch and anchored to the left edge, for panels
+   and asides that want to look like a detail sheet rather than a page. */
+@utility blueprint-panel {
+    position: relative;
+    isolation: isolate;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image:
+            linear-gradient(
+                to right,
+                color-mix(in oklab, var(--color-azure) 26%, transparent) 1px,
+                transparent 1px
+            ),
+            linear-gradient(
+                to bottom,
+                color-mix(in oklab, var(--color-azure) 26%, transparent) 1px,
+                transparent 1px
+            );
+        background-size: 40px 40px;
+        -webkit-mask-image: linear-gradient(115deg, black 0%, transparent 62%);
+        mask-image: linear-gradient(115deg, black 0%, transparent 62%);
+    }
+}
+
+/* ==========================================================================
+   Glows
+
+   Applied to an absolutely-positioned, pointer-events-none div rather than
+   baked into a parent, because the useful sizes are all much larger than the
+   element they belong to and have to be allowed to overhang it.
+
+   These are what stop a dark page reading as switched off. A section with a
+   single wide glow behind its heading has a light source; one without is a
+   rectangle of paint.
+   ========================================================================== */
+@utility glow-gold {
+    background-image: radial-gradient(
+        ellipse at center,
+        color-mix(in oklab, var(--color-gold) 20%, transparent) 0%,
+        color-mix(in oklab, var(--color-gold) 6%, transparent) 38%,
+        transparent 70%
+    );
+}
+
+@utility glow-azure {
+    background-image: radial-gradient(
+        ellipse at center,
+        color-mix(in oklab, var(--color-azure) 26%, transparent) 0%,
+        color-mix(in oklab, var(--color-azure) 8%, transparent) 40%,
+        transparent 72%
+    );
+}
+
+/* Both light sources at once, warm on one side and cold on the other. The
+   page's own colour scheme used as illumination. */
+@utility glow-brand {
+    background-image:
+        radial-gradient(
+            ellipse 60% 100% at 15% 50%,
+            color-mix(in oklab, var(--color-azure) 24%, transparent) 0%,
+            transparent 68%
+        ),
+        radial-gradient(
+            ellipse 55% 100% at 88% 45%,
+            color-mix(in oklab, var(--color-gold) 17%, transparent) 0%,
+            transparent 66%
+        );
+}
+
+/* ==========================================================================
+   The photographic grade
+
+   The single largest thing separating this page from a template. The library
+   is stock: a dozen different cameras, white balances and times of day, and
+   dropped straight onto the page they read as a mood board rather than as one
+   studio's work. Every image therefore goes through the same two steps.
+
+   `photo-grade` on the <img> pulls saturation back, deepens contrast and
+   drops exposure slightly — the tonal envelope a printed monograph has.
+   `photo-tint` is an overlay that puts azure in the shadows and lets the
+   highlights stay warm, on soft-light so it grades the picture instead of
+   washing it. Together they make a blue-sky villa and a grey concrete wall
+   look photographed by the same person.
+   ========================================================================== */
+@utility photo-grade {
+    filter: saturate(0.82) contrast(1.09) brightness(0.9);
+}
+
+/* Hover releases the grade — the picture comes up to full colour under the
+   pointer while its neighbours stay held back. That is what makes a hovered
+   plate feel lit rather than merely scaled. Declared as its own utility so
+   the property list matches `photo-grade` exactly; a partial filter
+   declaration would reset the rest of the chain to none and the image would
+   jump. */
+@utility photo-grade-lift {
+    filter: saturate(1) contrast(1.02) brightness(1);
+}
+
+@utility photo-tint {
+    background-image: linear-gradient(
+        168deg,
+        color-mix(in oklab, var(--color-azure-deep) 65%, transparent) 0%,
+        transparent 42%,
+        transparent 58%,
+        color-mix(in oklab, var(--color-void) 70%, transparent) 100%
+    );
+    mix-blend-mode: soft-light;
 }
 
 /* The brushed-metal wordmark, as type. The logo's own "ROCK ENTREPRISE" is a
@@ -366,7 +600,8 @@
    Naming the whole property set once means no call site can forget half
    of it again. */
 @utility plate-motion {
-    transition-property: box-shadow, transform, translate, scale, rotate, filter;
+    transition-property:
+        box-shadow, transform, translate, scale, rotate, filter;
     transition-timing-function: var(--ease-in-out-cubic);
     /* A large photograph repainted every frame is what makes a slow scale
        visibly step; its own compositor layer is what stops it. */
@@ -374,13 +609,13 @@
     backface-visibility: hidden;
 }
 
-/* Hovered: the rim warms to bronze and strengthens. On dark that reads as the
+/* Hovered: the rim warms to gold and strengthens. On dark that reads as the
    plate turning to catch the light, which is the same thing the lengthening
    shadow said on paper — and unlike a shadow it is actually visible here. */
 @utility plate-depth-lift {
     box-shadow:
         inset 0 1px 0 color-mix(in oklab, white 22%, transparent),
-        0 0 0 1px color-mix(in oklab, var(--color-bronze) 45%, transparent),
+        0 0 0 1px color-mix(in oklab, var(--color-gold) 45%, transparent),
         0 32px 60px -28px var(--color-void),
         0 64px 120px -52px var(--color-void);
 }
@@ -487,7 +722,7 @@
 
    The state change is the point. Resting, a field sits *in* the surface;
    focused, it comes up out of it — the fill lifts toward the page colour, the
-   inset releases, the frame goes bronze. That reversal is what makes the field
+   inset releases, the frame goes gold. That reversal is what makes the field
    you are in obvious without an outline ring, which the rest of the site does
    not use anywhere.
 
@@ -501,7 +736,8 @@
     border: 1px solid var(--color-line);
     border-radius: 0;
     color: var(--color-chalk);
-    box-shadow: inset 0 1px 3px color-mix(in oklab, var(--color-void) 60%, transparent);
+    box-shadow: inset 0 1px 3px
+        color-mix(in oklab, var(--color-void) 60%, transparent);
     transition:
         border-color 340ms var(--ease-in-out-cubic),
         background-color 340ms var(--ease-in-out-cubic),
@@ -515,16 +751,16 @@
         border-color: var(--color-line-strong);
     }
 
-    /* No ring: the lift *is* the focus indicator. The bronze frame carries a
+    /* No ring: the lift *is* the focus indicator. The gold frame carries a
        4.4:1 change against the resting border on its own, so it does not rely
        on the fill change alone. */
     &:focus {
         outline: none;
-        border-color: var(--color-bronze);
+        border-color: var(--color-gold);
         background-color: var(--color-onyx);
         box-shadow:
             inset 0 1px 3px transparent,
-            0 0 0 1px color-mix(in oklab, var(--color-bronze) 35%, transparent);
+            0 0 0 1px color-mix(in oklab, var(--color-gold) 35%, transparent);
     }
 
     &:disabled {
@@ -537,9 +773,9 @@
    the component pairs it with a blade down the left edge and a marked message
    — colour is never the only thing saying so.
 
-   Not bronze: bronze is the focus colour three lines up, and a field that is
+   Not gold: gold is the focus colour three lines up, and a field that is
    both focused and invalid would then say the same thing twice in the same
-   place. Rust is bronze pushed to red — adjacent enough to belong to the
+   place. Rust is gold pushed to red — adjacent enough to belong to the
    palette, separable enough to mean something else. */
 @utility field-well-invalid {
     border-color: #c2603a;

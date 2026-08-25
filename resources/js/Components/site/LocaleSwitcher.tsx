@@ -67,7 +67,7 @@ export default function LocaleSwitcher({
                                 className={cn(
                                     'text-chalk py-1 transition-colors duration-500',
                                     inverted &&
-                                        '[text-shadow:0_1px_10px_rgba(8,8,10,0.8)]',
+                                        '[text-shadow:0_1px_10px_rgba(5,7,14,0.85)]',
                                 )}
                             >
                                 {option.short}
@@ -91,7 +91,7 @@ export default function LocaleSwitcher({
                                 className={cn(
                                     'py-1 underline-offset-4 transition-colors duration-500 hover:underline',
                                     inverted
-                                        ? 'text-chalk/70 hover:text-chalk [text-shadow:0_1px_10px_rgba(8,8,10,0.8)]'
+                                        ? 'text-chalk/70 hover:text-chalk [text-shadow:0_1px_10px_rgba(5,7,14,0.85)]'
                                         : 'text-mist hover:text-chalk',
                                 )}
                             >

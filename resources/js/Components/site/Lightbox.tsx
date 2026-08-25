@@ -497,7 +497,7 @@ export default function Lightbox({
                                             ? 'paused'
                                             : 'running',
                                     }}
-                                    className="animate-autoplay bg-bronze-soft block h-full origin-left"
+                                    className="animate-autoplay bg-gold-soft block h-full origin-left"
                                 />
                             </span>
                         )}
@@ -557,7 +557,7 @@ export default function Lightbox({
                                             className={cn(
                                                 'absolute inset-x-0 bottom-0 h-0.5 transition-colors duration-300',
                                                 i === index
-                                                    ? 'bg-bronze-soft'
+                                                    ? 'bg-gold-soft'
                                                     : 'bg-transparent',
                                             )}
                                             aria-hidden="true"

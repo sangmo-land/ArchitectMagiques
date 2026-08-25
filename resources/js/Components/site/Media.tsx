@@ -69,7 +69,7 @@ export default function Media({
  * It used to be a pale drafting sheet — a light sky, grey massing and a warm
  * window — which was right on a near-white page and is a hole burned in a dark
  * one. Inverted, the same drawing becomes a much better fit for the brand than
- * it was: silhouettes against a dusk sky with the windows lit in bronze is a
+ * it was: silhouettes against a dusk sky with the windows lit in gold is a
  * building under load, which is what the studio does, and the lit windows are
  * the same gold as the swoosh in the mark.
  *
@@ -86,7 +86,7 @@ function PlaceholderArtwork({ seed }: { seed: string }) {
        are spread widely rather than clustered: adjacent blocks that differ by
        two or three points merge into one silhouette, which is a smear where a
        skyline was intended. */
-    const tints = ['#343842', '#1e212a', '#2b2f39', '#181b23'];
+    const tints = ['#3a4d6b', '#202c48', '#2c3c5c', '#18223a'];
 
     const masses = [
         {
@@ -137,10 +137,11 @@ function PlaceholderArtwork({ seed }: { seed: string }) {
                     m.left +
                     m.width * inset +
                     ((a * 90 + j * 31) % (m.width * (1 - 2 * inset) - w)),
-                bottom: 12 + ((c * 50 + j * 19) % Math.max(m.height - h - 6, 8)),
+                bottom:
+                    12 + ((c * 50 + j * 19) % Math.max(m.height - h - 6, 8)),
                 width: w,
                 height: h,
-                opacity: 0.34 + ((j * 7) % 5) * 0.13,
+                opacity: 0.5 + ((j * 7) % 5) * 0.12,
             };
         }),
     );
@@ -150,14 +151,14 @@ function PlaceholderArtwork({ seed }: { seed: string }) {
             className="relative h-full w-full overflow-hidden"
             style={{
                 background:
-                    'linear-gradient(175deg, #1c1f28 0%, #14161c 58%, #0d0d10 100%)',
+                    'linear-gradient(175deg, #1d2a40 0%, #141c2b 58%, #0a0e17 100%)',
             }}
         >
             <div
                 className="absolute inset-0"
                 style={{
                     backgroundImage:
-                        'linear-gradient(to right, rgba(245,244,241,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(245,244,241,0.045) 1px, transparent 1px)',
+                        'linear-gradient(to right, rgba(91,143,199,0.09) 1px, transparent 1px), linear-gradient(to bottom, rgba(91,143,199,0.09) 1px, transparent 1px)',
                     backgroundSize: '44px 44px',
                 }}
             />
@@ -178,7 +179,7 @@ function PlaceholderArtwork({ seed }: { seed: string }) {
             {windows.map((w, i) => (
                 <div
                     key={i}
-                    className="bg-bronze absolute"
+                    className="bg-gold absolute"
                     style={{
                         left: `${w.left}%`,
                         bottom: `${w.bottom}%`,

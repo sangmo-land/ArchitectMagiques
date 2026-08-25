@@ -159,7 +159,7 @@ function ScrollWall({ projects }: FeaturedWorkProps) {
 
                     <div className="bg-line h-px flex-1">
                         <motion.div
-                            className="bg-bronze h-px origin-left"
+                            className="bg-gold h-px origin-left"
                             style={{ scaleX: progress }}
                         />
                     </div>
@@ -306,7 +306,7 @@ function DragTrack({ projects }: FeaturedWorkProps) {
 
                 <div className="bg-line h-px flex-1">
                     <div
-                        className="bg-bronze h-px origin-left transition-transform duration-200 ease-out"
+                        className="bg-gold h-px origin-left transition-transform duration-200 ease-out"
                         style={{
                             transform: `scaleX(${Math.max(progress, 0.02)})`,
                         }}
@@ -318,7 +318,7 @@ function DragTrack({ projects }: FeaturedWorkProps) {
                         type="button"
                         onClick={() => step(-1)}
                         aria-label={t('common.previous_projects')}
-                        className="border-line text-chalk hover:border-bronze hover:bg-bronze hover:text-obsidian flex h-11 w-11 items-center justify-center border transition-colors duration-300"
+                        className="border-line text-chalk hover:border-gold hover:bg-gold hover:text-obsidian flex h-11 w-11 items-center justify-center border transition-colors duration-300"
                     >
                         ←
                     </button>
@@ -326,7 +326,7 @@ function DragTrack({ projects }: FeaturedWorkProps) {
                         type="button"
                         onClick={() => step(1)}
                         aria-label={t('common.more_projects')}
-                        className="border-line text-chalk hover:border-bronze hover:bg-bronze hover:text-obsidian flex h-11 w-11 items-center justify-center border transition-colors duration-300"
+                        className="border-line text-chalk hover:border-gold hover:bg-gold hover:text-obsidian flex h-11 w-11 items-center justify-center border transition-colors duration-300"
                     >
                         →
                     </button>
@@ -381,7 +381,7 @@ function WorkPlate({
                     className={r.ratio}
                 />
 
-                <div className="border-line group-hover:border-bronze mt-6 border-t pt-5 transition-colors duration-500">
+                <div className="border-line group-hover:border-gold mt-6 border-t pt-5 transition-colors duration-500">
                     <div className="flex items-baseline gap-3">
                         <span className="type-label numeric text-mist">
                             {pad(index + 1)}

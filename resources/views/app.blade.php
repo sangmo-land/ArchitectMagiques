@@ -34,7 +34,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#0d0d10">
+        <meta name="theme-color" content="#0a0e17">
 
         {{-- og:title and twitter:title deliberately stay the bare page title:
              og:site_name already carries the studio, and unfurlers show both. --}}

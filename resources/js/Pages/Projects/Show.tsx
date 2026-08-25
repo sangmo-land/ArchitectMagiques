@@ -240,7 +240,7 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
 
                         {project.brief && (
                             <Reveal delay={0.1}>
-                                <h2 className="type-label text-bronze mt-16">
+                                <h2 className="type-label text-gold mt-16">
                                     {t('projects.show.brief')}
                                 </h2>
                                 <Prose html={project.brief} className="mt-5" />
@@ -249,7 +249,7 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
 
                         {project.approach && (
                             <Reveal delay={0.1}>
-                                <h2 className="type-label text-bronze mt-16">
+                                <h2 className="type-label text-gold mt-16">
                                     {t('projects.show.approach')}
                                 </h2>
                                 <Prose
@@ -290,7 +290,7 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
                                                 total: project.images.length,
                                             },
                                         )}
-                                        className="focus-visible:outline-bronze block w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4"
+                                        className="focus-visible:outline-gold block w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4"
                                     >
                                         <Plate
                                             src={image.path}
@@ -334,9 +334,9 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
                             <blockquote>
                                 <p className="type-statement text-chalk text-balance">
                                     {/* Ornament, not meaning — so gold. */}
-                                    <span className="text-bronze">“</span>
+                                    <span className="text-gold">“</span>
                                     {project.testimonials[0].quote}
-                                    <span className="text-bronze">”</span>
+                                    <span className="text-gold">”</span>
                                 </p>
                                 <footer className="type-micro text-mist mt-8">
                                     <span className="text-chalk">
@@ -364,7 +364,7 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
                 <div className="mt-12 text-center">
                     <Link
                         href={path('/projects')}
-                        className="type-label text-mist hover:text-bronze transition-colors"
+                        className="type-label text-mist hover:text-gold transition-colors"
                     >
                         {t('projects.show.all_projects')}
                     </Link>
@@ -423,7 +423,7 @@ function ProjectNavLink({
                         ? t('projects.show.next_project')
                         : t('projects.show.previous_project')}
                 </span>
-                <span className="type-subheading text-chalk group-hover:text-bronze mt-3 block truncate transition-colors duration-300">
+                <span className="type-subheading text-chalk group-hover:text-gold mt-3 block truncate transition-colors duration-300">
                     {project.title}
                 </span>
             </div>
@@ -439,11 +439,11 @@ function Prose({ html, className }: { html: string; className?: string }) {
         <div
             className={cn(
                 'measure type-body text-ash space-y-5 text-pretty',
-                '[&_a]:text-bronze [&_a]:underline [&_a]:underline-offset-4',
+                '[&_a]:text-gold [&_a]:underline [&_a]:underline-offset-4',
                 '[&_h2]:font-display [&_h2]:text-chalk [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:tracking-tight',
                 '[&_h3]:font-display [&_h3]:text-chalk [&_h3]:mt-8 [&_h3]:text-xl',
                 '[&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5',
-                '[&_blockquote]:border-bronze [&_blockquote]:text-chalk [&_blockquote]:border-l-2 [&_blockquote]:pl-5 [&_blockquote]:italic',
+                '[&_blockquote]:border-gold [&_blockquote]:text-chalk [&_blockquote]:border-l-2 [&_blockquote]:pl-5 [&_blockquote]:italic',
                 '[&_strong]:text-chalk [&_strong]:font-medium',
                 className,
             )}

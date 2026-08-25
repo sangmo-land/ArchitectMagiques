@@ -120,12 +120,12 @@ export default function Header({ overImage = false }: HeaderProps) {
                 )}
 
                 {/* The glass pane's own edge, in the brand's colour rather than
-                    a neutral hairline. It is the one piece of bronze that is
+                    a neutral hairline. It is the one piece of gold that is
                     always on screen once you start reading, and it is what ties
                     the bar to the lockup sitting on it. */}
                 <span
                     className={cn(
-                        'rule-bronze pointer-events-none absolute inset-x-0 bottom-[-1px] h-px transition-opacity duration-500',
+                        'rule-gold pointer-events-none absolute inset-x-0 bottom-[-1px] h-px transition-opacity duration-500',
                         condensed ? 'opacity-55' : 'opacity-0',
                     )}
                     aria-hidden="true"
@@ -133,7 +133,7 @@ export default function Header({ overImage = false }: HeaderProps) {
 
                 {/* Three zones: identity, navigation, action. A centred nav reads
                     more considered than pushing everything to the edges. */}
-                <div className="mx-auto grid max-w-[1680px] grid-cols-[1fr_auto] items-center gap-8 px-6 md:px-10 lg:grid-cols-[1fr_auto_1fr] lg:px-14">
+                <div className="mx-auto grid max-w-[1680px] grid-cols-[1fr_auto] items-center gap-2 px-6 sm:gap-6 md:gap-8 md:px-10 lg:grid-cols-[1fr_auto_1fr] lg:px-14">
                     <Link
                         href={path('/')}
                         aria-label={t('header.home_aria', {
@@ -145,7 +145,7 @@ export default function Header({ overImage = false }: HeaderProps) {
                     </Link>
 
                     <nav
-                        className="hidden items-center gap-9 lg:flex"
+                        className="hidden items-center gap-6 lg:flex xl:gap-9"
                         aria-label={t('header.primary_nav')}
                     >
                         {NAV.map((item) => (
@@ -174,16 +174,16 @@ export default function Header({ overImage = false }: HeaderProps) {
                                           ? 'text-chalk/80 hover:text-chalk'
                                           : 'text-ash hover:text-chalk',
                                     onPhoto &&
-                                        '[text-shadow:0_1px_10px_rgba(8,8,10,0.8)]',
+                                        '[text-shadow:0_1px_10px_rgba(5,7,14,0.85)]',
                                 )}
                             >
                                 <SlideLabel label={t(item.key)} />
-                                {/* The page you are on is marked in bronze, not
+                                {/* The page you are on is marked in gold, not
                                     in chalk. It is the only accent in the nav,
                                     so it never has to compete to be found. */}
                                 <span
                                     className={cn(
-                                        'rule-bronze absolute -bottom-1.5 left-0 h-px transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
+                                        'rule-gold absolute -bottom-1.5 left-0 h-px transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
                                         isActive(item.href)
                                             ? 'w-full'
                                             : 'w-0 group-hover:w-full',
@@ -193,18 +193,20 @@ export default function Header({ overImage = false }: HeaderProps) {
                         ))}
                     </nav>
 
-                    <div className="hidden items-center gap-7 justify-self-end lg:flex">
+                    <div className="hidden items-center gap-5 justify-self-end lg:flex xl:gap-7">
                         {/* A live local clock: this is a practice in a place, not a
                             page on the internet. */}
                         <span
                             className={cn(
-                                'type-label numeric text-mist flex items-center gap-2 tabular-nums transition-colors duration-500',
+                                // Hidden through the band where the bar has
+                                // no room: see the note on the nav gap above.
+                                'type-label numeric text-mist hidden items-center gap-2 tabular-nums transition-colors duration-500 xl:flex',
                                 onPhoto &&
-                                    'text-platinum [text-shadow:0_1px_10px_rgba(8,8,10,0.8)]',
+                                    'text-platinum [text-shadow:0_1px_10px_rgba(5,7,14,0.85)]',
                             )}
                         >
                             <span
-                                className="bg-bronze h-1 w-1 rounded-full"
+                                className="bg-gold h-1 w-1 rounded-full"
                                 aria-hidden="true"
                             />
                             {settings.city ?? t('header.studio_fallback')}
@@ -223,9 +225,21 @@ export default function Header({ overImage = false }: HeaderProps) {
                             not Inertia, and it is not locale-prefixed: a plain
                             <a> and a bare href are correct here, where
                             elsewhere they would not be. */}
+                        {/* Gold everywhere the bar has obsidian behind it,
+                            chalk the moment it does not. The accent is safe on
+                            the page — 8.6:1 — and unsafe over a photograph,
+                            which is free to be a sunlit wall; gold on that
+                            is under 3:1 and the brighter cut is worse, not
+                            better. Over an image the distinction is carried by
+                            position instead, which costs nothing. */}
                         <a
                             href="/admin"
-                            className="type-label text-bronze hover:text-bronze-soft transition-colors duration-500"
+                            className={cn(
+                                'type-label transition-colors duration-500',
+                                onPhoto
+                                    ? 'text-chalk/80 hover:text-chalk [text-shadow:0_1px_10px_rgba(5,7,14,0.85)]'
+                                    : 'text-gold hover:text-gold-soft',
+                            )}
                         >
                             {t('nav.admin')}
                         </a>
@@ -250,8 +264,13 @@ export default function Header({ overImage = false }: HeaderProps) {
                             className="type-label text-chalk flex items-center gap-3 transition-colors duration-500"
                             aria-expanded={open}
                             aria-controls="mobile-menu"
+                            aria-label={
+                                open ? t('header.close') : t('header.menu')
+                            }
                         >
-                            {open ? t('header.close') : t('header.menu')}
+                            <span className="hidden sm:inline">
+                                {open ? t('header.close') : t('header.menu')}
+                            </span>
                             <span
                                 className="flex w-6 flex-col gap-[5px]"
                                 aria-hidden="true"
@@ -320,7 +339,7 @@ export default function Header({ overImage = false }: HeaderProps) {
                                             className={cn(
                                                 'font-display text-[2.5rem] leading-none tracking-[-0.02em] transition-colors duration-300',
                                                 isActive(item.href)
-                                                    ? 'text-bronze'
+                                                    ? 'text-gold'
                                                     : 'text-chalk',
                                             )}
                                         >
@@ -339,7 +358,7 @@ export default function Header({ overImage = false }: HeaderProps) {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ duration: 0.6, delay: 0.28 }}
-                            className="type-label text-bronze relative mt-8 block"
+                            className="type-label text-gold relative mt-8 block"
                         >
                             {t('nav.admin')}
                         </motion.a>
@@ -366,7 +385,7 @@ export default function Header({ overImage = false }: HeaderProps) {
                             {settings.email && (
                                 <a
                                     href={`mailto:${settings.email}`}
-                                    className="type-body text-chalk hover:text-bronze mt-1 block underline-offset-4 transition-colors hover:underline"
+                                    className="type-body text-chalk hover:text-gold mt-1 block underline-offset-4 transition-colors hover:underline"
                                 >
                                     {settings.email}
                                 </a>
@@ -382,7 +401,7 @@ export default function Header({ overImage = false }: HeaderProps) {
 /**
  * The site's primary button, and the shape every other filled action copies.
  *
- * Resting it is a hairline frame; hovered, bronze wipes up from the base and
+ * Resting it is a hairline frame; hovered, gold wipes up from the base and
  * the label goes obsidian. The wipe is a scaled pseudo-element rather than a
  * background transition because a background cannot be given an origin — and
  * "fills from the bottom" is the whole gesture. The lozenge is the mark's
@@ -394,14 +413,14 @@ function EnquireButton({ href, label }: { href: string; label: string }) {
     return (
         <Link
             href={href}
-            className="group type-label border-line-strong text-chalk hover:border-bronze relative inline-flex items-center gap-3 overflow-hidden border px-6 py-3 transition-colors duration-500"
+            className="group type-label border-line-strong text-chalk hover:border-gold relative inline-flex shrink-0 items-center gap-3 overflow-hidden border px-6 py-3 whitespace-nowrap transition-colors duration-500"
         >
             <span
-                className="bg-bronze absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100"
+                className="bg-gold absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100"
                 aria-hidden="true"
             />
             <span
-                className="bg-bronze relative h-1.5 w-1.5 shrink-0 transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-150 group-hover:bg-obsidian"
+                className="bg-gold group-hover:bg-obsidian relative h-1.5 w-1.5 shrink-0 transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-150"
                 aria-hidden="true"
             />
             <span className="group-hover:text-obsidian relative transition-colors duration-500">

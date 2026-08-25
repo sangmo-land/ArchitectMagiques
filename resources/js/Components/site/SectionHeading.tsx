@@ -28,9 +28,9 @@ export default function SectionHeading({
             <div className="max-w-3xl">
                 {label && (
                     <Reveal>
-                        <span className="type-label text-mist flex items-center gap-4">
+                        <span className="type-label text-gold flex items-center gap-4">
                             <span
-                                className="bg-line-strong h-px w-8"
+                                className="rule-gold h-px w-10"
                                 aria-hidden="true"
                             />
                             {label}
@@ -73,7 +73,7 @@ export function ArrowLink({
     return (
         <Link
             href={href}
-            className="group type-label border-line-strong text-chalk hover:border-bronze inline-flex items-center gap-3 border-b pb-2 transition-colors duration-300"
+            className="group type-label border-line-strong text-chalk hover:border-gold inline-flex items-center gap-3 border-b pb-2 transition-colors duration-300"
         >
             {children}
             <span className="inline-block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5">

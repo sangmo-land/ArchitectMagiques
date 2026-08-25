@@ -19,38 +19,48 @@ export default function JournalIndex({ posts }: JournalIndexProps) {
         <>
             <Head title={t('nav.news')} />
 
-            <section className="mx-auto max-w-[1680px] px-6 pt-40 pb-16 md:px-10 md:pt-48 md:pb-20 lg:px-14">
-                <span className="type-label numeric text-mist flex items-center gap-4">
-                    <span
-                        className="bg-line-strong h-px w-8"
-                        aria-hidden="true"
-                    />
-                    {t('journal.index.count', { count: posts.length })}
-                </span>
-
-                <h1 className="type-title text-chalk mt-8">
-                    <RevealLines lines={[t('journal.index.title_lead')]} />
-                    <span className="-mb-[0.16em] block overflow-hidden pb-[0.16em]">
-                        <motion.span
-                            className="text-bronze block italic"
-                            initial={{ y: '110%' }}
-                            animate={{ y: 0 }}
-                            transition={{
-                                duration: 1.1,
-                                delay: 0.09,
-                                ease: [0.16, 1, 0.3, 1],
-                            }}
-                        >
-                            {t('journal.index.title_accent')}
-                        </motion.span>
+            <section className="blueprint relative overflow-hidden">
+                {/* The page opens on a made surface rather than on flat
+                    colour: a setting-out grid fading out before it
+                    reaches the type, and one wide wash carrying both
+                    brand colours at once. */}
+                <div
+                    className="glow-brand pointer-events-none absolute inset-x-0 -top-32 h-[560px] opacity-60 blur-[90px]"
+                    aria-hidden="true"
+                />
+                <div className="relative mx-auto max-w-[1680px] px-6 pt-40 pb-16 md:px-10 md:pt-48 md:pb-20 lg:px-14">
+                    <span className="type-label numeric text-gold flex items-center gap-4">
+                        <span
+                            className="rule-gold h-px w-10"
+                            aria-hidden="true"
+                        />
+                        {t('journal.index.count', { count: posts.length })}
                     </span>
-                </h1>
 
-                <Reveal delay={0.2}>
-                    <p className="measure type-lead text-ash mt-10 text-pretty">
-                        {t('journal.index.intro')}
-                    </p>
-                </Reveal>
+                    <h1 className="type-title text-chalk mt-8">
+                        <RevealLines lines={[t('journal.index.title_lead')]} />
+                        <span className="-mb-[0.16em] block overflow-hidden pb-[0.16em]">
+                            <motion.span
+                                className="text-gold block italic"
+                                initial={{ y: '110%' }}
+                                animate={{ y: 0 }}
+                                transition={{
+                                    duration: 1.1,
+                                    delay: 0.09,
+                                    ease: [0.16, 1, 0.3, 1],
+                                }}
+                            >
+                                {t('journal.index.title_accent')}
+                            </motion.span>
+                        </span>
+                    </h1>
+
+                    <Reveal delay={0.2}>
+                        <p className="measure type-lead text-ash mt-10 text-pretty">
+                            {t('journal.index.intro')}
+                        </p>
+                    </Reveal>
+                </div>
             </section>
 
             {posts.length === 0 ? (
@@ -88,7 +98,7 @@ export default function JournalIndex({ posts }: JournalIndexProps) {
                                 <div className="flex flex-col justify-center lg:col-span-5">
                                     <div className="flex items-center gap-3">
                                         {lead.category && (
-                                            <span className="type-label text-bronze">
+                                            <span className="type-label text-gold">
                                                 {lead.category}
                                             </span>
                                         )}
@@ -97,7 +107,7 @@ export default function JournalIndex({ posts }: JournalIndexProps) {
                                         </span>
                                     </div>
 
-                                    <h2 className="type-feature text-chalk group-hover:text-bronze mt-5 text-balance transition-colors duration-500">
+                                    <h2 className="type-feature text-chalk group-hover:text-gold mt-5 text-balance transition-colors duration-500">
                                         {lead.title}
                                     </h2>
 
@@ -153,7 +163,7 @@ export default function JournalIndex({ posts }: JournalIndexProps) {
 
                                             <div className="mt-5 flex items-center gap-3">
                                                 {post.category && (
-                                                    <span className="type-label text-bronze">
+                                                    <span className="type-label text-gold">
                                                         {post.category}
                                                     </span>
                                                 )}
@@ -164,7 +174,7 @@ export default function JournalIndex({ posts }: JournalIndexProps) {
                                                 </span>
                                             </div>
 
-                                            <h3 className="type-subheading text-chalk group-hover:text-bronze mt-3 transition-colors duration-300">
+                                            <h3 className="type-subheading text-chalk group-hover:text-gold mt-3 transition-colors duration-300">
                                                 {post.title}
                                             </h3>
 

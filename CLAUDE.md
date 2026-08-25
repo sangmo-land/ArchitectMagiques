@@ -81,7 +81,7 @@ the account area. The public site lives in `Components/site/` and `SiteLayout`.
   for zero — "0 projet", not "0 projets". Write counted messages as `singular|plural`
   and pass `{ count }`; the engine picks the form.
 - **Headline halves are separate keys** (`title_lead` / `title_accent`) because the
-  second half is set in italic royal on its own animated line. Word order differs between
+  second half is set in italic gold on its own animated line. Word order differs between
   languages, so never concatenate them — each locale writes both halves to suit its own
   grammar ("Selected / works" is "Œuvres / choisies", not "Choisies / œuvres").
 - **`i18n` must stay a closure in `HandleInertiaRequests`.** That middleware is in the
@@ -152,19 +152,45 @@ the account area. The public site lives in `Components/site/` and `SiteLayout`.
   store the **key** (`new_build`), never the display text, so a French submission and an
   English one are the same record. They used to be spelled out in both
   `ContactController` and `StoreInquiryRequest`; don't reintroduce that split.
-- **The site is light.** Surfaces are `paper`/`bone`/`sand`, rules are `line` and
-  `line-strong`, text is `ink`/`graphite`/`ash`/`mist`. The footer is the single
-  inverted block (`pitch`).
-- **There are two accents and they divide by job.**
-  `royal` is the accent that *carries meaning* — labels, categories, roles, links,
-  hover and active states, the italic half of a headline. `gold` is ornament and
-  never carries meaning: the mark, the lit aperture in generated artwork, the
-  marquee lozenge, display quote marks. That split is not taste — gold on paper
-  tops out near 3:1, enough for a filled shape and disqualifying for text.
-  `gold-deep` is the one gold that passes as text; `-soft` cuts are for the footer
-  and for the mark over photography. There is no `clay` any more.
+- **The site is dark, and the dark is blue.** Surfaces are
+  `obsidian` (page) / `onyx` (alternating sections, image wells) / `steel` (form
+  wells) / `void` (footer, scrim base); rules are `line` and `line-strong`; text is
+  `chalk`/`platinum`/`ash`/`mist`. Every one of them is a step of midnight blue,
+  never neutral grey and never pure black. That is the whole colour decision, not a
+  tint: **the ground is gold's complement**, so the brand reads as warm because
+  everything around it is cold, and the photography — skies, glass, concrete, water,
+  all cool — stops clashing with the page and starts belonging to it. There is no
+  `paper`/`bone`/`sand`/`ink`/`graphite`/`pitch` any more.
+- **There are two colours and they divide by job.**
+  `gold` (`#e0a63c`, lifted straight off the painted mark) is the accent that
+  *carries meaning* — labels, categories, roles, links, hover and active states, the
+  italic half of a headline, the one filled button on a screen. `azure` is the
+  complement made usable, and it takes everything **technical and neutral**: indices,
+  specification lists, survey data, award years, the site clock. That split is what
+  keeps gold worth something — if every accent is gold, none of them reads as one.
+  On a dark ground gold passes as text anywhere (8.6:1), so it is no longer split
+  into an ornament cut and a text cut the way it had to be on paper. `-soft` is the
+  lifted cut for hovers and for type over photography; `-deep` is the pressed edge
+  and the fill that sits under `chalk`. `azure-soft` is the text-safe blue (7.7:1);
+  bare `azure` is for graphics and rules only (3.7:1). There is no `royal` or `clay`.
+- **Where the two meet, they blend rather than butt.** `rule-brand` runs azure into
+  gold through a mixed middle, and `glow-brand` lights a block from both sides at
+  once. A hard seam between two complements reads as a flag.
+- **A flat fill is what made the page look like a template.** Sections carry
+  `blueprint` (a fine azure setting-out grid, masked so it is gone before it reaches
+  the type) and a `glow-gold`/`glow-azure`/`glow-brand` div — absolutely positioned,
+  `pointer-events-none`, and deliberately larger than the box it belongs to. A dark
+  page with no light source in it is a rectangle of paint.
+- **Every photograph is graded, and that is not optional.** The library is stock: a
+  dozen cameras, white balances and times of day, which dropped straight onto the
+  page read as a mood board rather than as one firm's work. `Plate` puts
+  `photo-grade` on the `<img>` (saturation back, contrast up, exposure down) and a
+  `photo-tint` overlay above it (azure into the shadows on `soft-light`, highlights
+  left warm). `photo-grade-lift` releases it under the pointer. Never bypass `Plate`
+  to place an image, and never add a partial `filter` — a filter declaration resets
+  the whole chain, and the picture jumps.
 - **Translucent bars use the `lens` utility**, never an ad-hoc
-  `bg-paper/80 backdrop-blur`. The panel is deliberately *under* 60% opaque so page
+  `bg-obsidian/80 backdrop-blur`. The panel is deliberately *under* 60% opaque so page
   content passes through — a 30px blur does the concealing, so text dissolves into a
   wash instead of staying readable. Raising the opacity to "fix" legibility kills the
   effect; increase the blur instead. There is a `@supports not (backdrop-filter)`
@@ -208,11 +234,10 @@ the account area. The public site lives in `Components/site/` and `SiteLayout`.
   tall**, so a height costs 40% more bar than the old square cut did, which is
   why every step in `REST_MARK` is shorter than the header once used.
 - **The painted mark's slabs are brushed silver; on the site they are
-  `graphite`.** Silver is a light, not a colour — on paper it has nothing to
-  reflect and would vanish, so the slabs take `graphite` on light and `paper`
-  over dark, which is what the metal is doing in the original. This is why the
-  mark no longer contains `royal`: `royal` keeps its job across the site as the
-  accent that carries meaning, but it is no longer traceable to the logo.
+  `platinum`.** Silver is a light, not a colour — it needs something to reflect,
+  and on a dark ground `platinum` is what the metal is doing in the original. This is why the
+  mark's metal is not traceable to either site colour, which is the point: `gold`
+  keeps its job as the accent that carries meaning, and the slabs stay metal.
 - **The tab icon is the navbar mark, not a variant of it.** `public/favicon.svg`
   carries the same blade, swoosh, page fan and roundel in the same graphite and
   gold, on a paper tile — the header and the tab are one logo. Two differences,
@@ -241,9 +266,13 @@ the account area. The public site lives in `Components/site/` and `SiteLayout`.
   is wide-tracked geometric caps over a second gold line ("and Partners" between
   two rules), so `Logo` sets it in `font-sans` and leaves Newsreader to the
   prose. That gold line is `gold-deep`: it is the only gold that passes as text.
-- **Text over photography uses `text-paper` and needs a `scrim`.** `text-ink` on a hero
-  image is invisible; muted tones like `text-mist` disappear entirely. Pages that open
-  on a full-bleed image pass `heroImage` to `SiteLayout` so the header inverts too.
+- **Text over photography uses `text-chalk` and needs a `scrim`.** Muted tones like
+  `text-mist` disappear entirely, and `text-gold` drops under 3:1 the moment the
+  photograph behind it is a sunlit wall — over an image, gold goes to `gold-soft` or
+  the distinction is carried by position instead. `scrim` runs bottom-to-top, so a
+  headline sitting high in the frame needs its own wash as well; the home hero
+  carries a second one from the left edge. Pages that open on a full-bleed image
+  pass `heroImage` to `SiteLayout` so the header inverts too.
 - **`whileInView` reveals don't work inside the horizontal gallery** — plates start
   outside the viewport and stay masked. Pass `reveal={false}` there.
 - **Admin access is gated on `users.is_admin`** via `User::canAccessPanel()`. Breeze

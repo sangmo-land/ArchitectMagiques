@@ -42,18 +42,15 @@ export default function Error({ status }: ErrorProps) {
             <Head title={title} />
 
             <section className="mx-auto flex min-h-[70svh] max-w-[1680px] flex-col justify-center px-6 pt-40 pb-24 md:px-10 md:pt-48 lg:px-14">
-                <span className="type-label numeric text-mist flex items-center gap-4">
-                    <span
-                        className="bg-line-strong h-px w-8"
-                        aria-hidden="true"
-                    />
+                <span className="type-label numeric text-gold flex items-center gap-4">
+                    <span className="rule-gold h-px w-10" aria-hidden="true" />
                     {t('errors.label', { status })}
                 </span>
 
                 {/* The status number is set at hero scale — on a page with
                     almost nothing else on it, the number is the image. */}
                 <p
-                    className="numeric font-display text-bronze/25 mt-10 text-[clamp(6rem,22vw,16rem)] leading-[0.82] tracking-[-0.03em]"
+                    className="numeric font-display text-gold/25 mt-10 text-[clamp(6rem,22vw,16rem)] leading-[0.82] tracking-[-0.03em]"
                     aria-hidden="true"
                 >
                     {status}
@@ -73,7 +70,7 @@ export default function Error({ status }: ErrorProps) {
                     <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">
                         <Link
                             href={path('/')}
-                            className="type-label group border-line-strong text-chalk hover:border-bronze hover:bg-bronze hover:text-obsidian inline-flex items-center gap-3 border px-7 py-4 transition-all duration-500"
+                            className="type-label group border-line-strong text-chalk hover:border-gold hover:bg-gold hover:text-obsidian inline-flex items-center gap-3 border px-7 py-4 transition-all duration-500"
                         >
                             {t('errors.back_home')}
                         </Link>
@@ -90,7 +87,7 @@ export default function Error({ status }: ErrorProps) {
 
                         <Link
                             href={path('/contact')}
-                            className="type-label text-mist hover:text-bronze underline-offset-4 transition-colors hover:underline"
+                            className="type-label text-mist hover:text-gold underline-offset-4 transition-colors hover:underline"
                         >
                             {t('errors.get_in_touch')}
                         </Link>

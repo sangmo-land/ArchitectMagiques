@@ -64,7 +64,7 @@ export function LogoMark({
             fetchPriority={priority ? 'high' : 'auto'}
             className={cn(
                 'h-7 w-auto shrink-0 object-contain select-none md:h-8',
-                inverted && 'drop-shadow-[0_2px_12px_rgba(8,8,10,0.75)]',
+                inverted && 'drop-shadow-[0_2px_12px_rgba(5,7,14,0.8)]',
                 className,
             )}
         />
@@ -89,11 +89,19 @@ const EASE = 'ease-[cubic-bezier(0.65,0,0.35,1)]';
    is free to be large again. The artwork is about 1.47:1, so every step of
    height costs half as much again in width — which is why none of them are
    generous. */
-const REST_MARK = 'h-10 md:h-13 lg:h-9 xl:h-11 2xl:h-13';
+const REST_MARK = 'h-8 sm:h-11 md:h-13 lg:h-9 xl:h-11 2xl:h-13';
 const REST_NAME =
-    'text-[0.82rem] sm:text-[0.9rem] md:text-[1rem] lg:text-[0.86rem] xl:text-[1rem]';
+    'text-[0.66rem] sm:text-[0.86rem] md:text-[1rem] lg:text-[0.86rem] xl:text-[1rem]';
 const REST_LINE =
-    'mt-2 text-[0.525rem] sm:text-[0.5625rem] md:mt-2.5 md:text-[0.625rem] lg:mt-2 lg:text-[0.5375rem] xl:mt-2.5 xl:text-[0.625rem]';
+    'mt-1.5 text-[0.45rem] sm:mt-2 sm:text-[0.5375rem] md:mt-2.5 md:text-[0.625rem] lg:mt-2 lg:text-[0.5375rem] xl:mt-2.5 xl:text-[0.625rem]';
+
+/* Tracking is part of the width budget, not just the look. At the base
+   breakpoint the lockup is fighting the locale toggle and the menu button for
+   342px of a 390px screen, and 0.16em across fifteen caps is nearly 20px of
+   pure air. It tightens to 0.12em there and opens back up from `sm`, where
+   there is room for it again. */
+const REST_TRACK =
+    'tracking-[0.12em] sm:tracking-[0.16em] md:tracking-[0.18em]';
 
 interface LogoProps {
     className?: string;
@@ -114,8 +122,8 @@ export default function Logo({
                 'flex items-center transition-[gap] duration-500',
                 EASE,
                 condensed
-                    ? 'gap-2.5 md:gap-3'
-                    : 'gap-3.5 md:gap-4 lg:gap-3 xl:gap-4',
+                    ? 'gap-2 sm:gap-2.5 md:gap-3'
+                    : 'gap-2 sm:gap-3.5 md:gap-4 lg:gap-3 xl:gap-4',
                 className,
             )}
         >
@@ -132,7 +140,7 @@ export default function Logo({
             <span className="flex flex-col leading-none">
                 {/* Set in caps the name holds one line even at 375px, which a
                     serif lockup could not — so nothing here stacks, and the
-                    bronze line below survives on mobile rather than being
+                    gold line below survives on mobile rather than being
                     hidden away at the width where the logo is doing the most
                     work.
 
@@ -145,13 +153,13 @@ export default function Logo({
                     metal. */}
                 <span
                     className={cn(
-                        'leading-none font-medium tracking-[0.16em] whitespace-nowrap uppercase transition-[font-size] duration-500 md:tracking-[0.18em]',
+                        'leading-none font-medium whitespace-nowrap uppercase transition-[font-size] duration-500',
                         EASE,
                         condensed
-                            ? 'text-[0.7rem] sm:text-[0.78rem] md:text-[0.86rem]'
-                            : REST_NAME,
+                            ? 'text-[0.64rem] tracking-[0.12em] sm:text-[0.74rem] sm:tracking-[0.16em] md:text-[0.86rem] md:tracking-[0.18em]'
+                            : cn(REST_NAME, REST_TRACK),
                         inverted
-                            ? 'text-chalk [text-shadow:0_1px_10px_rgba(8,8,10,0.8)]'
+                            ? 'text-chalk [text-shadow:0_1px_10px_rgba(5,7,14,0.85)]'
                             : 'metal-text animate-sheen',
                     )}
                 >
@@ -159,24 +167,24 @@ export default function Logo({
                 </span>
 
                 {/* The master's second line, retyped so it reads PARTNERS, and
-                    kept between its two rules. Bronze is safe as text here in a
+                    kept between its two rules. Gold is safe as text here in a
                     way the old page's gold never was — 5.4:1 on obsidian. */}
                 <span
                     className={cn(
-                        'flex items-center gap-1.5 leading-none font-medium tracking-[0.28em] whitespace-nowrap uppercase transition-[color,font-size,margin] duration-500',
+                        'flex items-center gap-1 leading-none font-medium tracking-[0.2em] whitespace-nowrap uppercase transition-[color,font-size,margin] duration-500 sm:gap-1.5 sm:tracking-[0.28em]',
                         EASE,
                         condensed
                             ? 'mt-1.5 text-[0.4625rem] sm:text-[0.5rem] md:text-[0.5375rem]'
                             : REST_LINE,
                         inverted
-                            ? 'text-bronze-soft [text-shadow:0_1px_10px_rgba(8,8,10,0.8)]'
-                            : 'text-bronze',
+                            ? 'text-gold-soft [text-shadow:0_1px_10px_rgba(5,7,14,0.85)]'
+                            : 'text-gold',
                     )}
                 >
                     <span
                         aria-hidden="true"
                         className={cn(
-                            'rule-bronze h-px transition-[width] duration-500',
+                            'rule-gold h-px transition-[width] duration-500',
                             EASE,
                             condensed ? 'w-2.5 md:w-3' : 'w-3 md:w-4',
                             inverted && 'opacity-90',
@@ -186,7 +194,7 @@ export default function Logo({
                     <span
                         aria-hidden="true"
                         className={cn(
-                            'rule-bronze h-px transition-[width] duration-500',
+                            'rule-gold h-px transition-[width] duration-500',
                             EASE,
                             condensed ? 'w-2.5 md:w-3' : 'w-3 md:w-4',
                             inverted && 'opacity-90',

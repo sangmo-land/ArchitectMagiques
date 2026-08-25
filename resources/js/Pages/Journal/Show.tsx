@@ -45,7 +45,7 @@ export default function JournalShow({ post, related }: JournalShowProps) {
 
             <motion.div
                 style={{ scaleX: progress }}
-                className="bg-bronze fixed inset-x-0 top-0 z-110 h-0.5 origin-left"
+                className="bg-gold fixed inset-x-0 top-0 z-110 h-0.5 origin-left"
                 aria-hidden="true"
             />
 
@@ -53,7 +53,7 @@ export default function JournalShow({ post, related }: JournalShowProps) {
                 <header className="mx-auto max-w-3xl px-6 pt-40 pb-14 text-center md:pt-48">
                     <div className="flex items-center justify-center gap-3">
                         {post.category && (
-                            <span className="type-label text-bronze">
+                            <span className="type-label text-gold">
                                 {post.category}
                             </span>
                         )}
@@ -118,11 +118,11 @@ export default function JournalShow({ post, related }: JournalShowProps) {
                         <div
                             className={cn(
                                 'text-ash space-y-6 text-[1.0625rem] leading-[1.85] font-light tracking-[-0.006em] text-pretty',
-                                '[&_a]:text-bronze [&_a]:underline [&_a]:underline-offset-4',
+                                '[&_a]:text-gold [&_a]:underline [&_a]:underline-offset-4',
                                 '[&_h2]:font-display [&_h2]:text-chalk [&_h2]:mt-14 [&_h2]:mb-2 [&_h2]:text-3xl [&_h2]:leading-tight [&_h2]:tracking-[-0.018em]',
                                 '[&_h3]:font-display [&_h3]:text-chalk [&_h3]:mt-10 [&_h3]:text-2xl',
                                 '[&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6',
-                                '[&_blockquote]:border-bronze [&_blockquote]:font-display [&_blockquote]:text-chalk [&_blockquote]:border-l-2 [&_blockquote]:pl-6 [&_blockquote]:text-2xl [&_blockquote]:leading-snug [&_blockquote]:italic',
+                                '[&_blockquote]:border-gold [&_blockquote]:font-display [&_blockquote]:text-chalk [&_blockquote]:border-l-2 [&_blockquote]:pl-6 [&_blockquote]:text-2xl [&_blockquote]:leading-snug [&_blockquote]:italic',
                                 '[&_strong]:text-chalk [&_strong]:font-medium',
                                 '[&_img]:w-full',
                             )}
@@ -162,7 +162,7 @@ export default function JournalShow({ post, related }: JournalShowProps) {
                                     {post.author.name}
                                 </p>
                                 {post.author.role && (
-                                    <p className="type-label text-bronze mt-2">
+                                    <p className="type-label text-gold mt-2">
                                         {post.author.role}
                                     </p>
                                 )}
@@ -202,7 +202,7 @@ export default function JournalShow({ post, related }: JournalShowProps) {
 
                                         <div className="mt-4 flex items-center gap-3">
                                             {item.category && (
-                                                <span className="type-label text-bronze">
+                                                <span className="type-label text-gold">
                                                     {item.category}
                                                 </span>
                                             )}
@@ -211,7 +211,7 @@ export default function JournalShow({ post, related }: JournalShowProps) {
                                             </span>
                                         </div>
 
-                                        <h3 className="type-subheading text-chalk group-hover:text-bronze mt-3 transition-colors duration-300">
+                                        <h3 className="type-subheading text-chalk group-hover:text-gold mt-3 transition-colors duration-300">
                                             {item.title}
                                         </h3>
                                     </Link>
@@ -222,7 +222,7 @@ export default function JournalShow({ post, related }: JournalShowProps) {
                         <div className="mt-14 text-center">
                             <Link
                                 href={path('/news')}
-                                className="type-label text-mist hover:text-bronze transition-colors"
+                                className="type-label text-mist hover:text-gold transition-colors"
                             >
                                 {t('journal.show.all_entries')}
                             </Link>

@@ -36,38 +36,48 @@ export default function Services({ services }: ServicesProps) {
             {/* ===============================================================
                 Title
             =============================================================== */}
-            <section className="mx-auto max-w-[1680px] px-6 pt-40 pb-16 md:px-10 md:pt-48 md:pb-20 lg:px-14">
-                <span className="type-label numeric text-mist flex items-center gap-4">
-                    <span
-                        className="bg-line-strong h-px w-8"
-                        aria-hidden="true"
-                    />
-                    {t('services.stage_count', { count: services.length })}
-                </span>
-
-                <h1 className="type-title text-chalk mt-8">
-                    <RevealLines lines={[t('services.title_lead')]} />
-                    <span className="-mb-[0.16em] block overflow-hidden pb-[0.16em]">
-                        <motion.span
-                            className="text-bronze block italic"
-                            initial={{ y: '110%' }}
-                            animate={{ y: 0 }}
-                            transition={{
-                                duration: 1.1,
-                                delay: 0.09,
-                                ease: [0.16, 1, 0.3, 1],
-                            }}
-                        >
-                            {t('services.title_accent')}
-                        </motion.span>
+            <section className="blueprint relative overflow-hidden">
+                {/* The page opens on a made surface rather than on flat
+                    colour: a setting-out grid fading out before it
+                    reaches the type, and one wide wash carrying both
+                    brand colours at once. */}
+                <div
+                    className="glow-brand pointer-events-none absolute inset-x-0 -top-32 h-[560px] opacity-60 blur-[90px]"
+                    aria-hidden="true"
+                />
+                <div className="relative mx-auto max-w-[1680px] px-6 pt-40 pb-16 md:px-10 md:pt-48 md:pb-20 lg:px-14">
+                    <span className="type-label numeric text-gold flex items-center gap-4">
+                        <span
+                            className="rule-gold h-px w-10"
+                            aria-hidden="true"
+                        />
+                        {t('services.stage_count', { count: services.length })}
                     </span>
-                </h1>
 
-                <Reveal delay={0.2}>
-                    <p className="measure type-lead text-ash mt-10 text-pretty">
-                        {t('services.intro')}
-                    </p>
-                </Reveal>
+                    <h1 className="type-title text-chalk mt-8">
+                        <RevealLines lines={[t('services.title_lead')]} />
+                        <span className="-mb-[0.16em] block overflow-hidden pb-[0.16em]">
+                            <motion.span
+                                className="text-gold block italic"
+                                initial={{ y: '110%' }}
+                                animate={{ y: 0 }}
+                                transition={{
+                                    duration: 1.1,
+                                    delay: 0.09,
+                                    ease: [0.16, 1, 0.3, 1],
+                                }}
+                            >
+                                {t('services.title_accent')}
+                            </motion.span>
+                        </span>
+                    </h1>
+
+                    <Reveal delay={0.2}>
+                        <p className="measure type-lead text-ash mt-10 text-pretty">
+                            {t('services.intro')}
+                        </p>
+                    </Reveal>
+                </div>
             </section>
 
             {/* ===============================================================
@@ -94,7 +104,7 @@ export default function Services({ services }: ServicesProps) {
                                             className={cn(
                                                 'type-label numeric transition-colors duration-300',
                                                 active === i
-                                                    ? 'text-bronze'
+                                                    ? 'text-gold'
                                                     : 'text-mist',
                                             )}
                                         >
@@ -107,7 +117,7 @@ export default function Services({ services }: ServicesProps) {
                                             className={cn(
                                                 'mt-4 block h-px origin-left transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
                                                 active === i
-                                                    ? 'bg-bronze w-full'
+                                                    ? 'bg-gold w-full'
                                                     : 'bg-line-strong w-8',
                                             )}
                                         />
@@ -160,7 +170,7 @@ export default function Services({ services }: ServicesProps) {
                                                     className={cn(
                                                         'type-label numeric shrink-0 transition-colors duration-300',
                                                         active === i
-                                                            ? 'text-bronze'
+                                                            ? 'text-gold'
                                                             : 'text-mist',
                                                     )}
                                                 >
@@ -213,7 +223,7 @@ export default function Services({ services }: ServicesProps) {
                         </p>
                         <Link
                             href={path('/contact')}
-                            className="type-label border-line-strong text-chalk hover:border-bronze hover:bg-bronze hover:text-obsidian mt-10 inline-block border px-8 py-4 transition-all duration-500"
+                            className="type-label border-line-strong text-chalk hover:border-gold hover:bg-gold hover:text-obsidian mt-10 inline-block border px-8 py-4 transition-all duration-500"
                         >
                             {t('services.close_cta')}
                         </Link>
@@ -252,7 +262,7 @@ function Stage({
         >
             <Reveal>
                 <div className="border-line-strong flex items-baseline gap-5 border-b pb-5">
-                    <span className="type-label numeric text-bronze">
+                    <span className="type-label numeric text-gold">
                         {service.number ?? pad(index + 1)}
                     </span>
                     <h2 className="type-feature text-chalk">{service.title}</h2>
@@ -274,7 +284,7 @@ function Stage({
                             <div
                                 className={cn(
                                     'type-body text-ash mt-6 space-y-4 text-pretty',
-                                    '[&_a]:text-bronze [&_a]:underline [&_a]:underline-offset-4',
+                                    '[&_a]:text-gold [&_a]:underline [&_a]:underline-offset-4',
                                     '[&_ul]:list-disc [&_ul]:pl-5',
                                 )}
                                 dangerouslySetInnerHTML={{

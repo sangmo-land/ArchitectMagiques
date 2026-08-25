@@ -18,7 +18,7 @@ const NAV: Array<{ key: MessageKey; href: string }> = [
  * On the old light page this was the single inverted block and it separated
  * itself: dark against paper, no further work needed. It cannot do that any
  * more — void against obsidian is two steps of near-black — so the separation
- * is now explicit. A bronze seam across the top says the page has ended, and
+ * is now explicit. A gold seam across the top says the page has ended, and
  * the mark, oversized and cropped off the right edge, gives the block
  * something of its own to be.
  */
@@ -29,9 +29,20 @@ export default function Footer() {
 
     return (
         <footer className="bg-void text-chalk relative overflow-hidden">
+            {/* Both light sources at once. The footer is the last thing anyone
+                sees and it was a flat black rectangle; a wide, very soft wash
+                of the two brand colours gives it depth without putting a
+                single visible shape on the page. */}
+            <div
+                className="glow-brand pointer-events-none absolute -top-40 right-0 left-0 h-[620px] opacity-55 blur-[100px]"
+                aria-hidden="true"
+            />
             {/* The seam. Full-bleed, and the one rule on the site that is
-                allowed to be bronze end to end. */}
-            <div className="rule-bronze absolute inset-x-0 top-0 h-px" aria-hidden="true" />
+                allowed to be gold end to end. */}
+            <div
+                className="rule-gold absolute inset-x-0 top-0 h-px"
+                aria-hidden="true"
+            />
 
             {/* The mark at a size nothing else on the site gives it, held at
                 7% so it is a texture in the surface rather than a second logo
@@ -43,16 +54,16 @@ export default function Footer() {
                         href={path('/contact')}
                         className="group border-chalk/15 block border-b pb-14"
                     >
-                        <span className="type-label text-bronze">
+                        <span className="type-label text-gold">
                             {t('footer.start_conversation')}
                         </span>
                         <span className="type-hero mt-7 block">
                             {t('footer.build_lead')}
-                            <span className="text-chalk/70 italic">
+                            <span className="text-gold italic">
                                 {' '}
                                 {t('footer.build_accent')}
                             </span>
-                            <span className="group-hover:text-bronze ml-5 inline-block align-middle text-[0.5em] transition-[transform,color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-5">
+                            <span className="text-chalk/50 group-hover:text-chalk ml-5 inline-block align-middle text-[0.5em] transition-[transform,color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-5">
                                 →
                             </span>
                         </span>
@@ -61,7 +72,7 @@ export default function Footer() {
 
                 <div className="mt-16 grid gap-12 md:grid-cols-2 lg:grid-cols-4">
                     <div>
-                        <h2 className="type-label text-bronze">
+                        <h2 className="type-label text-gold">
                             {t('footer.studio')}
                         </h2>
                         <address className="type-body text-chalk/75 mt-5 space-y-1 not-italic">
@@ -86,7 +97,7 @@ export default function Footer() {
                     </div>
 
                     <div>
-                        <h2 className="type-label text-bronze">
+                        <h2 className="type-label text-gold">
                             {t('footer.contact')}
                         </h2>
                         <ul className="type-body mt-5 space-y-2">
@@ -118,7 +129,7 @@ export default function Footer() {
                     </div>
 
                     <div>
-                        <h2 className="type-label text-bronze">
+                        <h2 className="type-label text-gold">
                             {t('footer.navigate')}
                         </h2>
                         <ul className="type-body mt-5 space-y-2">
@@ -136,7 +147,7 @@ export default function Footer() {
                     </div>
 
                     <div>
-                        <h2 className="type-label text-bronze">
+                        <h2 className="type-label text-gold">
                             {t('footer.follow')}
                         </h2>
                         <ul className="type-body mt-5 space-y-2">

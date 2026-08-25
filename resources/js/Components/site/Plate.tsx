@@ -134,13 +134,23 @@ export default function Plate({
                         priority={priority}
                         className="h-full w-full"
                         imgClassName={cn(
-                            'h-full w-full plate-motion duration-[900ms]',
+                            'photo-grade plate-motion h-full w-full duration-[900ms]',
                             interactive &&
-                                'saturate-[0.92] group-hover:scale-[1.04] group-hover:saturate-100',
+                                'group-hover:photo-grade-lift group-hover:scale-[1.04]',
                         )}
                     />
                 </motion.div>
             </motion.div>
+
+            {/* The grade's second half. Azure into the shadows, highlights
+                left warm, on soft-light so it colours the photograph rather
+                than veiling it — this is what ties a bright blue-sky exterior
+                to a grey concrete interior two plates along. Sits under
+                `grain`'s own layer (z-50) and over the image. */}
+            <div
+                className="photo-tint pointer-events-none absolute inset-0 z-20"
+                aria-hidden="true"
+            />
         </div>
     );
 }

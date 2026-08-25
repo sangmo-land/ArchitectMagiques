@@ -24,12 +24,19 @@
     --ink: #121214;
     --ash: #676a6f;
     --mist: #9b9ea3;
-    /* The public site's accent, unchanged: #b37d27 is the logo's own gold.
-       The panel keeps its light surfaces — it is a tool, not the brochure —
-       so the accent takes the deep cut wherever it has to carry text, since
-       bronze passes at 5.4:1 on obsidian but only 2.9:1 on paper. */
-    --bronze: #b37d27;
-    --bronze-deep: #7a5416;
+    /* Deliberately NOT the public site's gold. The site moved its accent to
+       #e0a63c — the bright, saturated gold the painted mark is actually drawn
+       in — which it can do because its ground is midnight blue and the colour
+       clears 8.6:1 there.
+
+       The panel keeps its light surfaces: it is a tool, not the brochure. On
+       paper #e0a63c falls to about 1.9:1, worse than the muted cut it would
+       replace, so raising it here would break every place the accent carries
+       text or sits under white. These two values are matched to *this*
+       surface and stay put; if the panel is ever moved to a dark ground they
+       should be revisited together with it. */
+    --gold: #b37d27;
+    --gold-deep: #7a5416;
 
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -216,7 +223,7 @@
 
 /* Royal is the accent that carries meaning, and focus is meaning. */
 .fi-input-wrp:has(:focus, :focus-visible) {
-    outline: 2px solid var(--bronze);
+    outline: 2px solid var(--gold);
     outline-offset: -2px;
 }
 
@@ -257,7 +264,7 @@
 }
 
 .fi-simple-main .fi-btn.fi-color-primary:hover {
-    background-color: var(--bronze);
+    background-color: var(--gold);
 }
 
 .fi-theme-dark .fi-simple-main .fi-btn.fi-color-primary {
@@ -285,7 +292,7 @@
 }
 
 .fi-brand-footnote a {
-    color: var(--bronze-deep);
+    color: var(--gold-deep);
     text-decoration: none;
     transition: color 250ms var(--ease-out-expo);
 }

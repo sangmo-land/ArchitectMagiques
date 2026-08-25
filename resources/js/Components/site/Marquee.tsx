@@ -33,7 +33,7 @@ export default function Marquee({ items, className }: MarqueeProps) {
                             {item}
                         </span>
                         <span
-                            className="bg-bronze h-1.5 w-1.5 shrink-0 rotate-45"
+                            className="bg-gold h-1.5 w-1.5 shrink-0 rotate-45"
                             aria-hidden="true"
                         />
                     </span>
