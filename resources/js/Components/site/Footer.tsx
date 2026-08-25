@@ -1,3 +1,4 @@
+import { LogoMark } from '@/Components/site/Logo';
 import Reveal from '@/Components/site/Reveal';
 import { useTranslation, type MessageKey } from '@/i18n';
 import type { SharedProps } from '@/types/site';
@@ -12,8 +13,14 @@ const NAV: Array<{ key: MessageKey; href: string }> = [
 ];
 
 /**
- * The one inverted block on the site. A dark foot anchors a light page and
- * gives the closing call to action somewhere to land.
+ * The foot of every page, and the closing call to action.
+ *
+ * On the old light page this was the single inverted block and it separated
+ * itself: dark against paper, no further work needed. It cannot do that any
+ * more — void against obsidian is two steps of near-black — so the separation
+ * is now explicit. A bronze seam across the top says the page has ended, and
+ * the mark, oversized and cropped off the right edge, gives the block
+ * something of its own to be.
  */
 export default function Footer() {
     const { settings } = usePage<SharedProps>().props;
@@ -21,23 +28,31 @@ export default function Footer() {
     const year = new Date().getFullYear();
 
     return (
-        <footer className="bg-pitch text-paper relative">
-            <div className="mx-auto max-w-[1680px] px-6 py-20 md:px-10 md:py-28 lg:px-14">
+        <footer className="bg-void text-chalk relative overflow-hidden">
+            {/* The seam. Full-bleed, and the one rule on the site that is
+                allowed to be bronze end to end. */}
+            <div className="rule-bronze absolute inset-x-0 top-0 h-px" aria-hidden="true" />
+
+            {/* The mark at a size nothing else on the site gives it, held at
+                7% so it is a texture in the surface rather than a second logo
+                competing with the one in the bar. */}
+            <LogoMark className="pointer-events-none absolute -right-16 -bottom-10 h-72 opacity-[0.06] md:-right-8 md:h-96" />
+            <div className="relative mx-auto max-w-[1680px] px-6 py-20 md:px-10 md:py-28 lg:px-14">
                 <Reveal>
                     <Link
                         href={path('/contact')}
-                        className="group border-paper/15 block border-b pb-14"
+                        className="group border-chalk/15 block border-b pb-14"
                     >
-                        <span className="type-label text-paper/45">
+                        <span className="type-label text-bronze">
                             {t('footer.start_conversation')}
                         </span>
                         <span className="type-hero mt-7 block">
                             {t('footer.build_lead')}
-                            <span className="text-paper/70 italic">
+                            <span className="text-chalk/70 italic">
                                 {' '}
                                 {t('footer.build_accent')}
                             </span>
-                            <span className="ml-5 inline-block align-middle text-[0.5em] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-5">
+                            <span className="group-hover:text-bronze ml-5 inline-block align-middle text-[0.5em] transition-[transform,color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-5">
                                 →
                             </span>
                         </span>
@@ -46,10 +61,10 @@ export default function Footer() {
 
                 <div className="mt-16 grid gap-12 md:grid-cols-2 lg:grid-cols-4">
                     <div>
-                        <h2 className="type-label text-paper/45">
+                        <h2 className="type-label text-bronze">
                             {t('footer.studio')}
                         </h2>
-                        <address className="type-body text-paper/75 mt-5 space-y-1 not-italic">
+                        <address className="type-body text-chalk/75 mt-5 space-y-1 not-italic">
                             {settings.address && (
                                 <p className="whitespace-pre-line">
                                     {settings.address}
@@ -64,14 +79,14 @@ export default function Footer() {
                             )}
                         </address>
                         {settings.opening_hours && (
-                            <p className="type-micro text-paper/45 mt-4">
+                            <p className="type-micro text-chalk/45 mt-4">
                                 {settings.opening_hours}
                             </p>
                         )}
                     </div>
 
                     <div>
-                        <h2 className="type-label text-paper/45">
+                        <h2 className="type-label text-bronze">
                             {t('footer.contact')}
                         </h2>
                         <ul className="type-body mt-5 space-y-2">
@@ -79,7 +94,7 @@ export default function Footer() {
                                 <li>
                                     <a
                                         href={`mailto:${settings.email}`}
-                                        className="text-paper/75 hover:text-paper underline-offset-4 transition-colors hover:underline"
+                                        className="text-chalk/75 hover:text-chalk underline-offset-4 transition-colors hover:underline"
                                     >
                                         {settings.email}
                                     </a>
@@ -93,7 +108,7 @@ export default function Footer() {
                                     <li key={number}>
                                         <a
                                             href={`tel:${number.replace(/[\s-]+/g, '')}`}
-                                            className="numeric text-paper/75 hover:text-paper underline-offset-4 transition-colors hover:underline"
+                                            className="numeric text-chalk/75 hover:text-chalk underline-offset-4 transition-colors hover:underline"
                                         >
                                             {number}
                                         </a>
@@ -103,7 +118,7 @@ export default function Footer() {
                     </div>
 
                     <div>
-                        <h2 className="type-label text-paper/45">
+                        <h2 className="type-label text-bronze">
                             {t('footer.navigate')}
                         </h2>
                         <ul className="type-body mt-5 space-y-2">
@@ -111,7 +126,7 @@ export default function Footer() {
                                 <li key={item.href}>
                                     <Link
                                         href={path(item.href)}
-                                        className="text-paper/75 hover:text-paper underline-offset-4 transition-colors hover:underline"
+                                        className="text-chalk/75 hover:text-chalk underline-offset-4 transition-colors hover:underline"
                                     >
                                         {t(item.key)}
                                     </Link>
@@ -121,7 +136,7 @@ export default function Footer() {
                     </div>
 
                     <div>
-                        <h2 className="type-label text-paper/45">
+                        <h2 className="type-label text-bronze">
                             {t('footer.follow')}
                         </h2>
                         <ul className="type-body mt-5 space-y-2">
@@ -132,7 +147,7 @@ export default function Footer() {
                                             href={href}
                                             target="_blank"
                                             rel="noreferrer noopener"
-                                            className="text-paper/75 hover:text-paper underline-offset-4 transition-colors hover:underline"
+                                            className="text-chalk/75 hover:text-chalk underline-offset-4 transition-colors hover:underline"
                                         >
                                             {name}
                                         </a>
@@ -143,7 +158,7 @@ export default function Footer() {
                     </div>
                 </div>
 
-                <div className="border-paper/12 type-micro text-paper/45 mt-20 flex flex-col gap-4 border-t pt-8 sm:flex-row sm:items-center sm:justify-between">
+                <div className="border-chalk/12 type-micro text-chalk/45 mt-20 flex flex-col gap-4 border-t pt-8 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex flex-col gap-1">
                         <p>
                             © {year} {settings.studio_name}
@@ -157,7 +172,7 @@ export default function Footer() {
                             Cameroonian labels in either language. */}
                         {(settings.registration_number ||
                             settings.tax_number) && (
-                            <p className="numeric text-paper/35">
+                            <p className="numeric text-chalk/35">
                                 {[
                                     settings.registration_number &&
                                         `${t('footer.registration_number')} ${settings.registration_number}`,
@@ -187,7 +202,7 @@ export default function Footer() {
                                     >
                                         {i > 0 && (
                                             <span
-                                                className="bg-paper/20 h-3 w-px"
+                                                className="bg-chalk/20 h-3 w-px"
                                                 aria-hidden="true"
                                             />
                                         )}
@@ -195,7 +210,7 @@ export default function Footer() {
                                         !alternates[option.code] ? (
                                             <span
                                                 aria-current="true"
-                                                className="text-paper/80"
+                                                className="text-chalk/80"
                                             >
                                                 {option.native}
                                             </span>
@@ -206,7 +221,7 @@ export default function Footer() {
                                                 preserveState={false}
                                                 hrefLang={option.code}
                                                 lang={option.code}
-                                                className="hover:text-paper underline-offset-4 transition-colors hover:underline"
+                                                className="hover:text-chalk underline-offset-4 transition-colors hover:underline"
                                             >
                                                 {option.native}
                                             </Link>
@@ -216,7 +231,7 @@ export default function Footer() {
                             </nav>
                         )}
 
-                    <p className="font-display text-paper/70 italic">
+                    <p className="font-display text-chalk/70 italic">
                         {settings.tagline}
                     </p>
                 </div>

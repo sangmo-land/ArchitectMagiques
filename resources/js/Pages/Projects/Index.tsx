@@ -59,11 +59,11 @@ export default function ProjectsIndex({
                     {t('projects.index.count', { count: projects.length })}
                 </span>
 
-                <h1 className="type-title text-ink mt-8">
+                <h1 className="type-title text-chalk mt-8">
                     <RevealLines lines={[t('projects.index.title_lead')]} />
                     <span className="-mb-[0.16em] block overflow-hidden pb-[0.16em]">
                         <motion.span
-                            className="text-royal block italic"
+                            className="text-bronze block italic"
                             initial={{ y: '110%' }}
                             animate={{ y: 0 }}
                             transition={{
@@ -122,7 +122,7 @@ export default function ProjectsIndex({
             <section className="mx-auto max-w-[1680px] px-6 py-16 md:px-10 md:py-24 lg:px-14">
                 {projects.length === 0 ? (
                     <div className="border-line-strong border border-dashed px-8 py-28 text-center">
-                        <p className="type-heading text-ink">
+                        <p className="type-heading text-chalk">
                             {t('projects.index.empty_title')}
                         </p>
                         <p className="type-body text-ash mt-4">
@@ -130,7 +130,7 @@ export default function ProjectsIndex({
                         </p>
                         <Link
                             href={path('/projects')}
-                            className="type-label text-royal mt-8 inline-block"
+                            className="type-label text-bronze mt-8 inline-block"
                         >
                             {t('projects.index.clear_filter')}
                         </Link>
@@ -185,8 +185,8 @@ function FilterChip({
             className={cn(
                 'type-label shrink-0 border px-5 py-3 whitespace-nowrap transition-all duration-300',
                 active
-                    ? 'border-line-strong bg-ink text-paper'
-                    : 'border-line-strong text-mist hover:border-line-strong/40 hover:text-ink',
+                    ? 'border-bronze bg-bronze text-obsidian'
+                    : 'border-line text-mist hover:border-line-strong hover:text-chalk',
             )}
         >
             {children}

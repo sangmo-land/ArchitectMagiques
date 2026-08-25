@@ -34,7 +34,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#fcfcfa">
+        <meta name="theme-color" content="#0d0d10">
 
         {{-- og:title and twitter:title deliberately stay the bare page title:
              og:site_name already carries the studio, and unfurlers show both. --}}
@@ -119,7 +119,7 @@
         @vite(['resources/js/app.tsx', "resources/js/Pages/{$page['component']}.tsx"])
         @inertiaHead
     </head>
-    <body class="bg-paper text-ink font-sans antialiased">
+    <body class="bg-obsidian text-chalk font-sans antialiased">
         @inertia
     </body>
 </html>

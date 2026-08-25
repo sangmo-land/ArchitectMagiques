@@ -39,7 +39,7 @@ export default function SectionHeading({
                 )}
 
                 <Reveal delay={0.06}>
-                    <h2 className="type-heading text-ink mt-6 text-balance">
+                    <h2 className="type-heading text-chalk mt-6 text-balance">
                         {title}
                     </h2>
                 </Reveal>
@@ -73,7 +73,7 @@ export function ArrowLink({
     return (
         <Link
             href={href}
-            className="group type-label border-line-strong text-ink hover:border-ink inline-flex items-center gap-3 border-b pb-2 transition-colors duration-300"
+            className="group type-label border-line-strong text-chalk hover:border-bronze inline-flex items-center gap-3 border-b pb-2 transition-colors duration-300"
         >
             {children}
             <span className="inline-block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5">

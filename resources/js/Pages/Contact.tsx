@@ -75,11 +75,11 @@ export default function Contact({
                     {t('contact.label')}
                 </span>
 
-                <h1 className="type-title text-ink mt-8">
+                <h1 className="type-title text-chalk mt-8">
                     <RevealLines lines={[t('contact.title_lead')]} />
                     <span className="-mb-[0.16em] block overflow-hidden pb-[0.16em]">
                         <motion.span
-                            className="text-royal block italic"
+                            className="text-bronze block italic"
                             initial={{ y: '110%' }}
                             animate={{ y: 0 }}
                             transition={{
@@ -107,7 +107,7 @@ export default function Contact({
                                         <dd className="mt-3">
                                             <a
                                                 href={`mailto:${studio.email}`}
-                                                className="type-subheading text-ink hover:text-royal underline-offset-4 transition-colors hover:underline"
+                                                className="type-subheading text-chalk hover:text-bronze underline-offset-4 transition-colors hover:underline"
                                             >
                                                 {studio.email}
                                             </a>
@@ -134,7 +134,7 @@ export default function Contact({
                                                 >
                                                     <a
                                                         href={`tel:${number.replace(/[\s-]+/g, '')}`}
-                                                        className="numeric type-subheading text-ink hover:text-royal underline-offset-4 transition-colors hover:underline"
+                                                        className="numeric type-subheading text-chalk hover:text-bronze underline-offset-4 transition-colors hover:underline"
                                                     >
                                                         {number}
                                                     </a>
@@ -191,10 +191,10 @@ export default function Contact({
                                         duration: 0.6,
                                         ease: [0.16, 1, 0.3, 1],
                                     }}
-                                    className="border-ink/40 bg-bone border px-8 py-20 text-center"
+                                    className="border-bronze/40 bg-onyx border px-8 py-20 text-center"
                                     role="status"
                                 >
-                                    <p className="type-heading text-ink">
+                                    <p className="type-heading text-chalk">
                                         {t('contact.success_title')}
                                     </p>
                                     <p className="measure-tight type-body text-ash mx-auto mt-5">
@@ -306,23 +306,23 @@ export default function Contact({
                                         <button
                                             type="submit"
                                             disabled={processing}
-                                            className="group type-label border-line-strong text-ink hover:border-ink relative w-full overflow-hidden border px-9 py-5 transition-colors duration-500 disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto"
+                                            className="group type-label border-line-strong text-chalk hover:border-bronze relative w-full overflow-hidden border px-9 py-5 transition-colors duration-500 disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto"
                                         >
                                             <span
                                                 aria-hidden="true"
-                                                className="bg-ink absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100 group-disabled:scale-y-0"
+                                                className="bg-bronze absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100 group-disabled:scale-y-0"
                                             />
 
                                             <span className="relative flex items-center justify-center gap-4">
                                                 <span
                                                     aria-hidden="true"
                                                     className={cn(
-                                                        'bg-gold h-1.5 w-1.5 shrink-0',
+                                                        'bg-bronze h-1.5 w-1.5 shrink-0 transition-colors duration-500 group-hover:bg-obsidian group-disabled:group-hover:bg-bronze',
                                                         processing &&
                                                             'animate-pulse',
                                                     )}
                                                 />
-                                                <span className="group-hover:text-paper group-disabled:group-hover:text-ink transition-colors duration-500">
+                                                <span className="group-hover:text-obsidian group-disabled:group-hover:text-chalk transition-colors duration-500">
                                                     {processing
                                                         ? t(
                                                               'contact.form.submitting',
@@ -333,7 +333,7 @@ export default function Contact({
                                                 </span>
                                                 <span
                                                     aria-hidden="true"
-                                                    className="group-hover:text-paper group-disabled:group-hover:text-ink inline-block transition-[transform,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5"
+                                                    className="group-hover:text-obsidian group-disabled:group-hover:text-chalk inline-block transition-[transform,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5"
                                                 >
                                                     →
                                                 </span>
@@ -388,12 +388,12 @@ function FieldLabel({
             // `ash`, not the `mist` used for decorative metadata elsewhere: a
             // field label is essential text, and mist measures 2.6:1 on paper
             // against the 4.5:1 that small text needs. Ash is 5.3:1.
-            className="type-label text-ash peer-focus:text-ink order-first mb-2.5 block transition-colors duration-300"
+            className="type-label text-ash peer-focus:text-chalk order-first mb-2.5 block transition-colors duration-300"
         >
             {children}
             {required && (
                 <span
-                    className="text-royal ml-1"
+                    className="text-bronze ml-1"
                     title={t('contact.form.required')}
                 >
                     *
@@ -415,11 +415,11 @@ function FieldError({ id, children }: { id: string; children: ReactNode }) {
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-            className="type-micro text-royal mt-2.5 flex items-start gap-2"
+            className="type-micro text-bronze mt-2.5 flex items-start gap-2"
         >
             <span
                 aria-hidden="true"
-                className="border-royal text-royal mt-px flex h-3.5 w-3.5 shrink-0 items-center justify-center border text-[9px] leading-none"
+                className="border-bronze text-bronze mt-px flex h-3.5 w-3.5 shrink-0 items-center justify-center border text-[9px] leading-none"
             >
                 !
             </span>
@@ -440,7 +440,7 @@ function FocusRule({ invalid }: { invalid?: boolean }) {
             aria-hidden="true"
             className={cn(
                 'absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] peer-focus:scale-x-100',
-                invalid ? 'bg-royal' : 'bg-ink',
+                invalid ? 'bg-[#c2603a]' : 'bg-bronze',
             )}
         />
     );
@@ -499,7 +499,7 @@ function Field({
                 {error && (
                     <span
                         aria-hidden="true"
-                        className="bg-royal absolute inset-y-0 left-0 w-0.5"
+                        className="bg-bronze absolute inset-y-0 left-0 w-0.5"
                     />
                 )}
             </div>
@@ -548,7 +548,7 @@ function SelectField({
                         error && 'field-well-invalid',
                         // The native menu inherits the page background on most
                         // platforms; force readable option colours.
-                        '[&>option]:bg-paper [&>option]:text-ink',
+                        '[&>option]:bg-obsidian [&>option]:text-chalk',
                         // Nothing chosen yet reads as placeholder, not value.
                         value === '' && 'text-ash',
                     )}
@@ -566,7 +566,7 @@ function SelectField({
                     the click that opens the menu. */}
                 <span
                     aria-hidden="true"
-                    className="text-ash peer-focus:text-ink pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 transition-colors duration-300"
+                    className="text-ash peer-focus:text-chalk pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 transition-colors duration-300"
                 >
                     <svg
                         width="11"
@@ -585,7 +585,7 @@ function SelectField({
                 {error && (
                     <span
                         aria-hidden="true"
-                        className="bg-royal absolute inset-y-0 left-0 w-0.5"
+                        className="bg-bronze absolute inset-y-0 left-0 w-0.5"
                     />
                 )}
             </div>

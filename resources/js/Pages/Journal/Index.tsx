@@ -28,11 +28,11 @@ export default function JournalIndex({ posts }: JournalIndexProps) {
                     {t('journal.index.count', { count: posts.length })}
                 </span>
 
-                <h1 className="type-title text-ink mt-8">
+                <h1 className="type-title text-chalk mt-8">
                     <RevealLines lines={[t('journal.index.title_lead')]} />
                     <span className="-mb-[0.16em] block overflow-hidden pb-[0.16em]">
                         <motion.span
-                            className="text-royal block italic"
+                            className="text-bronze block italic"
                             initial={{ y: '110%' }}
                             animate={{ y: 0 }}
                             transition={{
@@ -56,7 +56,7 @@ export default function JournalIndex({ posts }: JournalIndexProps) {
             {posts.length === 0 ? (
                 <section className="mx-auto max-w-[1680px] px-6 pb-32 md:px-10 lg:px-14">
                     <div className="border-line-strong border border-dashed px-8 py-28 text-center">
-                        <p className="type-heading text-ink">
+                        <p className="type-heading text-chalk">
                             {t('journal.index.empty_title')}
                         </p>
                         <p className="type-body text-ash mt-4">
@@ -88,7 +88,7 @@ export default function JournalIndex({ posts }: JournalIndexProps) {
                                 <div className="flex flex-col justify-center lg:col-span-5">
                                     <div className="flex items-center gap-3">
                                         {lead.category && (
-                                            <span className="type-label text-royal">
+                                            <span className="type-label text-bronze">
                                                 {lead.category}
                                             </span>
                                         )}
@@ -97,7 +97,7 @@ export default function JournalIndex({ posts }: JournalIndexProps) {
                                         </span>
                                     </div>
 
-                                    <h2 className="type-feature text-ink group-hover:text-royal mt-5 text-balance transition-colors duration-500">
+                                    <h2 className="type-feature text-chalk group-hover:text-bronze mt-5 text-balance transition-colors duration-500">
                                         {lead.title}
                                     </h2>
 
@@ -153,7 +153,7 @@ export default function JournalIndex({ posts }: JournalIndexProps) {
 
                                             <div className="mt-5 flex items-center gap-3">
                                                 {post.category && (
-                                                    <span className="type-label text-royal">
+                                                    <span className="type-label text-bronze">
                                                         {post.category}
                                                     </span>
                                                 )}
@@ -164,7 +164,7 @@ export default function JournalIndex({ posts }: JournalIndexProps) {
                                                 </span>
                                             </div>
 
-                                            <h3 className="type-subheading text-ink group-hover:text-royal mt-3 transition-colors duration-300">
+                                            <h3 className="type-subheading text-chalk group-hover:text-bronze mt-3 transition-colors duration-300">
                                                 {post.title}
                                             </h3>
 

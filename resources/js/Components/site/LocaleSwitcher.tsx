@@ -3,7 +3,12 @@ import { cn } from '@/lib/utils';
 import { Link } from '@inertiajs/react';
 
 interface LocaleSwitcherProps {
-    /** Light treatment for use over a hero photograph. */
+    /**
+     * Sitting over a hero photograph rather than on the page. Nothing inverts
+     * — the toggle is chalk on a dark page already — but a photograph can be
+     * light where the page never is, so the type takes a shadow and the
+     * inactive locale is lifted a tier to hold against it.
+     */
     inverted?: boolean;
     className?: string;
 }
@@ -49,7 +54,7 @@ export default function LocaleSwitcher({
                             <span
                                 className={cn(
                                     'mx-1.5 h-3 w-px',
-                                    inverted ? 'bg-paper/30' : 'bg-line-strong',
+                                    inverted ? 'bg-chalk/40' : 'bg-line-strong',
                                 )}
                                 aria-hidden="true"
                             />
@@ -60,8 +65,9 @@ export default function LocaleSwitcher({
                             <span
                                 aria-current="true"
                                 className={cn(
-                                    'py-1 transition-colors duration-500',
-                                    inverted ? 'text-paper' : 'text-ink',
+                                    'text-chalk py-1 transition-colors duration-500',
+                                    inverted &&
+                                        '[text-shadow:0_1px_10px_rgba(8,8,10,0.8)]',
                                 )}
                             >
                                 {option.short}
@@ -85,8 +91,8 @@ export default function LocaleSwitcher({
                                 className={cn(
                                     'py-1 underline-offset-4 transition-colors duration-500 hover:underline',
                                     inverted
-                                        ? 'text-paper/60 hover:text-paper'
-                                        : 'text-mist hover:text-ink',
+                                        ? 'text-chalk/70 hover:text-chalk [text-shadow:0_1px_10px_rgba(8,8,10,0.8)]'
+                                        : 'text-mist hover:text-chalk',
                                 )}
                             >
                                 {option.short}
@@ -124,7 +130,7 @@ export function LocaleSwitcherWide({ className }: { className?: string }) {
                             {isActive || !href ? (
                                 <span
                                     aria-current="true"
-                                    className="type-body text-ink"
+                                    className="type-body text-chalk"
                                 >
                                     {option.native}
                                 </span>
@@ -135,7 +141,7 @@ export function LocaleSwitcherWide({ className }: { className?: string }) {
                                     preserveState={false}
                                     hrefLang={option.code}
                                     lang={option.code}
-                                    className="type-body text-ash hover:text-ink underline-offset-4 transition-colors hover:underline"
+                                    className="type-body text-ash hover:text-chalk underline-offset-4 transition-colors hover:underline"
                                 >
                                     {option.native}
                                 </Link>

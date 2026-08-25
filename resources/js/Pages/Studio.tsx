@@ -54,11 +54,11 @@ export default function Studio({
                         : t('studio.the_studio')}
                 </span>
 
-                <h1 className="type-title text-ink mt-8">
+                <h1 className="type-title text-chalk mt-8">
                     <RevealLines lines={[t('studio.title_lead')]} />
                     <span className="-mb-[0.16em] block overflow-hidden pb-[0.16em]">
                         <motion.span
-                            className="text-royal block italic"
+                            className="text-bronze block italic"
                             initial={{ y: '110%' }}
                             animate={{ y: 0 }}
                             transition={{
@@ -76,7 +76,7 @@ export default function Studio({
                     <div className="lg:col-span-7">
                         {studio.manifesto && (
                             <Reveal>
-                                <p className="type-statement text-ink text-balance">
+                                <p className="type-statement text-chalk text-balance">
                                     {studio.manifesto}
                                 </p>
                             </Reveal>
@@ -110,7 +110,7 @@ export default function Studio({
                                         <dt className="type-label text-mist">
                                             {label}
                                         </dt>
-                                        <dd className="numeric font-display text-ink text-3xl leading-none">
+                                        <dd className="numeric font-display text-chalk text-3xl leading-none">
                                             {value}
                                         </dd>
                                     </div>
@@ -123,11 +123,11 @@ export default function Studio({
 
             {/* Stats strip */}
             {studio.stats.length > 0 && (
-                <section className="grain border-line bg-bone border-y py-20 md:py-24">
+                <section className="grain border-line bg-onyx border-y py-20 md:py-24">
                     <div className="mx-auto grid max-w-[1680px] gap-12 px-6 sm:grid-cols-2 md:px-10 lg:grid-cols-4 lg:px-14">
                         {studio.stats.map((stat, i) => (
                             <Reveal key={i} delay={i * 0.07}>
-                                <span className="numeric font-display text-ink block text-[clamp(2.5rem,5vw,4rem)] leading-none tracking-[-0.02em]">
+                                <span className="numeric font-display text-chalk block text-[clamp(2.5rem,5vw,4rem)] leading-none tracking-[-0.02em]">
                                     {stat.value}
                                 </span>
                                 <span className="type-label text-mist mt-5 block">
@@ -155,7 +155,7 @@ export default function Studio({
                                     {/* Portraits sit in monochrome until hovered, which
                                         keeps the team grid calm beside the colour of
                                         the project photography. */}
-                                    <div className="grain bg-bone plate-depth plate-motion group-hover:plate-depth-lift relative aspect-[3/4] overflow-hidden duration-[620ms] group-hover:-translate-y-1.5">
+                                    <div className="grain bg-onyx plate-depth plate-motion group-hover:plate-depth-lift relative aspect-[3/4] overflow-hidden duration-[620ms] group-hover:-translate-y-1.5">
                                         <Media
                                             src={member.photo}
                                             alt={member.name}
@@ -168,11 +168,11 @@ export default function Studio({
                                         />
                                     </div>
 
-                                    <h3 className="type-subheading text-ink mt-5">
+                                    <h3 className="type-subheading text-chalk mt-5">
                                         {member.name}
                                     </h3>
                                     {member.role && (
-                                        <p className="type-label text-royal mt-2">
+                                        <p className="type-label text-bronze mt-2">
                                             {member.role}
                                         </p>
                                     )}
@@ -202,7 +202,7 @@ export default function Studio({
                                         {member.email && (
                                             <a
                                                 href={`mailto:${member.email}`}
-                                                className="type-label text-mist hover:text-royal underline-offset-4 transition-colors hover:underline"
+                                                className="type-label text-mist hover:text-bronze underline-offset-4 transition-colors hover:underline"
                                             >
                                                 {t('studio.email')}
                                             </a>
@@ -212,7 +212,7 @@ export default function Studio({
                                                 href={member.linkedin_url}
                                                 target="_blank"
                                                 rel="noreferrer noopener"
-                                                className="type-label text-mist hover:text-royal underline-offset-4 transition-colors hover:underline"
+                                                className="type-label text-mist hover:text-bronze underline-offset-4 transition-colors hover:underline"
                                             >
                                                 {t('studio.linkedin')}
                                             </a>
@@ -240,7 +240,7 @@ export default function Studio({
                                 .map(([year, entries]) => (
                                     <Reveal key={year}>
                                         <div className="border-line-strong grid gap-6 border-t pt-6 md:grid-cols-12">
-                                            <span className="numeric font-display text-royal text-4xl leading-none md:col-span-2">
+                                            <span className="numeric font-display text-bronze text-4xl leading-none md:col-span-2">
                                                 {year}
                                             </span>
 
@@ -251,7 +251,7 @@ export default function Studio({
                                                         className="border-line flex flex-col justify-between gap-2 border-b py-4 sm:flex-row sm:items-baseline sm:gap-8"
                                                     >
                                                         <div>
-                                                            <p className="type-body text-ink">
+                                                            <p className="type-body text-chalk">
                                                                 {award.title}
                                                             </p>
                                                             {award.project && (
@@ -259,7 +259,7 @@ export default function Studio({
                                                                     href={path(
                                                                         `/projects/${award.project.slug}`,
                                                                     )}
-                                                                    className="type-micro text-mist hover:text-royal mt-1 inline-block underline-offset-4 transition-colors hover:underline"
+                                                                    className="type-micro text-mist hover:text-bronze mt-1 inline-block underline-offset-4 transition-colors hover:underline"
                                                                 >
                                                                     {
                                                                         award

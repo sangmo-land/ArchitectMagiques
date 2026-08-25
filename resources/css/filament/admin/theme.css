@@ -24,22 +24,14 @@
     --ink: #121214;
     --ash: #676a6f;
     --mist: #9b9ea3;
-    --royal: #3b3aa8;
-    --gold: #c08a2e;
-
-    /* The mark inverts by swapping cuts, never to monochrome. The tower's
-       slabs are brushed silver in the painted logo; silver has nothing to
-       reflect on a panel surface, so they take graphite on light and paper on
-       dark — see the mark notes in CLAUDE.md. */
-    --mark-metal: #3c3e42;
-    --mark-gold: #c08a2e;
+    /* The public site's accent, unchanged: #b37d27 is the logo's own gold.
+       The panel keeps its light surfaces — it is a tool, not the brochure —
+       so the accent takes the deep cut wherever it has to carry text, since
+       bronze passes at 5.4:1 on obsidian but only 2.9:1 on paper. */
+    --bronze: #b37d27;
+    --bronze-deep: #7a5416;
 
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.fi-theme-dark {
-    --mark-metal: #fcfcfa;
-    --mark-gold: #e6bd6d;
 }
 
 /* --- Brand lockup ------------------------------------------------------- */
@@ -224,7 +216,7 @@
 
 /* Royal is the accent that carries meaning, and focus is meaning. */
 .fi-input-wrp:has(:focus, :focus-visible) {
-    outline: 2px solid var(--royal);
+    outline: 2px solid var(--bronze);
     outline-offset: -2px;
 }
 
@@ -265,7 +257,7 @@
 }
 
 .fi-simple-main .fi-btn.fi-color-primary:hover {
-    background-color: var(--royal);
+    background-color: var(--bronze);
 }
 
 .fi-theme-dark .fi-simple-main .fi-btn.fi-color-primary {
@@ -293,7 +285,7 @@
 }
 
 .fi-brand-footnote a {
-    color: var(--royal);
+    color: var(--bronze-deep);
     text-decoration: none;
     transition: color 250ms var(--ease-out-expo);
 }

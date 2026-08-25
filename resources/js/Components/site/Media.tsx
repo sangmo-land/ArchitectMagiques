@@ -33,7 +33,7 @@ export default function Media({
 
     if (url && !failed) {
         return (
-            <div className={cn('bg-bone overflow-hidden', className)}>
+            <div className={cn('bg-onyx overflow-hidden', className)}>
                 <img
                     src={url}
                     alt={alt ?? ''}
@@ -52,7 +52,7 @@ export default function Media({
 
     return (
         <div
-            className={cn('bg-bone overflow-hidden', className)}
+            className={cn('bg-onyx overflow-hidden', className)}
             role="img"
             aria-label={alt ?? t('common.placeholder_alt')}
         >
@@ -62,6 +62,17 @@ export default function Media({
 }
 
 /**
+ * The stand-in for a record whose photograph is missing: a skyline at dusk,
+ * drawn from the record's own slug so it is stable rather than reshuffling on
+ * every render.
+ *
+ * It used to be a pale drafting sheet — a light sky, grey massing and a warm
+ * window — which was right on a near-white page and is a hole burned in a dark
+ * one. Inverted, the same drawing becomes a much better fit for the brand than
+ * it was: silhouettes against a dusk sky with the windows lit in bronze is a
+ * building under load, which is what the studio does, and the lit windows are
+ * the same gold as the swoosh in the mark.
+ *
  * Drawn with positioned elements rather than a scaled SVG viewBox, so the
  * drafting grid stays a fixed 44px in a thumbnail and in a full-bleed hero.
  */
@@ -70,7 +81,12 @@ function PlaceholderArtwork({ seed }: { seed: string }) {
     const b = seedFrom(`${seed}::b`);
     const c = seedFrom(`${seed}::c`);
 
-    const tints = ['#c9c6bf', '#b3afa7', '#d8d5ce', '#a3a099'];
+    /* Four steps of night, all warmer and lighter than the page itself so the
+       massing separates from the sky *and* from the surface behind it. They
+       are spread widely rather than clustered: adjacent blocks that differ by
+       two or three points merge into one silhouette, which is a smear where a
+       skyline was intended. */
+    const tints = ['#343842', '#1e212a', '#2b2f39', '#181b23'];
 
     const masses = [
         {
@@ -103,19 +119,45 @@ function PlaceholderArtwork({ seed }: { seed: string }) {
             : []),
     ];
 
+    /* Lit windows. Each one is placed *inside* a mass rather than anywhere in
+       the frame — three per block, indexed off the same seeds — because a lit
+       rectangle floating in the sky beside a building does not read as an
+       abstraction, it reads as a bug. Dimmer toward the back of each run, so
+       the scatter has depth instead of being one stencil repeated. */
+    const windows = masses.flatMap((m, mi) =>
+        Array.from({ length: 3 }, (_, k) => {
+            const j = mi * 3 + k;
+            const w = 1.4 + b * 1.2;
+            const h = 2.6 + c * 2.4;
+            // Inset far enough that a window never breaks the block's edge.
+            const inset = 0.18;
+
+            return {
+                left:
+                    m.left +
+                    m.width * inset +
+                    ((a * 90 + j * 31) % (m.width * (1 - 2 * inset) - w)),
+                bottom: 12 + ((c * 50 + j * 19) % Math.max(m.height - h - 6, 8)),
+                width: w,
+                height: h,
+                opacity: 0.34 + ((j * 7) % 5) * 0.13,
+            };
+        }),
+    );
+
     return (
         <div
             className="relative h-full w-full overflow-hidden"
             style={{
                 background:
-                    'linear-gradient(175deg, #f3f2ef 0%, #e8e6e1 62%, #dedbd4 100%)',
+                    'linear-gradient(175deg, #1c1f28 0%, #14161c 58%, #0d0d10 100%)',
             }}
         >
             <div
                 className="absolute inset-0"
                 style={{
                     backgroundImage:
-                        'linear-gradient(to right, rgba(18,18,20,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(18,18,20,0.05) 1px, transparent 1px)',
+                        'linear-gradient(to right, rgba(245,244,241,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(245,244,241,0.045) 1px, transparent 1px)',
                     backgroundSize: '44px 44px',
                 }}
             />
@@ -133,20 +175,22 @@ function PlaceholderArtwork({ seed }: { seed: string }) {
                 />
             ))}
 
-            {/* A single lit aperture — the one point of warmth, and the same
-                gold as the window in the studio mark */}
-            <div
-                className="bg-gold absolute"
-                style={{
-                    left: `${34 + b * 34}%`,
-                    bottom: `${16 + c * 16}%`,
-                    width: `${3 + a * 2.5}%`,
-                    height: `${7 + c * 6}%`,
-                    opacity: 0.9,
-                }}
-            />
+            {windows.map((w, i) => (
+                <div
+                    key={i}
+                    className="bg-bronze absolute"
+                    style={{
+                        left: `${w.left}%`,
+                        bottom: `${w.bottom}%`,
+                        width: `${w.width}%`,
+                        height: `${w.height}%`,
+                        opacity: w.opacity,
+                    }}
+                />
+            ))}
 
-            <div className="bg-ink/15 absolute inset-x-0 bottom-[10%] h-px" />
+            {/* The ground line the massing stands on. */}
+            <div className="bg-chalk/10 absolute inset-x-0 bottom-[10%] h-px" />
         </div>
     );
 }

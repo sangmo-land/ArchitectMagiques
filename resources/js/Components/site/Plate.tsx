@@ -82,7 +82,7 @@ export default function Plate({
         <div
             ref={ref}
             className={cn(
-                'grain bg-bone relative overflow-hidden',
+                'grain bg-onyx relative overflow-hidden',
                 lift && [
                     'plate-depth plate-motion duration-[620ms]',
                     // The rise is the half of the effect the eye actually

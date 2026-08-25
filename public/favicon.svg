@@ -1,53 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- The studio mark as the navbar draws it in Components/site/Logo.tsx: the
-       same blade, binding, tower, page fan, swoosh and handshake roundel, in
-       the same graphite and gold, on the same paper surface. The tab and the
-       header have to be the one logo.
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 128 128" width="128" height="128">
+  <title>Rock Entreprise and Partners</title>
+  <!-- The painted mark on an obsidian tile, the same artwork the header
+       carries. Embedded rather than traced: the identity is a rendered metal
+       logo and a flat redraw of it is a different logo. The drawing is 1.47:1,
+       so fitting it to a square tile by width leaves it about two thirds of
+       the tile height - that is the centring, not a crop.
 
-       Two differences, both forced by the size. The drawing is about 1.4 times
-       as wide as it is tall, so fitting it to a square tile by width leaves it
-       filling roughly two-thirds of the height — the transform below. And the
-       floor count: Logo.tsx stacks nine slabs; below about 40px their gaps fall
-       under a pixel and the tower greys out, so the tab takes the six-floor
-       cut, buildSlabs(6, 0.86) and buildPageFan(4) — the same generators, the
-       same silhouette, fewer and thicker floors inside it. Change the mark and
-       this file, favicon.ico and apple-touch-icon.png all move together. -->
-  <rect width="64" height="64" fill="#fcfcfa"/>
-  <g transform="translate(2 8.81) scale(0.594)">
-    <!-- The brushed binding the slabs are nested into. -->
-    <path d="M15.7 12.6 L20 8.6 L21.9 58.6 L16.3 61.2 Z" fill="#3c3e42"/>
-
-    <!-- The tower: floor slabs fanning open like pages, rising to the right. -->
-    <path d="M19.6 7.4Q45.02 6.9 60.6 3.2L60.6 10.97Q45.02 14.67 19.6 15.17Z" fill="#3c3e42"/>
-    <path d="M20.02 16.44Q46.44 15.95 62.64 12.36L62.64 20.13Q46.44 23.72 20.02 24.21Z" fill="#3c3e42"/>
-    <path d="M20.44 25.48Q47.62 25 64.27 21.52L64.27 29.29Q47.62 32.78 20.44 33.25Z" fill="#3c3e42"/>
-    <path d="M20.86 34.52Q48.71 34.06 65.78 30.68L65.78 38.45Q48.71 41.83 20.86 42.29Z" fill="#3c3e42"/>
-    <path d="M21.28 43.56Q49.76 43.11 67.22 39.84L67.22 47.61Q49.76 50.89 21.28 51.33Z" fill="#3c3e42"/>
-    <path d="M21.7 52.6Q50.78 52.17 68.6 49L68.6 56.77Q50.78 59.94 21.7 60.37Z" fill="#3c3e42"/>
-
-    <!-- The fanned page edges under the tower. -->
-    <path d="M22.4 58.4Q49.43 57.5 66 54.4L66 55.06Q49.43 58.16 22.4 59.06Z" fill="#3c3e42"/>
-    <path d="M22.75 59.95Q49.22 59.05 65.45 55.86L65.45 56.52Q49.22 59.71 22.75 60.61Z" fill="#3c3e42"/>
-    <path d="M23.1 61.5Q49.02 60.6 64.9 57.32L64.9 57.98Q49.02 61.26 23.1 62.16Z" fill="#3c3e42"/>
-    <path d="M23.45 63.05Q48.81 62.15 64.35 58.78L64.35 59.44Q48.81 62.81 23.45 63.71Z" fill="#3c3e42"/>
-
-    <!-- The gold cover blade down the left edge. -->
-    <path d="M8.4 15.4 L15.2 11.6 L15.2 60.6 L7.2 65.6 Z" fill="#c08a2e"/>
-
-    <!-- Painted over the tower's base: the prow rides under the swoosh. -->
-    <path d="M2.6 61.4 C5.4 69.6 14.2 73.2 26 71.6 C16.4 74.6 5.6 71.6 1 63.2 Z" fill="#3c3e42"/>
-    <path d="M2.6 61.4 C5.4 69.6 14.2 73.2 26 71.6 C42.6 69.2 60.4 62.4 74 53.6 L71.4 51.2 C57.6 59.4 41.4 64.6 25.8 65.6 C16 66.2 8.4 63.4 4.6 59.2 Z" fill="#c08a2e"/>
-
-    <!-- The handshake roundel, last, so its rim covers the swoosh's tip. -->
-    <circle cx="84.7" cy="53.2" r="13.9" fill="none" stroke="#3c3e42" stroke-width="2.6"/>
-    <path d="M73.99 49.3 A11.4 11.4 0 0 1 95.41 49.3" fill="none" stroke="#3c3e42" stroke-width="1.2" stroke-linecap="round"/>
-    <path d="M95.41 57.1 A11.4 11.4 0 0 1 73.99 57.1" fill="none" stroke="#3c3e42" stroke-width="1.2" stroke-linecap="round"/>
-    <circle cx="71.6" cy="50.6" r="1.3" fill="#c08a2e"/>
-    <path d="M75.9 54.7 L85.3 53.1 L86.2 58.3 L76.8 59.9 Z" fill="#c08a2e"/>
-    <path d="M92.7 46.6 L93.7 51.8 L84.3 53.4 L83.3 48.2 Z" fill="#c08a2e"/>
-    <rect x="80.4" y="48.9" width="9.8" height="8.4" rx="3.5" transform="rotate(-12 85.3 53.1)" fill="#c08a2e"/>
-    <path d="M83.1 50.1 L83.1 56.1" transform="rotate(-12 85.3 53.1)" fill="none" stroke="#3c3e42" stroke-width="0.9" stroke-linecap="round"/>
-    <path d="M85.4 50.1 L85.4 56.1" transform="rotate(-12 85.3 53.1)" fill="none" stroke="#3c3e42" stroke-width="0.9" stroke-linecap="round"/>
-    <path d="M87.7 50.1 L87.7 56.1" transform="rotate(-12 85.3 53.1)" fill="none" stroke="#3c3e42" stroke-width="0.9" stroke-linecap="round"/>
-  </g>
+       Regenerate this, favicon.ico and apple-touch-icon.png together: they are
+       all cut from resources/brand/mark.png, and App\Support\Icons stamps all
+       three cache-busting URLs with THIS file's mtime. -->
+  <image x="0" y="0" width="128" height="128" xlink:href="data:image/png;base64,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"/>
 </svg>

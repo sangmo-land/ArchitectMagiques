@@ -26,7 +26,14 @@ const NAV: Array<{ key: MessageKey; href: string }> = [
 ];
 
 interface HeaderProps {
-    /** Pages that open on a full-bleed image need light chrome until scrolled. */
+    /**
+     * Pages that open on a full-bleed photograph. On a dark page this no
+     * longer swaps the chrome — the bar's type is chalk over obsidian and
+     * chalk over a photograph alike, which is the single biggest saving of
+     * moving the page to dark: there is no second colour scheme to keep in
+     * step. All it still buys is a scrim, because a photograph can be light
+     * where the page never is, and a shadow under the lockup.
+     */
     overImage?: boolean;
 }
 
@@ -84,8 +91,9 @@ export default function Header({ overImage = false }: HeaderProps) {
         return url === localised || url.startsWith(`${localised}/`);
     };
 
-    // Over a hero photograph the chrome is light; everywhere else it is ink.
-    const inverted = overImage && !condensed && !open;
+    // Over a photograph and not yet behind glass: the only state that needs
+    // the lockup and the labels lifted off what is behind them.
+    const onPhoto = overImage && !condensed && !open;
 
     return (
         <>
@@ -94,7 +102,7 @@ export default function Header({ overImage = false }: HeaderProps) {
                 className={cn(
                     'fixed inset-x-0 top-0 z-100 transition-[background-color,backdrop-filter,border-color,padding] duration-500',
                     condensed
-                        ? 'lens border-line/70 border-b py-3.5'
+                        ? 'lens border-line border-b py-3.5'
                         : 'border-b border-transparent py-6',
                 )}
             >
@@ -102,13 +110,26 @@ export default function Header({ overImage = false }: HeaderProps) {
                     <div
                         className={cn(
                             'scrim-top pointer-events-none absolute inset-x-0 top-0 -z-10 h-32 transition-opacity duration-500',
-                            // The overlay covers the photograph, so the scrim
-                            // would only grey the top of a light panel.
+                            // The glass covers the photograph once condensed,
+                            // so the scrim would only be darkening a panel
+                            // that is already doing the job.
                             condensed || open ? 'opacity-0' : 'opacity-100',
                         )}
                         aria-hidden="true"
                     />
                 )}
+
+                {/* The glass pane's own edge, in the brand's colour rather than
+                    a neutral hairline. It is the one piece of bronze that is
+                    always on screen once you start reading, and it is what ties
+                    the bar to the lockup sitting on it. */}
+                <span
+                    className={cn(
+                        'rule-bronze pointer-events-none absolute inset-x-0 bottom-[-1px] h-px transition-opacity duration-500',
+                        condensed ? 'opacity-55' : 'opacity-0',
+                    )}
+                    aria-hidden="true"
+                />
 
                 {/* Three zones: identity, navigation, action. A centred nav reads
                     more considered than pushing everything to the edges. */}
@@ -120,7 +141,7 @@ export default function Header({ overImage = false }: HeaderProps) {
                         })}
                         className="justify-self-start"
                     >
-                        <Logo inverted={inverted} condensed={condensed} />
+                        <Logo inverted={onPhoto} condensed={condensed} />
                     </Link>
 
                     <nav
@@ -140,20 +161,29 @@ export default function Header({ overImage = false }: HeaderProps) {
                                     // sitting a few pixels off centre, and the
                                     // French labels are the longer set.
                                     'group type-label relative py-1 whitespace-nowrap transition-colors duration-300',
-                                    inverted
-                                        ? isActive(item.href)
-                                            ? 'text-paper'
-                                            : 'text-paper/70 hover:text-paper'
-                                        : isActive(item.href)
-                                          ? 'text-ink'
-                                          : 'text-ash hover:text-ink',
+                                    isActive(item.href)
+                                        ? 'text-chalk'
+                                        : // Ash is the resting label on the
+                                          // page, where it has obsidian behind
+                                          // it. Over a photograph there is no
+                                          // such guarantee — a bright sky is
+                                          // exactly where a hero tends to put
+                                          // the bar — so the inactive labels
+                                          // come up a tier and take a shadow.
+                                          onPhoto
+                                          ? 'text-chalk/80 hover:text-chalk'
+                                          : 'text-ash hover:text-chalk',
+                                    onPhoto &&
+                                        '[text-shadow:0_1px_10px_rgba(8,8,10,0.8)]',
                                 )}
                             >
                                 <SlideLabel label={t(item.key)} />
+                                {/* The page you are on is marked in bronze, not
+                                    in chalk. It is the only accent in the nav,
+                                    so it never has to compete to be found. */}
                                 <span
                                     className={cn(
-                                        'absolute -bottom-1.5 left-0 h-px transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
-                                        inverted ? 'bg-paper' : 'bg-ink',
+                                        'rule-bronze absolute -bottom-1.5 left-0 h-px transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
                                         isActive(item.href)
                                             ? 'w-full'
                                             : 'w-0 group-hover:w-full',
@@ -168,15 +198,13 @@ export default function Header({ overImage = false }: HeaderProps) {
                             page on the internet. */}
                         <span
                             className={cn(
-                                'type-label numeric flex items-center gap-2 tabular-nums transition-colors duration-500',
-                                inverted ? 'text-paper/60' : 'text-mist',
+                                'type-label numeric text-mist flex items-center gap-2 tabular-nums transition-colors duration-500',
+                                onPhoto &&
+                                    'text-platinum [text-shadow:0_1px_10px_rgba(8,8,10,0.8)]',
                             )}
                         >
                             <span
-                                className={cn(
-                                    'h-1 w-1 rounded-full',
-                                    inverted ? 'bg-paper/60' : 'bg-royal',
-                                )}
+                                className="bg-bronze h-1 w-1 rounded-full"
                                 aria-hidden="true"
                             />
                             {settings.city ?? t('header.studio_fallback')}
@@ -197,61 +225,29 @@ export default function Header({ overImage = false }: HeaderProps) {
                             elsewhere they would not be. */}
                         <a
                             href="/admin"
-                            className={cn(
-                                'type-label transition-colors duration-500',
-                                inverted
-                                    ? 'text-paper/60 hover:text-paper'
-                                    : 'text-royal hover:text-ink',
-                            )}
+                            className="type-label text-bronze hover:text-bronze-soft transition-colors duration-500"
                         >
                             {t('nav.admin')}
                         </a>
 
-                        <LocaleSwitcher inverted={inverted} />
+                        <LocaleSwitcher inverted={onPhoto} />
 
-                        <Link
+                        <EnquireButton
                             href={path('/contact')}
-                            className={cn(
-                                'group type-label relative overflow-hidden border px-6 py-3 transition-colors duration-500',
-                                inverted
-                                    ? 'border-paper/40 text-paper hover:border-paper'
-                                    : 'border-line-strong text-ink hover:border-ink',
-                            )}
-                        >
-                            {/* Fill wipes up from the base rather than cross-fading. */}
-                            <span
-                                className={cn(
-                                    'absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100',
-                                    inverted ? 'bg-paper' : 'bg-ink',
-                                )}
-                                aria-hidden="true"
-                            />
-                            <span
-                                className={cn(
-                                    'relative transition-colors duration-500',
-                                    inverted
-                                        ? 'group-hover:text-ink'
-                                        : 'group-hover:text-paper',
-                                )}
-                            >
-                                {t('header.enquire')}
-                            </span>
-                        </Link>
+                            label={t('header.enquire')}
+                        />
                     </div>
 
                     {/* On mobile the toggle sits outside the menu: switching
                         language is a two-tap job otherwise, and it is the one
                         control a French visitor landing on English needs first. */}
                     <div className="flex items-center gap-5 justify-self-end lg:hidden">
-                        <LocaleSwitcher inverted={inverted} />
+                        <LocaleSwitcher inverted={onPhoto} />
 
                         <button
                             type="button"
                             onClick={() => setOpen((v) => !v)}
-                            className={cn(
-                                'type-label flex items-center gap-3 transition-colors duration-500',
-                                inverted ? 'text-paper' : 'text-ink',
-                            )}
+                            className="type-label text-chalk flex items-center gap-3 transition-colors duration-500"
                             aria-expanded={open}
                             aria-controls="mobile-menu"
                         >
@@ -262,15 +258,13 @@ export default function Header({ overImage = false }: HeaderProps) {
                             >
                                 <span
                                     className={cn(
-                                        'h-px w-full transition-transform duration-300',
-                                        inverted ? 'bg-paper' : 'bg-ink',
+                                        'bg-chalk h-px w-full transition-transform duration-300',
                                         open && 'translate-y-[3px] rotate-45',
                                     )}
                                 />
                                 <span
                                     className={cn(
-                                        'h-px w-full transition-transform duration-300',
-                                        inverted ? 'bg-paper' : 'bg-ink',
+                                        'bg-chalk h-px w-full transition-transform duration-300',
                                         open && '-translate-y-[3px] -rotate-45',
                                     )}
                                 />
@@ -284,14 +278,20 @@ export default function Header({ overImage = false }: HeaderProps) {
                 {open && (
                     <motion.div
                         id="mobile-menu"
-                        className="bg-paper fixed inset-0 z-90 flex flex-col px-6 pt-28 pb-10 lg:hidden"
+                        className="bg-obsidian fixed inset-0 z-90 flex flex-col overflow-hidden px-6 pt-28 pb-10 lg:hidden"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                     >
+                        {/* The mark, oversized and cropped off the corner. A
+                            full-screen panel of nothing but list items is the
+                            one place on the site with room to show the artwork
+                            at a size where the tower actually reads. */}
+                        <LogoMark className="pointer-events-none absolute -right-24 -bottom-16 h-64 opacity-[0.07]" />
+
                         <nav
-                            className="flex flex-col"
+                            className="relative flex flex-col"
                             aria-label={t('header.mobile_nav')}
                         >
                             {[
@@ -314,9 +314,16 @@ export default function Header({ overImage = false }: HeaderProps) {
                                 >
                                     <Link
                                         href={path(item.href)}
-                                        className="flex items-baseline justify-between py-5"
+                                        className="group flex items-baseline justify-between py-5"
                                     >
-                                        <span className="font-display text-ink text-[2.5rem] leading-none tracking-[-0.02em]">
+                                        <span
+                                            className={cn(
+                                                'font-display text-[2.5rem] leading-none tracking-[-0.02em] transition-colors duration-300',
+                                                isActive(item.href)
+                                                    ? 'text-bronze'
+                                                    : 'text-chalk',
+                                            )}
+                                        >
                                             {t(item.key)}
                                         </span>
                                         <span className="type-label numeric text-mist">
@@ -332,50 +339,75 @@ export default function Header({ overImage = false }: HeaderProps) {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ duration: 0.6, delay: 0.28 }}
-                            className="type-label text-royal mt-8 block"
+                            className="type-label text-bronze relative mt-8 block"
                         >
                             {t('nav.admin')}
                         </motion.a>
 
-                        <LocaleSwitcherWide className="border-line mt-10 border-t pt-8" />
+                        <LocaleSwitcherWide className="border-line relative mt-10 border-t pt-8" />
 
                         <motion.div
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ duration: 0.6, delay: 0.32 }}
-                            className="mt-auto flex items-end justify-between gap-6 pt-12"
+                            className="relative mt-auto pt-12"
                         >
-                            <div>
-                                <p className="type-label text-mist">
-                                    {t('header.studio_fallback')}
-                                </p>
-                                <p className="type-body text-ash mt-3">
-                                    {[settings.city, settings.country]
-                                        .filter(Boolean)
-                                        .join(', ')}
-                                    {time && (
-                                        <span className="numeric">
-                                            {' '}
-                                            · {time}
-                                        </span>
-                                    )}
-                                </p>
-                                {settings.email && (
-                                    <a
-                                        href={`mailto:${settings.email}`}
-                                        className="type-body text-ink mt-1 block underline-offset-4 hover:underline"
-                                    >
-                                        {settings.email}
-                                    </a>
+                            <p className="type-label text-mist">
+                                {t('header.studio_fallback')}
+                            </p>
+                            <p className="type-body text-ash mt-3">
+                                {[settings.city, settings.country]
+                                    .filter(Boolean)
+                                    .join(', ')}
+                                {time && (
+                                    <span className="numeric"> · {time}</span>
                                 )}
-                            </div>
-
-                            <LogoMark className="opacity-30" />
+                            </p>
+                            {settings.email && (
+                                <a
+                                    href={`mailto:${settings.email}`}
+                                    className="type-body text-chalk hover:text-bronze mt-1 block underline-offset-4 transition-colors hover:underline"
+                                >
+                                    {settings.email}
+                                </a>
+                            )}
                         </motion.div>
                     </motion.div>
                 )}
             </AnimatePresence>
         </>
+    );
+}
+
+/**
+ * The site's primary button, and the shape every other filled action copies.
+ *
+ * Resting it is a hairline frame; hovered, bronze wipes up from the base and
+ * the label goes obsidian. The wipe is a scaled pseudo-element rather than a
+ * background transition because a background cannot be given an origin — and
+ * "fills from the bottom" is the whole gesture. The lozenge is the mark's
+ * swoosh reduced to a dot, and it is the one thing that does not invert: it
+ * holds through the wipe, so the button keeps a fixed point while everything
+ * around it changes.
+ */
+function EnquireButton({ href, label }: { href: string; label: string }) {
+    return (
+        <Link
+            href={href}
+            className="group type-label border-line-strong text-chalk hover:border-bronze relative inline-flex items-center gap-3 overflow-hidden border px-6 py-3 transition-colors duration-500"
+        >
+            <span
+                className="bg-bronze absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100"
+                aria-hidden="true"
+            />
+            <span
+                className="bg-bronze relative h-1.5 w-1.5 shrink-0 transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-150 group-hover:bg-obsidian"
+                aria-hidden="true"
+            />
+            <span className="group-hover:text-obsidian relative transition-colors duration-500">
+                {label}
+            </span>
+        </Link>
     );
 }
 

@@ -268,7 +268,7 @@ export default function Lightbox({
                     aria-modal="true"
                     aria-label={t('lightbox.label', { title })}
                     tabIndex={-1}
-                    className="bg-pitch fixed inset-0 z-200 flex flex-col focus:outline-none"
+                    className="bg-void fixed inset-0 z-200 flex flex-col focus:outline-none"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
@@ -283,8 +283,8 @@ export default function Lightbox({
                         overflows — without this the controls stop responding
                         the moment you zoom in. */}
                     <header className="relative z-10 flex shrink-0 items-center justify-between gap-6 px-5 py-4 md:px-8 md:py-5">
-                        <p className="type-label numeric text-paper/55 tabular-nums">
-                            <span className="text-paper">
+                        <p className="type-label numeric text-chalk/55 tabular-nums">
+                            <span className="text-chalk">
                                 {String((index ?? 0) + 1).padStart(2, '0')}
                             </span>
                             {' / '}
@@ -300,7 +300,7 @@ export default function Lightbox({
                                     type="button"
                                     onClick={() => setPlaying((v) => !v)}
                                     aria-pressed={!playing}
-                                    className="type-label text-paper/60 hover:text-paper px-4 py-3 transition-colors duration-300"
+                                    className="type-label text-chalk/60 hover:text-chalk px-4 py-3 transition-colors duration-300"
                                 >
                                     {playing
                                         ? t('lightbox.pause')
@@ -312,7 +312,7 @@ export default function Lightbox({
                                 type="button"
                                 onClick={() => setZoomed((v) => !v)}
                                 aria-pressed={zoomed}
-                                className="type-label text-paper/60 hover:text-paper px-4 py-3 transition-colors duration-300"
+                                className="type-label text-chalk/60 hover:text-chalk px-4 py-3 transition-colors duration-300"
                             >
                                 {zoomed
                                     ? t('lightbox.zoom_out')
@@ -322,7 +322,7 @@ export default function Lightbox({
                             <button
                                 type="button"
                                 onClick={onClose}
-                                className="type-label text-paper/60 hover:text-paper flex items-center gap-2.5 px-4 py-3 transition-colors duration-300"
+                                className="type-label text-chalk/60 hover:text-chalk flex items-center gap-2.5 px-4 py-3 transition-colors duration-300"
                             >
                                 {t('lightbox.close')}
                                 <span
@@ -453,7 +453,7 @@ export default function Lightbox({
                                         )}
                                     />
                                 ) : (
-                                    <p className="type-body text-paper/60">
+                                    <p className="type-body text-chalk/60">
                                         {t('common.placeholder_alt')}
                                     </p>
                                 )}
@@ -486,7 +486,7 @@ export default function Lightbox({
                             photograph restarts the run. */}
                         {autoplay && (
                             <span
-                                className="bg-paper/12 pointer-events-none absolute inset-x-0 top-0 z-10 h-px"
+                                className="bg-chalk/12 pointer-events-none absolute inset-x-0 top-0 z-10 h-px"
                                 aria-hidden="true"
                             >
                                 <span
@@ -497,7 +497,7 @@ export default function Lightbox({
                                             ? 'paused'
                                             : 'running',
                                     }}
-                                    className="animate-autoplay bg-royal-soft block h-full origin-left"
+                                    className="animate-autoplay bg-bronze-soft block h-full origin-left"
                                 />
                             </span>
                         )}
@@ -505,7 +505,7 @@ export default function Lightbox({
 
                     {/* --- Caption and filmstrip ----------------------- */}
                     <footer className="relative z-10 shrink-0 px-5 pb-5 md:px-8 md:pb-7">
-                        <p className="type-micro text-paper/60 mx-auto min-h-[1.5em] max-w-[70ch] text-center text-balance">
+                        <p className="type-micro text-chalk/60 mx-auto min-h-[1.5em] max-w-[70ch] text-center text-balance">
                             {caption}
                         </p>
 
@@ -548,7 +548,7 @@ export default function Lightbox({
                                                 className="h-full w-full object-cover"
                                             />
                                         ) : (
-                                            <span className="bg-slate block h-full w-full" />
+                                            <span className="bg-steel block h-full w-full" />
                                         )}
 
                                         {/* Royal marks the active one — it is
@@ -557,7 +557,7 @@ export default function Lightbox({
                                             className={cn(
                                                 'absolute inset-x-0 bottom-0 h-0.5 transition-colors duration-300',
                                                 i === index
-                                                    ? 'bg-royal-soft'
+                                                    ? 'bg-bronze-soft'
                                                     : 'bg-transparent',
                                             )}
                                             aria-hidden="true"
@@ -592,7 +592,7 @@ function StageButton({
             onClick={onClick}
             aria-label={label}
             className={cn(
-                'group text-paper/50 hover:text-paper absolute top-1/2 z-10 hidden -translate-y-1/2 px-5 py-8 transition-colors duration-300 md:block',
+                'group text-chalk/50 hover:text-chalk absolute top-1/2 z-10 hidden -translate-y-1/2 px-5 py-8 transition-colors duration-300 md:block',
                 side === 'left' ? 'left-1' : 'right-1',
             )}
         >

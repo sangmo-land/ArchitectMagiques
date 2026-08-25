@@ -115,7 +115,7 @@ export default function Home({
                     style={{ opacity: heroFade }}
                     className="relative z-10 mx-auto flex h-full max-w-[1680px] flex-col justify-end px-6 pb-14 md:px-10 md:pb-20 lg:px-14"
                 >
-                    <h1 className="type-hero text-paper">
+                    <h1 className="type-hero text-chalk">
                         <RevealLines
                             lines={[
                                 t('home.hero_line_one'),
@@ -125,7 +125,7 @@ export default function Home({
                         />
                         <span className="-mb-[0.16em] block overflow-hidden pb-[0.16em]">
                             <motion.span
-                                className="text-paper/80 block italic"
+                                className="text-chalk/80 block italic"
                                 initial={{ y: '110%' }}
                                 animate={{ y: 0 }}
                                 transition={{
@@ -147,9 +147,9 @@ export default function Home({
                             delay: 0.62,
                             ease: [0.16, 1, 0.3, 1],
                         }}
-                        className="border-paper/20 mt-12 flex flex-col gap-8 border-t pt-8 md:flex-row md:items-end md:justify-between"
+                        className="border-chalk/20 mt-12 flex flex-col gap-8 border-t pt-8 md:flex-row md:items-end md:justify-between"
                     >
-                        <p className="measure-tight type-lead text-paper/80 text-pretty">
+                        <p className="measure-tight type-lead text-chalk/80 text-pretty">
                             {settings.tagline ?? t('home.tagline_fallback')}
                         </p>
 
@@ -159,32 +159,36 @@ export default function Home({
                             the headline. */}
                         <Link
                             href={path('/projects')}
-                            className="group type-label text-paper border-paper/40 hover:border-paper relative inline-flex shrink-0 items-center gap-4 overflow-hidden border px-9 py-5 whitespace-nowrap transition-colors duration-500"
+                            className="group type-label text-chalk border-chalk/40 hover:border-bronze relative inline-flex shrink-0 items-center gap-4 overflow-hidden border px-9 py-5 whitespace-nowrap transition-colors duration-500"
                         >
                             {/* Fill wipes up from the base rather than
                                 cross-fading — the same mechanism the header's
                                 enquire button uses, so the site has one
-                                vocabulary for a button that fills. */}
+                                vocabulary for a button that fills. Bronze, not
+                                chalk: on a dark page a white fill is the
+                                loudest thing on the screen, and this button is
+                                already sitting on a photograph. */}
                             <span
-                                className="bg-paper absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100"
+                                className="bg-bronze absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100"
                                 aria-hidden="true"
                             />
 
-                            {/* Gold as ornament: a filled lozenge carries no
-                                meaning and needs no contrast ratio. It is the
-                                catch — the one warm note against the
-                                photograph — and it holds through the wipe. */}
+                            {/* The lozenge is the swoosh reduced to a dot. It
+                                inverts with the wipe rather than holding, since
+                                bronze on bronze is nothing — and inverting is
+                                what keeps a fixed point in the middle of a
+                                button where everything else has changed. */}
                             <span
-                                className="bg-gold relative h-1.5 w-1.5 shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-150"
+                                className="bg-bronze group-hover:bg-obsidian relative h-1.5 w-1.5 shrink-0 transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-150"
                                 aria-hidden="true"
                             />
 
-                            <span className="group-hover:text-ink relative transition-colors duration-500">
+                            <span className="group-hover:text-obsidian relative transition-colors duration-500">
                                 {t('home.projects')}
                             </span>
 
                             <span
-                                className="group-hover:text-ink relative inline-block transition-[transform,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5"
+                                className="group-hover:text-obsidian relative inline-block transition-[transform,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5"
                                 aria-hidden="true"
                             >
                                 →
@@ -195,7 +199,7 @@ export default function Home({
 
                 {lead && (
                     <div className="absolute top-1/2 right-4 z-10 hidden -translate-y-1/2 rotate-90 lg:block">
-                        <span className="type-label numeric text-paper/55">
+                        <span className="type-label numeric text-chalk/55">
                             {lead.title}
                             {lead.year ? ` · ${lead.year}` : ''}
                         </span>
@@ -226,7 +230,7 @@ export default function Home({
 
                     <div className="lg:col-span-9">
                         <Reveal>
-                            <p className="type-statement text-ink text-balance">
+                            <p className="type-statement text-chalk text-balance">
                                 {studio.manifesto ??
                                     t('home.manifesto_fallback')}
                             </p>
@@ -248,9 +252,9 @@ export default function Home({
                             <Reveal
                                 key={i}
                                 delay={i * 0.07}
-                                className="bg-paper px-2 py-12"
+                                className="bg-obsidian px-2 py-12"
                             >
-                                <span className="numeric font-display text-ink block text-[clamp(2.75rem,5vw,4.5rem)] leading-none tracking-[-0.02em]">
+                                <span className="numeric font-display text-chalk block text-[clamp(2.75rem,5vw,4.5rem)] leading-none tracking-[-0.02em]">
                                     {stat.value}
                                 </span>
                                 <span className="type-label text-mist mt-5 block">
@@ -266,7 +270,7 @@ export default function Home({
                 Selected work — a horizontal wall, drag or step through
             =============================================================== */}
             {gallery.length > 0 && (
-                <section className="border-line bg-bone border-t py-24 md:py-32">
+                <section className="border-line bg-onyx border-t py-24 md:py-32">
                     <div className="mx-auto max-w-[1680px] px-6 md:px-10 lg:px-14">
                         <SectionHeading
                             label={t('home.selected_work')}
@@ -322,13 +326,13 @@ export default function Home({
                             <Reveal as="li" key={service.id} delay={i * 0.05}>
                                 <Link
                                     href={path('/services')}
-                                    className="group border-line hover:bg-bone grid items-baseline gap-4 border-b py-8 transition-colors duration-500 md:grid-cols-12 md:gap-8 md:py-10"
+                                    className="group border-line hover:bg-onyx grid items-baseline gap-4 border-b py-8 transition-colors duration-500 md:grid-cols-12 md:gap-8 md:py-10"
                                 >
-                                    <span className="type-label numeric text-royal md:col-span-1">
+                                    <span className="type-label numeric text-bronze md:col-span-1">
                                         {service.number ?? pad(i + 1)}
                                     </span>
 
-                                    <h3 className="type-subheading text-ink md:col-span-4">
+                                    <h3 className="type-subheading text-chalk md:col-span-4">
                                         {service.title}
                                     </h3>
 
@@ -336,7 +340,7 @@ export default function Home({
                                         {service.summary}
                                     </p>
 
-                                    <span className="text-mist group-hover:text-ink hidden justify-self-end transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5 md:col-span-1 md:block">
+                                    <span className="text-mist group-hover:text-chalk hidden justify-self-end transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5 md:col-span-1 md:block">
                                         →
                                     </span>
                                 </Link>
@@ -350,7 +354,7 @@ export default function Home({
                 Testimonial + awards
             =============================================================== */}
             {(testimonials.length > 0 || awards.length > 0) && (
-                <section className="border-line bg-bone border-y py-24 md:py-36">
+                <section className="border-line bg-onyx border-y py-24 md:py-36">
                     <div className="mx-auto max-w-[1680px] px-6 md:px-10 lg:px-14">
                         <div className="grid gap-20 lg:grid-cols-12">
                             {testimonials.length > 0 && (
@@ -362,11 +366,11 @@ export default function Home({
                                     </Reveal>
                                     <Reveal delay={0.08}>
                                         <blockquote className="mt-8">
-                                            <p className="type-statement text-ink text-balance">
+                                            <p className="type-statement text-chalk text-balance">
                                                 “{testimonials[0].quote}”
                                             </p>
                                             <footer className="type-micro text-mist mt-8">
-                                                <span className="text-ink">
+                                                <span className="text-chalk">
                                                     {testimonials[0].author}
                                                 </span>
                                                 {testimonials[0].author_role &&
@@ -397,7 +401,7 @@ export default function Home({
                                             >
                                                 <div className="border-line flex items-baseline justify-between gap-6 border-b py-4">
                                                     <div>
-                                                        <p className="type-body text-ink">
+                                                        <p className="type-body text-chalk">
                                                             {award.title}
                                                         </p>
                                                         {award.organisation && (
@@ -458,7 +462,7 @@ export default function Home({
 
                                     <div className="mt-5 flex items-center gap-3">
                                         {post.category && (
-                                            <span className="type-label text-royal">
+                                            <span className="type-label text-bronze">
                                                 {post.category}
                                             </span>
                                         )}
@@ -467,7 +471,7 @@ export default function Home({
                                         </span>
                                     </div>
 
-                                    <h3 className="type-subheading text-ink mt-3">
+                                    <h3 className="type-subheading text-chalk mt-3">
                                         {post.title}
                                     </h3>
 

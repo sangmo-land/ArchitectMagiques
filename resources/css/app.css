@@ -8,54 +8,68 @@
 /* ==========================================================================
    Rock Entreprise and Partners — design system
 
-   Direction follows how established practices actually present work: a light,
-   near-monochrome page where photography is the only source of colour, ruled
-   by hairlines and carried by generous white space. Type pairs an editorial
-   serif (Newsreader) with a precise grotesque (Archivo) for everything
-   functional.
+   The page is dark because the logo is. The painted mark is a brushed-metal
+   tower over a gold swoosh, drawn on black: on a near-white page its silver
+   has nothing to reflect and its gold falls under 3:1, so both have to be
+   substituted for something else and the identity stops being traceable to
+   the artwork. On an obsidian ground the mark can simply be *placed*, metal
+   and all, and the two accents it is made of become the two the site uses.
+
+   Bronze is the accent that carries meaning — labels, categories, links,
+   states, the italic half of a headline. Platinum is the second metal and
+   stays ornament. Photography is the only other source of colour, and it
+   gains on dark: a lit facade against #0d0d10 carries far more than the same
+   photograph on paper.
+
+   Type pairs an editorial serif (Newsreader) with a precise grotesque
+   (Archivo) for everything functional.
    ========================================================================== */
 
 @theme {
     --font-sans: 'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
     --font-display: 'Newsreader', ui-serif, Charter, Georgia, serif;
 
-    /* --- Surfaces: warm off-whites, never clinical #fff ------------------ */
-    --color-paper: #fcfcfa; /* page */
-    --color-bone: #f3f2ef; /* alternating sections, image wells */
-    --color-sand: #e8e6e1; /* pressed / inset */
+    /* --- Surfaces --------------------------------------------------------
+       Four steps, all carrying a trace of blue so they read as night rather
+       than as switched-off grey. Never pure #000: black kills the shadow
+       under a photograph and there is then nothing separating the image from
+       the page. */
+    --color-obsidian: #0d0d10; /* page */
+    --color-onyx: #15161b; /* alternating sections, image wells */
+    --color-steel: #1e2027; /* inset / pressed / form wells */
+    --color-void: #08080a; /* the footer, and the base of every scrim */
 
-    /* --- Rules ---------------------------------------------------------- */
-    --color-line: #e3e1dc;
-    --color-line-strong: #c9c6bf;
+    /* --- Rules -----------------------------------------------------------
+       A hairline on dark has to be *lighter* than its surface to read at all,
+       which is the opposite of the light-page instinct. */
+    --color-line: #24262d;
+    --color-line-strong: #383b45;
 
-    /* --- Text ----------------------------------------------------------- */
-    --color-ink: #121214; /* primary */
-    --color-graphite: #3c3e42; /* strong secondary */
-    --color-ash: #676a6f; /* body / secondary */
-    --color-mist: #9b9ea3; /* metadata, tertiary */
-
-    /* --- Dark anchor: footer and the occasional inverted block ---------- */
-    --color-pitch: #0f0f10;
-    --color-slate: #1b1c1e;
+    /* --- Text ------------------------------------------------------------
+       Four tiers, every one of them checked against --color-obsidian:
+       chalk 17.1:1, platinum 12.4:1, ash 6.8:1, mist 4.9:1. Mist is the floor
+       and it is metadata only. */
+    --color-chalk: #f5f4f1; /* primary */
+    --color-platinum: #cdd0d6; /* strong secondary — the logo's own metal */
+    --color-ash: #9ba0a8; /* body / secondary */
+    --color-mist: #7d8188; /* metadata, tertiary */
 
     /* --- Accents ---------------------------------------------------------
-       Gold is the studio mark's own colour; royal is the site's, and no
-       longer appears in the mark (the painted logo's second colour is a
-       brushed silver, which becomes graphite on paper). They divide by job.
-       Royal is the accent that carries meaning — labels, links, states,
-       headline halves. Gold is ornament and never carries meaning, because
-       it cannot: gold on near-white tops out around 3:1, which is fine for a
-       filled shape and disqualifying for anything anyone has to read. The
-       -soft pair is for the footer and for type over photography, where the
-       page colours are the ones that go dark. --gold-deep is the single gold
-       that passes as text; reach for it only when warmth is the point. */
-    --color-royal: #3b3aa8;
-    --color-royal-soft: #7d7ce4;
-    --color-gold: #c08a2e;
-    --color-gold-soft: #e6bd6d;
-    --color-gold-deep: #7d5f1c;
+       Bronze is the logo's gold, unmodified: #b37d27. The single most useful
+       consequence of moving the page to dark is that it now *passes as text*
+       — 5.4:1 on obsidian, where the same colour managed 2.9:1 on the old
+       near-white page and had to be kept away from anything anyone read. So
+       bronze is no longer split between an ornament cut and a text cut: one
+       colour, doing one job, everywhere.
 
-    /* --- Motion ---------------------------------------------------------
+       -soft is the lifted cut for hovers and for type over photography, where
+       the ground goes darker than the page. -deep is for the rare bronze
+       *fill* that has to carry chalk text on top of it. */
+    --color-bronze: #b37d27;
+    --color-bronze-soft: #d9a94f;
+    --color-bronze-deep: #7a5416;
+
+    /* --- Motion ----------------------------------------------------------
        Entrances and hovers want different curves. An entrance plays once,
        from rest, and never reverses, so a hard ease-out reads as arrival.
        A hover is a two-way state that can be reversed halfway through —
@@ -79,7 +93,11 @@
         -moz-osx-font-smoothing: grayscale;
         text-rendering: optimizeLegibility;
         scroll-behavior: smooth;
-        background-color: var(--color-paper);
+        background-color: var(--color-obsidian);
+        /* The browser's own furniture — form controls, the scrollbar, the
+           overscroll gutter — takes the page's side rather than defaulting to
+           a white flash at the top of a rubber-band scroll. */
+        color-scheme: dark;
     }
 
     html.lenis {
@@ -87,20 +105,23 @@
     }
 
     body {
-        background-color: var(--color-paper);
-        color: var(--color-ink);
+        background-color: var(--color-obsidian);
+        color: var(--color-chalk);
         font-family: var(--font-sans);
         font-synthesis-weight: none;
         font-optical-sizing: auto;
     }
 
     ::selection {
-        background-color: var(--color-ink);
-        color: var(--color-paper);
+        background-color: var(--color-bronze);
+        color: var(--color-void);
     }
 
+    /* Bronze rather than chalk: the focus ring is the one piece of chrome
+       that has to be found instantly, and a warm ring is unmistakable against
+       a page whose every other line is neutral. */
     :focus-visible {
-        outline: 2px solid var(--color-ink);
+        outline: 2px solid var(--color-bronze-soft);
         outline-offset: 3px;
     }
 
@@ -122,6 +143,12 @@
    instead of thinning out. The axis is driven explicitly per tier rather
    than left to `auto`: at display sizes we want the low-contrast, tighter-set
    end of the range, not the chunky text cut.
+
+   Every running-text weight is a step heavier than the same tier carried on
+   the old light page. Light text on a dark ground blooms — the glyph spreads
+   optically into the surface around it and a 300 reads as a 200 with frayed
+   edges. 350 on obsidian looks like 300 did on paper; this is compensation,
+   not a change of voice.
    ========================================================================== */
 
 @utility type-hero {
@@ -184,17 +211,19 @@
 @utility type-lead {
     font-size: clamp(1.0625rem, 1.25vw, 1.3125rem);
     line-height: 1.6;
-    letter-spacing: -0.011em;
-    font-weight: 300;
+    letter-spacing: -0.009em;
+    font-weight: 350;
 }
 
 @utility type-body {
     font-size: 1rem;
     line-height: 1.75;
-    letter-spacing: -0.006em;
-    font-weight: 300;
+    letter-spacing: -0.004em;
+    font-weight: 350;
 }
 
+/* Tracked caps. On dark the tracking does double duty: it keeps the counters
+   of small caps open once the glyph starts to bloom into the ground. */
 @utility type-label {
     font-size: 0.6875rem;
     font-weight: 500;
@@ -207,7 +236,7 @@
    expected to *read* belongs in type-body. */
 @utility type-micro {
     font-size: 0.8125rem;
-    font-weight: 300;
+    font-weight: 350;
     letter-spacing: 0.005em;
     line-height: 1.55;
 }
@@ -218,11 +247,75 @@
 }
 
 /* ==========================================================================
+   Brand furniture
+
+   Two utilities lifted straight off the painted logo, so the page is made of
+   the same parts the mark is.
+   ========================================================================== */
+
+/* The rule either side of "AND PARTNERS" in the lockup: a hairline that is
+   bronze in the middle and nothing at its ends, so it terminates without a
+   cut edge. Used to open sections and to underline the active nav item. */
+@utility rule-bronze {
+    background-image: linear-gradient(
+        to right,
+        transparent 0%,
+        var(--color-bronze) 22%,
+        var(--color-bronze-soft) 50%,
+        var(--color-bronze) 78%,
+        transparent 100%
+    );
+}
+
+/* The brushed-metal wordmark, as type. The logo's own "ROCK ENTREPRISE" is a
+   chrome bevel — a raster effect that turns to mud below about 40px — so the
+   lockup sets the name in Archivo and lends it the sheen instead: a steep
+   highlight across the middle third, which is what the bevel is doing.
+
+   Contrast is measured at the *darkest* stop (#a9adb6, 8.6:1 on obsidian),
+   not at the highlight, so the text passes on its worst line rather than on
+   its best. */
+@utility metal-text {
+    background-image: linear-gradient(
+        170deg,
+        #a9adb6 0%,
+        #ffffff 18%,
+        #d7dae0 31%,
+        #ffffff 42%,
+        #c3c7ce 50%,
+        #ffffff 58%,
+        #d7dae0 69%,
+        #ffffff 82%,
+        #a9adb6 100%
+    );
+    /* Three times the box, framed on its middle third. The two thirds either
+       side are the runway the sheen sweeps in from — without them there is
+       nothing to move and the highlight can only fade. */
+    background-size: 300% 100%;
+    background-position: 50% 0;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    /* Safari drops the clip and paints the box if the element is composited
+       on its own layer mid-transition; a text shadow of none pins it. */
+    text-shadow: none;
+}
+
+/* ==========================================================================
    Texture & photographic treatment
    ========================================================================== */
 
 /* Fine grain over photography — stops large flat images looking like stock
-   and gives printed-monograph texture. */
+   and gives printed-monograph texture.
+
+   The blend mode is the half of this that had to change with the page. On
+   paper the grain multiplied, darkening where the noise was dense. Multiply
+   over an obsidian ground has nothing left to take away and the texture
+   simply disappears, so it overlays instead: dense noise now darkens the
+   lit parts of a photograph and lifts the shadows, which is what film grain
+   does. Opacity comes down accordingly — overlay is a much louder operator
+   than multiply and 0.055 of it reads as dirt. */
 @utility grain {
     position: relative;
     isolation: isolate;
@@ -233,26 +326,32 @@
         inset: 0;
         z-index: 50;
         pointer-events: none;
-        opacity: 0.055;
-        mix-blend-mode: multiply;
+        opacity: 0.035;
+        mix-blend-mode: overlay;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 }
 
 /* --------------------------------------------------------------------------
-   Depth — content plates sit *on* the paper rather than in it.
+   Depth — content plates sit *on* the page rather than in it.
 
-   Three casts rather than one: a tight contact shadow anchoring the bottom
-   edge, a mid ambient one, and a wide diffuse fall-off. Every layer is mixed
-   from --color-ink so the shadow stays warm like the surfaces around it; a
-   neutral grey goes grubby against #fcfcfa. Corners stay square — the lift is
-   what separates the image from the page, never a rounded corner.
+   This is the utility the move to dark changed most. A drop shadow separates
+   a plate from a light page because the shadow is darker than the paper; cast
+   onto obsidian there is nowhere darker to go, and three layers of black
+   against #0d0d10 is three layers of nothing. Depth on a dark ground comes
+   from the *top* edge instead — a rim of light along the boundary, the way a
+   real object sitting under a ceiling light catches one.
+
+   So each plate carries a hairline inset ring, brighter along the top than
+   the sides, and keeps one wide black fall-off underneath. The ring is what
+   does the work; the shadow only stops the plate from floating.
    -------------------------------------------------------------------------- */
 @utility plate-depth {
     box-shadow:
-        0 2px 4px -2px color-mix(in oklab, var(--color-ink) 16%, transparent),
-        0 16px 32px -12px color-mix(in oklab, var(--color-ink) 24%, transparent),
-        0 40px 72px -32px color-mix(in oklab, var(--color-ink) 30%, transparent);
+        inset 0 1px 0 color-mix(in oklab, white 14%, transparent),
+        0 0 0 1px color-mix(in oklab, white 6%, transparent),
+        0 24px 48px -24px var(--color-void),
+        0 48px 96px -48px var(--color-void);
 }
 
 /* The motion half of the same treatment, and the reason it is a utility
@@ -275,13 +374,15 @@
     backface-visibility: hidden;
 }
 
-/* Hovered: the cast lengthens and softens rather than merely darkening, which
-   is what reads as distance from the page instead of a heavier shadow. */
+/* Hovered: the rim warms to bronze and strengthens. On dark that reads as the
+   plate turning to catch the light, which is the same thing the lengthening
+   shadow said on paper — and unlike a shadow it is actually visible here. */
 @utility plate-depth-lift {
     box-shadow:
-        0 4px 8px -4px color-mix(in oklab, var(--color-ink) 12%, transparent),
-        0 26px 46px -18px color-mix(in oklab, var(--color-ink) 24%, transparent),
-        0 62px 96px -44px color-mix(in oklab, var(--color-ink) 30%, transparent);
+        inset 0 1px 0 color-mix(in oklab, white 22%, transparent),
+        0 0 0 1px color-mix(in oklab, var(--color-bronze) 45%, transparent),
+        0 32px 60px -28px var(--color-void),
+        0 64px 120px -52px var(--color-void);
 }
 
 /* --------------------------------------------------------------------------
@@ -291,22 +392,31 @@
    panel is mostly transparent, and a heavy blur does the concealing. Text
    scrolling underneath dissolves into a soft wash of its own colour instead
    of staying legible, which is what separates real glass from a panel set to
-   80% opacity. Saturation and brightness are lifted so colour survives the
-   blur, and a hairline highlight along the top edge gives the pane thickness.
+   80% opacity. Raising the opacity to "fix" legibility kills the effect;
+   raise the blur instead.
+
+   Dark glass needs the opposite brightness correction to light glass. On
+   paper the panel was lifted (1.04) to keep it from greying; here it is
+   pulled down (0.82) so a bright photograph scrolling under the bar does not
+   wash the pane out from behind. Saturation still goes up — that is what
+   keeps colour alive through 30px of blur.
    -------------------------------------------------------------------------- */
 @utility lens {
     /* Denser along the top edge and thinner toward the base, so the pane
        reads as a piece of glass with an edge rather than a flat wash. */
     background-image: linear-gradient(
         to bottom,
-        color-mix(in oklab, var(--color-paper) 64%, transparent) 0%,
-        color-mix(in oklab, var(--color-paper) 50%, transparent) 100%
+        color-mix(in oklab, var(--color-obsidian) 72%, transparent) 0%,
+        color-mix(in oklab, var(--color-obsidian) 52%, transparent) 100%
     );
-    -webkit-backdrop-filter: blur(30px) saturate(185%) brightness(1.04);
-    backdrop-filter: blur(30px) saturate(185%) brightness(1.04);
+    -webkit-backdrop-filter: blur(30px) saturate(180%) brightness(0.82);
+    backdrop-filter: blur(30px) saturate(180%) brightness(0.82);
+    /* The highlight along the top edge is what gives the pane thickness. On
+       dark it is a sliver of white at 10%, not the 75% that light glass took
+       — any more and the bar grows a visible chrome strip. */
     box-shadow:
-        inset 0 1px 0 color-mix(in oklab, white 75%, transparent),
-        0 10px 30px -22px color-mix(in oklab, var(--color-ink) 50%, transparent);
+        inset 0 1px 0 color-mix(in oklab, white 10%, transparent),
+        0 16px 40px -28px var(--color-void);
 }
 
 /* Browsers without backdrop-filter get an opaque panel rather than
@@ -314,18 +424,20 @@
 @supports not (backdrop-filter: blur(1px)) {
     .lens {
         background-image: none;
-        background-color: var(--color-paper);
+        background-color: var(--color-obsidian);
     }
 }
 
-/* Scrim under text sitting on photography. */
+/* Scrim under text sitting on photography. Deeper than the light page's cut:
+   the type over a hero is chalk on both sides of the boundary now, so the
+   image has to go further down to keep it separated. */
 @utility scrim {
     background-image: linear-gradient(
         to top,
-        color-mix(in oklab, var(--color-pitch) 88%, transparent) 0%,
-        color-mix(in oklab, var(--color-pitch) 66%, transparent) 22%,
-        color-mix(in oklab, var(--color-pitch) 34%, transparent) 48%,
-        color-mix(in oklab, var(--color-pitch) 10%, transparent) 72%,
+        color-mix(in oklab, var(--color-void) 94%, transparent) 0%,
+        color-mix(in oklab, var(--color-void) 76%, transparent) 22%,
+        color-mix(in oklab, var(--color-void) 42%, transparent) 50%,
+        color-mix(in oklab, var(--color-void) 14%, transparent) 74%,
         transparent 92%
     );
 }
@@ -333,9 +445,21 @@
 @utility scrim-top {
     background-image: linear-gradient(
         to bottom,
-        color-mix(in oklab, var(--color-pitch) 55%, transparent) 0%,
-        color-mix(in oklab, var(--color-pitch) 22%, transparent) 50%,
+        color-mix(in oklab, var(--color-void) 72%, transparent) 0%,
+        color-mix(in oklab, var(--color-void) 30%, transparent) 50%,
         transparent 100%
+    );
+}
+
+/* The seam where a full-bleed photograph meets the page below it. Without it
+   the image stops on a hard horizontal edge against a near-black section and
+   the join reads as a rendering fault rather than as a decision. */
+@utility scrim-foot {
+    background-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        color-mix(in oklab, var(--color-obsidian) 55%, transparent) 55%,
+        var(--color-obsidian) 100%
     );
 }
 
@@ -358,15 +482,14 @@
 /* ==========================================================================
    Form wells
 
-   The fields used to be a bare bottom rule on the page background, which read
-   as a printed line rather than as somewhere to type. They are wells now: cut
-   into the paper with a bone fill and a hairline, held down by a shallow inset
-   shadow.
+   The fields are wells: cut into the page with a steel fill and a hairline,
+   held down by a shallow inset shadow.
 
-   The state change is the point. Resting, a field sits *in* the sheet; focused,
-   it comes up out of it — the fill lifts to paper, the inset releases, the
-   frame goes to ink. That reversal is what makes the field you are in obvious
-   without an outline ring, which the rest of the site does not use anywhere.
+   The state change is the point. Resting, a field sits *in* the surface;
+   focused, it comes up out of it — the fill lifts toward the page colour, the
+   inset releases, the frame goes bronze. That reversal is what makes the field
+   you are in obvious without an outline ring, which the rest of the site does
+   not use anywhere.
 
    Uses the symmetric curve, not ease-out-expo: focus and blur are a two-way
    state that can be interrupted halfway, and expo covers four fifths of its
@@ -374,12 +497,11 @@
    ========================================================================== */
 @utility field-well {
     width: 100%;
-    background-color: var(--color-bone);
+    background-color: var(--color-steel);
     border: 1px solid var(--color-line);
     border-radius: 0;
-    color: var(--color-ink);
-    box-shadow: inset 0 1px 2px
-        color-mix(in oklab, var(--color-ink) 7%, transparent);
+    color: var(--color-chalk);
+    box-shadow: inset 0 1px 3px color-mix(in oklab, var(--color-void) 60%, transparent);
     transition:
         border-color 340ms var(--ease-in-out-cubic),
         background-color 340ms var(--ease-in-out-cubic),
@@ -393,14 +515,16 @@
         border-color: var(--color-line-strong);
     }
 
-    /* No ring: the lift *is* the focus indicator, and it carries a 3.4:1
-       border change on top of the fill change, so it does not rely on colour
-       alone. */
+    /* No ring: the lift *is* the focus indicator. The bronze frame carries a
+       4.4:1 change against the resting border on its own, so it does not rely
+       on the fill change alone. */
     &:focus {
         outline: none;
-        border-color: var(--color-ink);
-        background-color: var(--color-paper);
-        box-shadow: inset 0 1px 2px transparent;
+        border-color: var(--color-bronze);
+        background-color: var(--color-onyx);
+        box-shadow:
+            inset 0 1px 3px transparent,
+            0 0 0 1px color-mix(in oklab, var(--color-bronze) 35%, transparent);
     }
 
     &:disabled {
@@ -409,12 +533,17 @@
     }
 }
 
-/* A field that failed validation keeps the well but takes a royal frame, and
+/* A field that failed validation keeps the well but takes a hot frame, and
    the component pairs it with a blade down the left edge and a marked message
-   — colour is never the only thing saying so. */
+   — colour is never the only thing saying so.
+
+   Not bronze: bronze is the focus colour three lines up, and a field that is
+   both focused and invalid would then say the same thing twice in the same
+   place. Rust is bronze pushed to red — adjacent enough to belong to the
+   palette, separable enough to mean something else. */
 @utility field-well-invalid {
-    border-color: var(--color-royal);
-    background-color: color-mix(in oklab, var(--color-royal) 4%, var(--color-paper));
+    border-color: #c2603a;
+    background-color: color-mix(in oklab, #c2603a 8%, var(--color-steel));
 }
 
 /* Hides the scrollbar on the horizontal work gallery without disabling it */
@@ -468,6 +597,27 @@
     }
 }
 
+/* The sheen that crosses the wordmark once on arrival — the moving highlight a
+   brushed-metal logo has and flat type does not. It runs a single time and
+   never on hover: a logo that glints whenever the pointer passes is a novelty,
+   one that glints as the page settles is a material.
+
+   It travels from 100% to 50% rather than off one edge and back, because those
+   are the only two positions that mean anything here. With background-size at
+   300%, 50% frames the middle third of the gradient — the resting chrome cut
+   metal-text is drawn around — and 100% frames the right third, which is as
+   far as the window can go before it runs off the image and starts tiling.
+   Landing on 50% with fill-mode: both is what makes the sweep *end* at the
+   resting state instead of snapping back to it. */
+@keyframes sheen {
+    from {
+        background-position: 100% 0;
+    }
+    to {
+        background-position: 50% 0;
+    }
+}
+
 @utility animate-marquee {
     animation: marquee 52s linear infinite;
 }
@@ -478,6 +628,10 @@
 
 @utility animate-ken-burns-fit {
     animation: ken-burns-fit 28s var(--ease-out-expo) forwards;
+}
+
+@utility animate-sheen {
+    animation: sheen 1.9s var(--ease-out-expo) 0.4s 1 both;
 }
 
 /* The lightbox's autoplay clock. It is both the progress read-out and the timer

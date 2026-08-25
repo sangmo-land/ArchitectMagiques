@@ -120,13 +120,13 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ duration: 0.8, delay: 0.1 }}
-                            className="type-label text-paper/80"
+                            className="type-label text-chalk/80"
                         >
                             {project.category.name}
                         </motion.span>
                     )}
 
-                    <h1 className="type-title text-paper mt-6">
+                    <h1 className="type-title text-chalk mt-6">
                         <RevealLines lines={[project.title]} delay={0.12} />
                     </h1>
 
@@ -139,7 +139,7 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
                                 delay: 0.42,
                                 ease: [0.16, 1, 0.3, 1],
                             }}
-                            className="measure-tight type-lead text-paper/80 mt-7 text-pretty"
+                            className="measure-tight type-lead text-chalk/80 mt-7 text-pretty"
                         >
                             {project.subtitle}
                         </motion.p>
@@ -161,7 +161,7 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
                                         <dt className="type-label text-mist col-span-1 pt-1">
                                             {fact.label}
                                         </dt>
-                                        <dd className="numeric type-body text-ink col-span-2">
+                                        <dd className="numeric type-body text-chalk col-span-2">
                                             {fact.value}
                                         </dd>
                                     </div>
@@ -183,7 +183,7 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
                                             <dt className="type-micro text-mist col-span-1">
                                                 {credit.role}
                                             </dt>
-                                            <dd className="type-body text-ink col-span-2">
+                                            <dd className="type-body text-chalk col-span-2">
                                                 {credit.name}
                                             </dd>
                                         </div>
@@ -201,7 +201,7 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
                                     {project.awards.map((award, i) => (
                                         <li
                                             key={i}
-                                            className="type-body text-ink"
+                                            className="type-body text-chalk"
                                         >
                                             {award.title}
                                             <span className="numeric type-micro text-mist mt-1 block">
@@ -223,7 +223,7 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
                     <div className="lg:col-span-8">
                         {project.excerpt && (
                             <Reveal>
-                                <p className="type-statement text-ink text-balance">
+                                <p className="type-statement text-chalk text-balance">
                                     {project.excerpt}
                                 </p>
                             </Reveal>
@@ -240,7 +240,7 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
 
                         {project.brief && (
                             <Reveal delay={0.1}>
-                                <h2 className="type-label text-royal mt-16">
+                                <h2 className="type-label text-bronze mt-16">
                                     {t('projects.show.brief')}
                                 </h2>
                                 <Prose html={project.brief} className="mt-5" />
@@ -249,7 +249,7 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
 
                         {project.approach && (
                             <Reveal delay={0.1}>
-                                <h2 className="type-label text-royal mt-16">
+                                <h2 className="type-label text-bronze mt-16">
                                     {t('projects.show.approach')}
                                 </h2>
                                 <Prose
@@ -290,7 +290,7 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
                                                 total: project.images.length,
                                             },
                                         )}
-                                        className="focus-visible:outline-royal block w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4"
+                                        className="focus-visible:outline-bronze block w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4"
                                     >
                                         <Plate
                                             src={image.path}
@@ -328,18 +328,18 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
 
             {/* Client voice */}
             {project.testimonials.length > 0 && (
-                <section className="grain border-line bg-bone border-y py-24 md:py-32">
+                <section className="grain border-line bg-onyx border-y py-24 md:py-32">
                     <div className="mx-auto max-w-4xl px-6 text-center md:px-10">
                         <Reveal>
                             <blockquote>
-                                <p className="type-statement text-ink text-balance">
+                                <p className="type-statement text-chalk text-balance">
                                     {/* Ornament, not meaning — so gold. */}
-                                    <span className="text-gold">“</span>
+                                    <span className="text-bronze">“</span>
                                     {project.testimonials[0].quote}
-                                    <span className="text-gold">”</span>
+                                    <span className="text-bronze">”</span>
                                 </p>
                                 <footer className="type-micro text-mist mt-8">
-                                    <span className="text-ink">
+                                    <span className="text-chalk">
                                         {project.testimonials[0].author}
                                     </span>
                                     {project.testimonials[0].author_role &&
@@ -364,7 +364,7 @@ export default function ProjectShow({ project, prev, next }: ProjectShowProps) {
                 <div className="mt-12 text-center">
                     <Link
                         href={path('/projects')}
-                        className="type-label text-mist hover:text-royal transition-colors"
+                        className="type-label text-mist hover:text-bronze transition-colors"
                     >
                         {t('projects.show.all_projects')}
                     </Link>
@@ -392,7 +392,7 @@ function ProjectNavLink({
     const { t, path } = useTranslation();
 
     if (!project) {
-        return <div className="bg-paper" aria-hidden="true" />;
+        return <div className="bg-obsidian" aria-hidden="true" />;
     }
 
     const isNext = direction === 'next';
@@ -401,11 +401,11 @@ function ProjectNavLink({
         <Link
             href={path(`/projects/${project.slug}`)}
             className={cn(
-                'group bg-paper hover:bg-bone flex items-center gap-6 p-8 transition-colors duration-500 md:p-10',
+                'group bg-obsidian hover:bg-onyx flex items-center gap-6 p-8 transition-colors duration-500 md:p-10',
                 isNext && 'md:flex-row-reverse md:text-right',
             )}
         >
-            <div className="bg-bone h-20 w-28 shrink-0 overflow-hidden">
+            <div className="bg-onyx h-20 w-28 shrink-0 overflow-hidden">
                 <Media
                     src={project.cover_image}
                     alt={project.title}
@@ -423,7 +423,7 @@ function ProjectNavLink({
                         ? t('projects.show.next_project')
                         : t('projects.show.previous_project')}
                 </span>
-                <span className="type-subheading text-ink group-hover:text-royal mt-3 block truncate transition-colors duration-300">
+                <span className="type-subheading text-chalk group-hover:text-bronze mt-3 block truncate transition-colors duration-300">
                     {project.title}
                 </span>
             </div>
@@ -439,12 +439,12 @@ function Prose({ html, className }: { html: string; className?: string }) {
         <div
             className={cn(
                 'measure type-body text-ash space-y-5 text-pretty',
-                '[&_a]:text-royal [&_a]:underline [&_a]:underline-offset-4',
-                '[&_h2]:font-display [&_h2]:text-ink [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:tracking-tight',
-                '[&_h3]:font-display [&_h3]:text-ink [&_h3]:mt-8 [&_h3]:text-xl',
+                '[&_a]:text-bronze [&_a]:underline [&_a]:underline-offset-4',
+                '[&_h2]:font-display [&_h2]:text-chalk [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:tracking-tight',
+                '[&_h3]:font-display [&_h3]:text-chalk [&_h3]:mt-8 [&_h3]:text-xl',
                 '[&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5',
-                '[&_blockquote]:border-ink [&_blockquote]:text-ink [&_blockquote]:border-l-2 [&_blockquote]:pl-5 [&_blockquote]:italic',
-                '[&_strong]:text-ink [&_strong]:font-medium',
+                '[&_blockquote]:border-bronze [&_blockquote]:text-chalk [&_blockquote]:border-l-2 [&_blockquote]:pl-5 [&_blockquote]:italic',
+                '[&_strong]:text-chalk [&_strong]:font-medium',
                 className,
             )}
             dangerouslySetInnerHTML={{ __html: html }}

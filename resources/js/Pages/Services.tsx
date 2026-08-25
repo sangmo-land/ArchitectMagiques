@@ -45,11 +45,11 @@ export default function Services({ services }: ServicesProps) {
                     {t('services.stage_count', { count: services.length })}
                 </span>
 
-                <h1 className="type-title text-ink mt-8">
+                <h1 className="type-title text-chalk mt-8">
                     <RevealLines lines={[t('services.title_lead')]} />
                     <span className="-mb-[0.16em] block overflow-hidden pb-[0.16em]">
                         <motion.span
-                            className="text-royal block italic"
+                            className="text-bronze block italic"
                             initial={{ y: '110%' }}
                             animate={{ y: 0 }}
                             transition={{
@@ -94,20 +94,20 @@ export default function Services({ services }: ServicesProps) {
                                             className={cn(
                                                 'type-label numeric transition-colors duration-300',
                                                 active === i
-                                                    ? 'text-royal'
+                                                    ? 'text-bronze'
                                                     : 'text-mist',
                                             )}
                                         >
                                             {service.number ?? pad(i + 1)}
                                         </span>
-                                        <span className="type-micro text-ash group-hover:text-ink mt-3 block transition-colors duration-300">
+                                        <span className="type-micro text-ash group-hover:text-chalk mt-3 block transition-colors duration-300">
                                             {service.title}
                                         </span>
                                         <span
                                             className={cn(
                                                 'mt-4 block h-px origin-left transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
                                                 active === i
-                                                    ? 'bg-ink w-full'
+                                                    ? 'bg-bronze w-full'
                                                     : 'bg-line-strong w-8',
                                             )}
                                         />
@@ -125,7 +125,7 @@ export default function Services({ services }: ServicesProps) {
             <section className="mx-auto max-w-[1680px] px-6 py-20 md:px-10 md:py-28 lg:px-14">
                 {services.length === 0 ? (
                     <div className="border-line-strong border border-dashed px-8 py-28 text-center">
-                        <p className="type-heading text-ink">
+                        <p className="type-heading text-chalk">
                             {t('services.empty')}
                         </p>
                     </div>
@@ -160,7 +160,7 @@ export default function Services({ services }: ServicesProps) {
                                                     className={cn(
                                                         'type-label numeric shrink-0 transition-colors duration-300',
                                                         active === i
-                                                            ? 'text-royal'
+                                                            ? 'text-bronze'
                                                             : 'text-mist',
                                                     )}
                                                 >
@@ -171,8 +171,8 @@ export default function Services({ services }: ServicesProps) {
                                                     className={cn(
                                                         'type-micro transition-colors duration-300',
                                                         active === i
-                                                            ? 'text-ink'
-                                                            : 'text-ash group-hover:text-ink',
+                                                            ? 'text-chalk'
+                                                            : 'text-ash group-hover:text-chalk',
                                                     )}
                                                 >
                                                     {service.title}
@@ -202,10 +202,10 @@ export default function Services({ services }: ServicesProps) {
             {/* ===============================================================
                 Close
             =============================================================== */}
-            <section className="grain border-line bg-bone border-t py-24 md:py-32">
+            <section className="grain border-line bg-onyx border-t py-24 md:py-32">
                 <div className="mx-auto max-w-3xl px-6 text-center md:px-10">
                     <Reveal>
-                        <h2 className="type-heading text-ink text-balance">
+                        <h2 className="type-heading text-chalk text-balance">
                             {t('services.close_title')}
                         </h2>
                         <p className="measure-tight type-lead text-ash mx-auto mt-6 text-pretty">
@@ -213,7 +213,7 @@ export default function Services({ services }: ServicesProps) {
                         </p>
                         <Link
                             href={path('/contact')}
-                            className="type-label border-line-strong text-ink hover:border-ink hover:bg-ink hover:text-paper mt-10 inline-block border px-8 py-4 transition-all duration-500"
+                            className="type-label border-line-strong text-chalk hover:border-bronze hover:bg-bronze hover:text-obsidian mt-10 inline-block border px-8 py-4 transition-all duration-500"
                         >
                             {t('services.close_cta')}
                         </Link>
@@ -252,10 +252,10 @@ function Stage({
         >
             <Reveal>
                 <div className="border-line-strong flex items-baseline gap-5 border-b pb-5">
-                    <span className="type-label numeric text-royal">
+                    <span className="type-label numeric text-bronze">
                         {service.number ?? pad(index + 1)}
                     </span>
-                    <h2 className="type-feature text-ink">{service.title}</h2>
+                    <h2 className="type-feature text-chalk">{service.title}</h2>
                 </div>
             </Reveal>
 
@@ -263,7 +263,7 @@ function Stage({
                 <div className="md:col-span-7">
                     {service.summary && (
                         <Reveal delay={0.06}>
-                            <p className="type-lead text-ink text-pretty">
+                            <p className="type-lead text-chalk text-pretty">
                                 {service.summary}
                             </p>
                         </Reveal>
@@ -274,7 +274,7 @@ function Stage({
                             <div
                                 className={cn(
                                     'type-body text-ash mt-6 space-y-4 text-pretty',
-                                    '[&_a]:text-royal [&_a]:underline [&_a]:underline-offset-4',
+                                    '[&_a]:text-bronze [&_a]:underline [&_a]:underline-offset-4',
                                     '[&_ul]:list-disc [&_ul]:pl-5',
                                 )}
                                 dangerouslySetInnerHTML={{
@@ -306,7 +306,7 @@ function Stage({
                                         <span className="type-label numeric text-mist shrink-0">
                                             {pad(i + 1)}
                                         </span>
-                                        <span className="type-body text-ink">
+                                        <span className="type-body text-chalk">
                                             {item}
                                         </span>
                                     </li>

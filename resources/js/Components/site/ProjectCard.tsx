@@ -41,7 +41,7 @@ export default function ProjectCard({
                 className={ASPECT[aspect]}
             />
 
-            <div className="border-line group-hover:border-ink mt-6 border-t pt-5 transition-colors duration-500">
+            <div className="border-line group-hover:border-bronze mt-6 border-t pt-5 transition-colors duration-500">
                 <div className="flex items-baseline gap-3">
                     {typeof index === 'number' && (
                         <span className="type-label numeric text-mist">
@@ -60,7 +60,7 @@ export default function ProjectCard({
                     )}
                 </div>
 
-                <h3 className="type-feature text-ink mt-4">{project.title}</h3>
+                <h3 className="type-feature text-chalk mt-4">{project.title}</h3>
 
                 {project.subtitle && (
                     <p className="measure type-lead text-ash mt-3 text-pretty">
@@ -76,7 +76,7 @@ export default function ProjectCard({
                                 .join(', ')}
                         </span>
                     )}
-                    <span className="type-label text-ink ml-auto inline-flex items-center gap-2 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100">
+                    <span className="type-label text-chalk ml-auto inline-flex items-center gap-2 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100">
                         {t('common.view')}
                         <span className="inline-block transition-transform duration-500 group-hover:translate-x-1">
                             →

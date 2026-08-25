@@ -24,13 +24,13 @@ export default function SiteLayout({
     const { t } = useTranslation();
 
     const content = (
-        <div className="bg-paper flex min-h-screen flex-col">
+        <div className="bg-obsidian flex min-h-screen flex-col">
             {/* Hidden until focused. The nav is long and the header is fixed,
                 so a keyboard visitor would otherwise tab through all of it on
                 every page before reaching what they came for. */}
             <a
                 href="#main"
-                className="type-label border-line-strong bg-paper text-ink sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-200 focus:border focus:px-5 focus:py-3"
+                className="type-label border-line-strong bg-obsidian text-chalk sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-200 focus:border focus:px-5 focus:py-3"
             >
                 {t('common.skip_to_content')}
             </a>

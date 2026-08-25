@@ -45,7 +45,7 @@ export default function JournalShow({ post, related }: JournalShowProps) {
 
             <motion.div
                 style={{ scaleX: progress }}
-                className="bg-ink fixed inset-x-0 top-0 z-110 h-0.5 origin-left"
+                className="bg-bronze fixed inset-x-0 top-0 z-110 h-0.5 origin-left"
                 aria-hidden="true"
             />
 
@@ -53,7 +53,7 @@ export default function JournalShow({ post, related }: JournalShowProps) {
                 <header className="mx-auto max-w-3xl px-6 pt-40 pb-14 text-center md:pt-48">
                     <div className="flex items-center justify-center gap-3">
                         {post.category && (
-                            <span className="type-label text-royal">
+                            <span className="type-label text-bronze">
                                 {post.category}
                             </span>
                         )}
@@ -62,7 +62,7 @@ export default function JournalShow({ post, related }: JournalShowProps) {
                         </span>
                     </div>
 
-                    <h1 className="font-display text-ink mt-7 text-[clamp(2rem,5.5vw,4.5rem)] leading-[1.02] tracking-[-0.022em] text-balance">
+                    <h1 className="font-display text-chalk mt-7 text-[clamp(2rem,5.5vw,4.5rem)] leading-[1.02] tracking-[-0.022em] text-balance">
                         {post.title}
                     </h1>
 
@@ -118,12 +118,12 @@ export default function JournalShow({ post, related }: JournalShowProps) {
                         <div
                             className={cn(
                                 'text-ash space-y-6 text-[1.0625rem] leading-[1.85] font-light tracking-[-0.006em] text-pretty',
-                                '[&_a]:text-royal [&_a]:underline [&_a]:underline-offset-4',
-                                '[&_h2]:font-display [&_h2]:text-ink [&_h2]:mt-14 [&_h2]:mb-2 [&_h2]:text-3xl [&_h2]:leading-tight [&_h2]:tracking-[-0.018em]',
-                                '[&_h3]:font-display [&_h3]:text-ink [&_h3]:mt-10 [&_h3]:text-2xl',
+                                '[&_a]:text-bronze [&_a]:underline [&_a]:underline-offset-4',
+                                '[&_h2]:font-display [&_h2]:text-chalk [&_h2]:mt-14 [&_h2]:mb-2 [&_h2]:text-3xl [&_h2]:leading-tight [&_h2]:tracking-[-0.018em]',
+                                '[&_h3]:font-display [&_h3]:text-chalk [&_h3]:mt-10 [&_h3]:text-2xl',
                                 '[&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6',
-                                '[&_blockquote]:border-ink [&_blockquote]:font-display [&_blockquote]:text-ink [&_blockquote]:border-l-2 [&_blockquote]:pl-6 [&_blockquote]:text-2xl [&_blockquote]:leading-snug [&_blockquote]:italic',
-                                '[&_strong]:text-ink [&_strong]:font-medium',
+                                '[&_blockquote]:border-bronze [&_blockquote]:font-display [&_blockquote]:text-chalk [&_blockquote]:border-l-2 [&_blockquote]:pl-6 [&_blockquote]:text-2xl [&_blockquote]:leading-snug [&_blockquote]:italic',
+                                '[&_strong]:text-chalk [&_strong]:font-medium',
                                 '[&_img]:w-full',
                             )}
                             dangerouslySetInnerHTML={{ __html: post.body }}
@@ -148,7 +148,7 @@ export default function JournalShow({ post, related }: JournalShowProps) {
                     <section className="mx-auto max-w-2xl px-6 pb-20">
                         <div className="border-line flex items-start gap-6 border-t pt-10">
                             {post.author.photo && (
-                                <div className="bg-bone h-20 w-20 shrink-0 overflow-hidden rounded-full">
+                                <div className="bg-onyx h-20 w-20 shrink-0 overflow-hidden rounded-full">
                                     <Media
                                         src={post.author.photo}
                                         alt={post.author.name}
@@ -158,11 +158,11 @@ export default function JournalShow({ post, related }: JournalShowProps) {
                                 </div>
                             )}
                             <div>
-                                <p className="type-subheading text-ink">
+                                <p className="type-subheading text-chalk">
                                     {post.author.name}
                                 </p>
                                 {post.author.role && (
-                                    <p className="type-label text-royal mt-2">
+                                    <p className="type-label text-bronze mt-2">
                                         {post.author.role}
                                     </p>
                                 )}
@@ -202,7 +202,7 @@ export default function JournalShow({ post, related }: JournalShowProps) {
 
                                         <div className="mt-4 flex items-center gap-3">
                                             {item.category && (
-                                                <span className="type-label text-royal">
+                                                <span className="type-label text-bronze">
                                                     {item.category}
                                                 </span>
                                             )}
@@ -211,7 +211,7 @@ export default function JournalShow({ post, related }: JournalShowProps) {
                                             </span>
                                         </div>
 
-                                        <h3 className="type-subheading text-ink group-hover:text-royal mt-3 transition-colors duration-300">
+                                        <h3 className="type-subheading text-chalk group-hover:text-bronze mt-3 transition-colors duration-300">
                                             {item.title}
                                         </h3>
                                     </Link>
@@ -222,7 +222,7 @@ export default function JournalShow({ post, related }: JournalShowProps) {
                         <div className="mt-14 text-center">
                             <Link
                                 href={path('/news')}
-                                className="type-label text-mist hover:text-royal transition-colors"
+                                className="type-label text-mist hover:text-bronze transition-colors"
                             >
                                 {t('journal.show.all_entries')}
                             </Link>

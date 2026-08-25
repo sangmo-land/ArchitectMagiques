@@ -29,11 +29,11 @@ export default function Marquee({ items, className }: MarqueeProps) {
             <div className="animate-marquee flex shrink-0 items-center whitespace-nowrap">
                 {track.map((item, i) => (
                     <span key={i} className="flex items-center">
-                        <span className="font-display text-ink px-8 text-[clamp(1.5rem,3.4vw,3rem)] leading-none tracking-[-0.015em]">
+                        <span className="font-display text-chalk px-8 text-[clamp(1.5rem,3.4vw,3rem)] leading-none tracking-[-0.015em]">
                             {item}
                         </span>
                         <span
-                            className="bg-gold h-1.5 w-1.5 shrink-0 rotate-45"
+                            className="bg-bronze h-1.5 w-1.5 shrink-0 rotate-45"
                             aria-hidden="true"
                         />
                     </span>
